@@ -1,0 +1,9 @@
+{
+  "threshold": 0.8033092617988586,
+  "test_scans_n": 118,
+  "test_scans_flagged_unsupported": 0.0,
+  "masks_n": 118,
+  "masks_flagged_unsupported": 0.9745762711864406,
+  "noise_n": 20,
+  "noise_flagged_unsupported": 1.0
+}

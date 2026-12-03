@@ -1,0 +1,8 @@
+{
+  "device": "cuda",
+  "n": 55,
+  "median_ms": 86.1192000011215,
+  "p95_ms": 93.99067999620456,
+  "mean_ms": 86.76952000030063,
+  "note": "single request, end-to-end inside the service (excludes HTTP upload)"
+}

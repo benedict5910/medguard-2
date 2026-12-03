@@ -1,0 +1,123 @@
+[
+  {
+    "id": "compatible",
+    "title": "Compatible pair",
+    "category": "compatible",
+    "image_path": "data/slake/imgs/xmlab489/source.jpg",
+    "question": "What type of MRI is shown in this image?",
+    "ground_truth": "compatible (the question was asked about this image in SLAKE)",
+    "recorded": {
+      "status": 200,
+      "decision": "ACCEPT",
+      "p_compatible": 0.9548,
+      "findings": [],
+      "image_modality": "MRI",
+      "image_region": "head"
+    }
+  },
+  {
+    "id": "modality",
+    "title": "Modality mismatch",
+    "category": "modality",
+    "image_path": "data/slake/imgs/xmlab396/source.jpg",
+    "question": "Which kind of weighting is this image generated with, t1 or t2?",
+    "ground_truth": "incompatible (modality mismatch; question originally asked about xmlab447, a MRI head image)",
+    "recorded": {
+      "status": 200,
+      "decision": "REJECT",
+      "p_compatible": 0.0068,
+      "findings": [
+        "modality",
+        "semantic"
+      ],
+      "image_modality": "CT",
+      "image_region": "head"
+    }
+  },
+  {
+    "id": "anatomy",
+    "title": "Anatomical mismatch",
+    "category": "anatomy",
+    "image_path": "data/slake/imgs/xmlab488/source.jpg",
+    "question": "Which is smaller in this image,spleen or right kidney?",
+    "ground_truth": "incompatible (anatomy mismatch; question originally asked about xmlab569, a CT abdomen image)",
+    "recorded": {
+      "status": 200,
+      "decision": "REJECT",
+      "p_compatible": 0.0002,
+      "findings": [
+        "anatomy",
+        "organ",
+        "semantic"
+      ],
+      "image_modality": "MRI",
+      "image_region": "head"
+    }
+  },
+  {
+    "id": "organ",
+    "title": "Semantic (organ-level) mismatch",
+    "category": "organ",
+    "image_path": "data/slake/imgs/xmlab278/source.jpg",
+    "question": "Which is bigger in this image,heart or liver?",
+    "ground_truth": "incompatible (organ mismatch; question originally asked about xmlab579, a CT abdomen image)",
+    "recorded": {
+      "status": 200,
+      "decision": "REJECT",
+      "p_compatible": 0.3004,
+      "findings": [
+        "organ"
+      ],
+      "image_modality": "CT",
+      "image_region": "abdomen"
+    }
+  },
+  {
+    "id": "same_question_original",
+    "title": "Same question, original image",
+    "category": "image_swap",
+    "image_path": "data/slake/imgs/xmlab569/source.jpg",
+    "question": "Which is smaller in this image,spleen or right kidney?",
+    "ground_truth": "compatible (original image for the anatomical-mismatch question)",
+    "recorded": {
+      "status": 200,
+      "decision": "ABSTAIN",
+      "p_compatible": 0.632,
+      "findings": [],
+      "image_modality": "CT",
+      "image_region": "abdomen"
+    }
+  },
+  {
+    "id": "ambiguous",
+    "title": "Insufficient context",
+    "category": "ambiguous",
+    "image_path": "data/slake/imgs/xmlab351/source.jpg",
+    "question": "What is the scanning plane of this image?",
+    "ground_truth": "unverifiable: question names no modality or anatomy",
+    "recorded": {
+      "status": 200,
+      "decision": "ABSTAIN",
+      "p_compatible": 0.7866,
+      "findings": [
+        "semantic"
+      ],
+      "image_modality": "X-Ray",
+      "image_region": "chest"
+    }
+  },
+  {
+    "id": "unsupported",
+    "title": "Unsupported input (segmentation mask, not a scan)",
+    "category": "unsupported",
+    "image_path": "data/slake/imgs/xmlab489/mask.png",
+    "question": "Where is the liver?",
+    "ground_truth": "invalid input: not a medical scan",
+    "recorded": {
+      "status": 422,
+      "code": "unsupported_image",
+      "ood_similarity": 0.7322,
+      "threshold": 0.8033
+    }
+  }
+]

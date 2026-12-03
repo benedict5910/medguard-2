@@ -1,7 +1,12 @@
-data/
-cache/
-results/
-artifacts/
+# environments / caches
+.venv/
 __pycache__/
 *.pyc
-.venv/
+.pytest_cache/
+cache/
+# raw dataset (downloaded by scripts/01_prepare_slake.py)
+data/slake/
+# reproducible, large
+data/processed/splits/*/generic.csv
+# stale duplicate checkout left by the original environment
+medguard2/

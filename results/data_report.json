@@ -1,0 +1,859 @@
+{
+  "preparation": {
+    "source": "HuggingFace BoKelvin/SLAKE (CC-BY-4.0), English questions only",
+    "english_questions_loaded": 7033,
+    "dropped_missing_image_or_unmapped_label": 0,
+    "questions": 7033,
+    "unique_question_texts": 702,
+    "images": 642,
+    "images_by_modality": {
+      "CT": 282,
+      "MRI": 181,
+      "X-Ray": 179
+    },
+    "images_by_region": {
+      "chest": 250,
+      "abdomen": 170,
+      "head": 165,
+      "pelvis": 41,
+      "neck": 16
+    },
+    "images_by_modality_region": [
+      {
+        "modality": "CT",
+        "region": "abdomen",
+        "n": 133
+      },
+      {
+        "modality": "CT",
+        "region": "chest",
+        "n": 67
+      },
+      {
+        "modality": "CT",
+        "region": "head",
+        "n": 25
+      },
+      {
+        "modality": "CT",
+        "region": "neck",
+        "n": 16
+      },
+      {
+        "modality": "CT",
+        "region": "pelvis",
+        "n": 41
+      },
+      {
+        "modality": "MRI",
+        "region": "abdomen",
+        "n": 37
+      },
+      {
+        "modality": "MRI",
+        "region": "chest",
+        "n": 4
+      },
+      {
+        "modality": "MRI",
+        "region": "head",
+        "n": 140
+      },
+      {
+        "modality": "X-Ray",
+        "region": "chest",
+        "n": 179
+      }
+    ],
+    "raw_location_values": {
+      "Lung": 220,
+      "Abdomen": 170,
+      "Brain_Tissue": 110,
+      "Pelvic Cavity": 41,
+      "Brain": 39,
+      "Chest_lung": 19,
+      "Brain_Face": 16,
+      "Neck": 16,
+      "Chest_heart": 7,
+      "Chest_mediastinal": 4
+    },
+    "official_split_image_overlap": {
+      "test&train": 0,
+      "test&val": 0,
+      "train&val": 0
+    },
+    "specific_questions": 1859,
+    "specific_questions_inconsistent_with_own_image": 0,
+    "questions_presupposing_modality": 169,
+    "questions_presupposing_region": 1690,
+    "questions_presupposing_organ": 1671,
+    "organ_presence_labels": {
+      "images_with_labels": 568,
+      "present": 1086,
+      "absent": 486
+    },
+    "inconsistent_examples": []
+  },
+  "embedding": {
+    "device": "cuda",
+    "model": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+    "image_seconds": 21.7,
+    "question_seconds": 427.1,
+    "mean_cosine_matched": 0.23978851735591888,
+    "mean_cosine_shuffled": 0.21323059499263763,
+    "n_images": 642,
+    "n_questions": 7033
+  },
+  "seeds": {
+    "0": {
+      "near_duplicate_groups": 397,
+      "largest_group": 41,
+      "images_per_split": {
+        "train": 384,
+        "val": 140,
+        "test": 118
+      },
+      "images_per_split_stratum": {
+        "CT|abdomen": {
+          "test": 32,
+          "train": 77,
+          "val": 24
+        },
+        "CT|chest": {
+          "test": 11,
+          "train": 47,
+          "val": 9
+        },
+        "CT|head": {
+          "test": 2,
+          "train": 2,
+          "val": 21
+        },
+        "CT|neck": {
+          "test": 0,
+          "train": 1,
+          "val": 15
+        },
+        "CT|pelvis": {
+          "test": 0,
+          "train": 41,
+          "val": 0
+        },
+        "MRI|abdomen": {
+          "test": 9,
+          "train": 21,
+          "val": 7
+        },
+        "MRI|chest": {
+          "test": 1,
+          "train": 2,
+          "val": 1
+        },
+        "MRI|head": {
+          "test": 27,
+          "train": 86,
+          "val": 27
+        },
+        "X-Ray|chest": {
+          "test": 36,
+          "train": 107,
+          "val": 36
+        }
+      },
+      "pairs_per_split_kind": {
+        "test": {
+          "anatomy": 161,
+          "compatible": 243,
+          "modality": 25,
+          "organ": 57
+        },
+        "train": {
+          "anatomy": 567,
+          "compatible": 842,
+          "modality": 79,
+          "organ": 196
+        },
+        "val": {
+          "anatomy": 279,
+          "compatible": 358,
+          "modality": 32,
+          "organ": 47
+        }
+      },
+      "generic_pairs_per_split": {
+        "train": 6056,
+        "val": 2478,
+        "test": 1814
+      },
+      "negative_sampling": {
+        "train_fold0": {
+          "modality": 13,
+          "anatomy": 120,
+          "organ": 86,
+          "no_negative": 0,
+          "dropped_for_image_balance": 59
+        },
+        "train_fold1": {
+          "modality": 22,
+          "anatomy": 182,
+          "organ": 20,
+          "no_negative": 0,
+          "dropped_for_image_balance": 28
+        },
+        "train_fold2": {
+          "modality": 7,
+          "anatomy": 93,
+          "organ": 41,
+          "no_negative": 2,
+          "dropped_for_image_balance": 8
+        },
+        "train_fold3": {
+          "modality": 26,
+          "anatomy": 186,
+          "organ": 27,
+          "no_negative": 3,
+          "dropped_for_image_balance": 32
+        },
+        "train_fold4": {
+          "modality": 19,
+          "anatomy": 174,
+          "organ": 41,
+          "no_negative": 1,
+          "dropped_for_image_balance": 88
+        },
+        "val": {
+          "modality": 33,
+          "anatomy": 322,
+          "organ": 48,
+          "no_negative": 12,
+          "dropped_for_image_balance": 45
+        },
+        "test": {
+          "modality": 31,
+          "anatomy": 269,
+          "organ": 80,
+          "no_negative": 1,
+          "dropped_for_image_balance": 137
+        }
+      },
+      "leakage_checks": {
+        "images_in_multiple_splits": 0,
+        "groups_in_multiple_splits": 0
+      },
+      "shortcut_audit_test": {
+        "questions_with_both_labels": 1.0,
+        "image_label_mean_abs_dev_from_0.5": 0.2223347274194732,
+        "images_only_positive": 30,
+        "images_only_negative": 1,
+        "n_images": 118
+      },
+      "shortcut_audit_train": {
+        "questions_with_both_labels": 1.0,
+        "image_label_mean_abs_dev_from_0.5": 0.17399681748996815,
+        "images_only_positive": 59,
+        "images_only_negative": 8,
+        "n_images": 365
+      }
+    },
+    "1": {
+      "near_duplicate_groups": 397,
+      "largest_group": 41,
+      "images_per_split": {
+        "train": 424,
+        "val": 111,
+        "test": 107
+      },
+      "images_per_split_stratum": {
+        "CT|abdomen": {
+          "test": 21,
+          "train": 89,
+          "val": 23
+        },
+        "CT|chest": {
+          "test": 13,
+          "train": 41,
+          "val": 13
+        },
+        "CT|head": {
+          "test": 2,
+          "train": 21,
+          "val": 2
+        },
+        "CT|neck": {
+          "test": 0,
+          "train": 15,
+          "val": 1
+        },
+        "CT|pelvis": {
+          "test": 0,
+          "train": 41,
+          "val": 0
+        },
+        "MRI|abdomen": {
+          "test": 7,
+          "train": 22,
+          "val": 8
+        },
+        "MRI|chest": {
+          "test": 1,
+          "train": 2,
+          "val": 1
+        },
+        "MRI|head": {
+          "test": 27,
+          "train": 86,
+          "val": 27
+        },
+        "X-Ray|chest": {
+          "test": 36,
+          "train": 107,
+          "val": 36
+        }
+      },
+      "pairs_per_split_kind": {
+        "test": {
+          "anatomy": 163,
+          "compatible": 241,
+          "modality": 29,
+          "organ": 49
+        },
+        "train": {
+          "anatomy": 673,
+          "compatible": 939,
+          "modality": 85,
+          "organ": 181
+        },
+        "val": {
+          "anatomy": 166,
+          "compatible": 227,
+          "modality": 26,
+          "organ": 35
+        }
+      },
+      "generic_pairs_per_split": {
+        "train": 6874,
+        "val": 1782,
+        "test": 1692
+      },
+      "negative_sampling": {
+        "train_fold0": {
+          "modality": 15,
+          "anatomy": 169,
+          "organ": 81,
+          "no_negative": 2,
+          "dropped_for_image_balance": 67
+        },
+        "train_fold1": {
+          "modality": 20,
+          "anatomy": 184,
+          "organ": 45,
+          "no_negative": 3,
+          "dropped_for_image_balance": 74
+        },
+        "train_fold2": {
+          "modality": 19,
+          "anatomy": 166,
+          "organ": 53,
+          "no_negative": 3,
+          "dropped_for_image_balance": 85
+        },
+        "train_fold3": {
+          "modality": 11,
+          "anatomy": 168,
+          "organ": 8,
+          "no_negative": 4,
+          "dropped_for_image_balance": 12
+        },
+        "train_fold4": {
+          "modality": 27,
+          "anatomy": 191,
+          "organ": 20,
+          "no_negative": 5,
+          "dropped_for_image_balance": 0
+        },
+        "val": {
+          "modality": 29,
+          "anatomy": 269,
+          "organ": 49,
+          "no_negative": 0,
+          "dropped_for_image_balance": 120
+        },
+        "test": {
+          "modality": 30,
+          "anatomy": 230,
+          "organ": 57,
+          "no_negative": 1,
+          "dropped_for_image_balance": 76
+        }
+      },
+      "leakage_checks": {
+        "images_in_multiple_splits": 0,
+        "groups_in_multiple_splits": 0
+      },
+      "shortcut_audit_test": {
+        "questions_with_both_labels": 1.0,
+        "image_label_mean_abs_dev_from_0.5": 0.19435320920644805,
+        "images_only_positive": 22,
+        "images_only_negative": 2,
+        "n_images": 104
+      },
+      "shortcut_audit_train": {
+        "questions_with_both_labels": 1.0,
+        "image_label_mean_abs_dev_from_0.5": 0.15937433747652724,
+        "images_only_positive": 70,
+        "images_only_negative": 10,
+        "n_images": 411
+      }
+    },
+    "2": {
+      "near_duplicate_groups": 397,
+      "largest_group": 41,
+      "images_per_split": {
+        "train": 378,
+        "test": 138,
+        "val": 126
+      },
+      "images_per_split_stratum": {
+        "CT|abdomen": {
+          "test": 26,
+          "train": 79,
+          "val": 28
+        },
+        "CT|chest": {
+          "test": 13,
+          "train": 40,
+          "val": 14
+        },
+        "CT|head": {
+          "test": 21,
+          "train": 2,
+          "val": 2
+        },
+        "CT|neck": {
+          "test": 6,
+          "train": 1,
+          "val": 9
+        },
+        "CT|pelvis": {
+          "test": 0,
+          "train": 41,
+          "val": 0
+        },
+        "MRI|abdomen": {
+          "test": 7,
+          "train": 22,
+          "val": 8
+        },
+        "MRI|chest": {
+          "test": 1,
+          "train": 2,
+          "val": 1
+        },
+        "MRI|head": {
+          "test": 28,
+          "train": 84,
+          "val": 28
+        },
+        "X-Ray|chest": {
+          "test": 36,
+          "train": 107,
+          "val": 36
+        }
+      },
+      "pairs_per_split_kind": {
+        "test": {
+          "anatomy": 244,
+          "compatible": 326,
+          "modality": 29,
+          "organ": 53
+        },
+        "train": {
+          "anatomy": 575,
+          "compatible": 821,
+          "modality": 82,
+          "organ": 164
+        },
+        "val": {
+          "anatomy": 191,
+          "compatible": 276,
+          "modality": 30,
+          "organ": 55
+        }
+      },
+      "generic_pairs_per_split": {
+        "train": 5984,
+        "test": 2404,
+        "val": 1960
+      },
+      "negative_sampling": {
+        "train_fold0": {
+          "modality": 28,
+          "anatomy": 165,
+          "organ": 25,
+          "no_negative": 3,
+          "dropped_for_image_balance": 12
+        },
+        "train_fold1": {
+          "modality": 20,
+          "anatomy": 171,
+          "organ": 46,
+          "no_negative": 3,
+          "dropped_for_image_balance": 73
+        },
+        "train_fold2": {
+          "modality": 12,
+          "anatomy": 132,
+          "organ": 14,
+          "no_negative": 3,
+          "dropped_for_image_balance": 10
+        },
+        "train_fold3": {
+          "modality": 15,
+          "anatomy": 129,
+          "organ": 48,
+          "no_negative": 0,
+          "dropped_for_image_balance": 29
+        },
+        "train_fold4": {
+          "modality": 16,
+          "anatomy": 193,
+          "organ": 69,
+          "no_negative": 2,
+          "dropped_for_image_balance": 138
+        },
+        "val": {
+          "modality": 31,
+          "anatomy": 280,
+          "organ": 65,
+          "no_negative": 4,
+          "dropped_for_image_balance": 100
+        },
+        "test": {
+          "modality": 29,
+          "anatomy": 299,
+          "organ": 53,
+          "no_negative": 4,
+          "dropped_for_image_balance": 55
+        }
+      },
+      "leakage_checks": {
+        "images_in_multiple_splits": 0,
+        "groups_in_multiple_splits": 0
+      },
+      "shortcut_audit_test": {
+        "questions_with_both_labels": 1.0,
+        "image_label_mean_abs_dev_from_0.5": 0.1351522746259588,
+        "images_only_positive": 17,
+        "images_only_negative": 3,
+        "n_images": 133
+      },
+      "shortcut_audit_train": {
+        "questions_with_both_labels": 1.0,
+        "image_label_mean_abs_dev_from_0.5": 0.18482665740169002,
+        "images_only_positive": 74,
+        "images_only_negative": 9,
+        "n_images": 363
+      }
+    },
+    "3": {
+      "near_duplicate_groups": 397,
+      "largest_group": 41,
+      "images_per_split": {
+        "train": 403,
+        "val": 131,
+        "test": 108
+      },
+      "images_per_split_stratum": {
+        "CT|abdomen": {
+          "test": 24,
+          "train": 73,
+          "val": 36
+        },
+        "CT|chest": {
+          "test": 10,
+          "train": 38,
+          "val": 19
+        },
+        "CT|head": {
+          "test": 2,
+          "train": 21,
+          "val": 2
+        },
+        "CT|neck": {
+          "test": 0,
+          "train": 15,
+          "val": 1
+        },
+        "CT|pelvis": {
+          "test": 0,
+          "train": 41,
+          "val": 0
+        },
+        "MRI|abdomen": {
+          "test": 7,
+          "train": 22,
+          "val": 8
+        },
+        "MRI|chest": {
+          "test": 1,
+          "train": 2,
+          "val": 1
+        },
+        "MRI|head": {
+          "test": 28,
+          "train": 84,
+          "val": 28
+        },
+        "X-Ray|chest": {
+          "test": 36,
+          "train": 107,
+          "val": 36
+        }
+      },
+      "pairs_per_split_kind": {
+        "test": {
+          "anatomy": 179,
+          "compatible": 246,
+          "modality": 26,
+          "organ": 41
+        },
+        "train": {
+          "anatomy": 651,
+          "compatible": 913,
+          "modality": 88,
+          "organ": 174
+        },
+        "val": {
+          "anatomy": 181,
+          "compatible": 290,
+          "modality": 28,
+          "organ": 81
+        }
+      },
+      "generic_pairs_per_split": {
+        "train": 6554,
+        "val": 2116,
+        "test": 1678
+      },
+      "negative_sampling": {
+        "train_fold0": {
+          "modality": 18,
+          "anatomy": 166,
+          "organ": 54,
+          "no_negative": 3,
+          "dropped_for_image_balance": 72
+        },
+        "train_fold1": {
+          "modality": 21,
+          "anatomy": 209,
+          "organ": 5,
+          "no_negative": 3,
+          "dropped_for_image_balance": 9
+        },
+        "train_fold2": {
+          "modality": 23,
+          "anatomy": 176,
+          "organ": 47,
+          "no_negative": 0,
+          "dropped_for_image_balance": 43
+        },
+        "train_fold3": {
+          "modality": 7,
+          "anatomy": 106,
+          "organ": 47,
+          "no_negative": 1,
+          "dropped_for_image_balance": 14
+        },
+        "train_fold4": {
+          "modality": 23,
+          "anatomy": 176,
+          "organ": 40,
+          "no_negative": 4,
+          "dropped_for_image_balance": 67
+        },
+        "val": {
+          "modality": 30,
+          "anatomy": 247,
+          "organ": 94,
+          "no_negative": 6,
+          "dropped_for_image_balance": 81
+        },
+        "test": {
+          "modality": 29,
+          "anatomy": 273,
+          "organ": 49,
+          "no_negative": 2,
+          "dropped_for_image_balance": 105
+        }
+      },
+      "leakage_checks": {
+        "images_in_multiple_splits": 0,
+        "groups_in_multiple_splits": 0
+      },
+      "shortcut_audit_test": {
+        "questions_with_both_labels": 1.0,
+        "image_label_mean_abs_dev_from_0.5": 0.19954297245963915,
+        "images_only_positive": 24,
+        "images_only_negative": 0,
+        "n_images": 108
+      },
+      "shortcut_audit_train": {
+        "questions_with_both_labels": 1.0,
+        "image_label_mean_abs_dev_from_0.5": 0.14867899776990684,
+        "images_only_positive": 53,
+        "images_only_negative": 5,
+        "n_images": 385
+      }
+    },
+    "4": {
+      "near_duplicate_groups": 397,
+      "largest_group": 41,
+      "images_per_split": {
+        "train": 389,
+        "val": 140,
+        "test": 113
+      },
+      "images_per_split_stratum": {
+        "CT|abdomen": {
+          "test": 25,
+          "train": 81,
+          "val": 27
+        },
+        "CT|chest": {
+          "test": 13,
+          "train": 41,
+          "val": 13
+        },
+        "CT|head": {
+          "test": 2,
+          "train": 2,
+          "val": 21
+        },
+        "CT|neck": {
+          "test": 0,
+          "train": 9,
+          "val": 7
+        },
+        "CT|pelvis": {
+          "test": 0,
+          "train": 41,
+          "val": 0
+        },
+        "MRI|abdomen": {
+          "test": 8,
+          "train": 22,
+          "val": 7
+        },
+        "MRI|chest": {
+          "test": 1,
+          "train": 2,
+          "val": 1
+        },
+        "MRI|head": {
+          "test": 28,
+          "train": 84,
+          "val": 28
+        },
+        "X-Ray|chest": {
+          "test": 36,
+          "train": 107,
+          "val": 36
+        }
+      },
+      "pairs_per_split_kind": {
+        "test": {
+          "anatomy": 152,
+          "compatible": 262,
+          "modality": 26,
+          "organ": 84
+        },
+        "train": {
+          "anatomy": 567,
+          "compatible": 823,
+          "modality": 88,
+          "organ": 168
+        },
+        "val": {
+          "anatomy": 285,
+          "compatible": 368,
+          "modality": 25,
+          "organ": 58
+        }
+      },
+      "generic_pairs_per_split": {
+        "train": 5936,
+        "val": 2546,
+        "test": 1866
+      },
+      "negative_sampling": {
+        "train_fold0": {
+          "modality": 28,
+          "anatomy": 158,
+          "organ": 28,
+          "no_negative": 6,
+          "dropped_for_image_balance": 18
+        },
+        "train_fold1": {
+          "modality": 11,
+          "anatomy": 140,
+          "organ": 26,
+          "no_negative": 1,
+          "dropped_for_image_balance": 28
+        },
+        "train_fold2": {
+          "modality": 11,
+          "anatomy": 145,
+          "organ": 91,
+          "no_negative": 0,
+          "dropped_for_image_balance": 104
+        },
+        "train_fold3": {
+          "modality": 31,
+          "anatomy": 153,
+          "organ": 12,
+          "no_negative": 3,
+          "dropped_for_image_balance": 7
+        },
+        "train_fold4": {
+          "modality": 13,
+          "anatomy": 171,
+          "organ": 57,
+          "no_negative": 1,
+          "dropped_for_image_balance": 95
+        },
+        "val": {
+          "modality": 28,
+          "anatomy": 344,
+          "organ": 59,
+          "no_negative": 6,
+          "dropped_for_image_balance": 63
+        },
+        "test": {
+          "modality": 29,
+          "anatomy": 215,
+          "organ": 91,
+          "no_negative": 1,
+          "dropped_for_image_balance": 73
+        }
+      },
+      "leakage_checks": {
+        "images_in_multiple_splits": 0,
+        "groups_in_multiple_splits": 0
+      },
+      "shortcut_audit_test": {
+        "questions_with_both_labels": 1.0,
+        "image_label_mean_abs_dev_from_0.5": 0.16016900359005623,
+        "images_only_positive": 19,
+        "images_only_negative": 1,
+        "n_images": 111
+      },
+      "shortcut_audit_train": {
+        "questions_with_both_labels": 1.0,
+        "image_label_mean_abs_dev_from_0.5": 0.19332560636036572,
+        "images_only_positive": 79,
+        "images_only_negative": 10,
+        "n_images": 374
+      }
+    }
+  }
+}

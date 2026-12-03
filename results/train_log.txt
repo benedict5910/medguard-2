@@ -1,0 +1,176 @@
+
+=== seed 0 ===
+  detectors fitted in 4.0s; organ probes: ['bladder', 'brain', 'colon', 'esophagus', 'femoral head', 'heart', 'kidney', 'liver', 'lung', 'rectum', 'small bowel', 'spleen', 'stomach']
+  main fusion selected on validation NLL: lr
+                              model  auroc    acc    ece  coverage  selective_accuracy  unsafe_accept_rate
+0                    Majority class  0.500  0.500  0.000     0.000                 NaN               0.000
+1                      Random score  0.482  0.465  0.044     0.000                 NaN               0.000
+2              Text-only classifier  0.500  0.500  0.000     0.000                 NaN               0.000
+3             Image-only classifier  0.606  0.588  0.077     0.000                 NaN               0.000
+4             Raw BiomedCLIP cosine  0.835  0.759  0.054     0.385               0.893               0.049
+5     Rule: modality+anatomy (hard)  0.883  0.883  0.021     0.383               1.000               0.000
+6   Rule: modality x anatomy (soft)  0.870  0.868  0.093     0.383               1.000               0.000
+7      End-to-end MLP on embeddings  0.980  0.918  0.029     0.909               0.948               0.037
+8      Detector: semantic head only  0.975  0.924  0.019     0.883               0.946               0.029
+9            Detector: modality (A)  0.633  0.582  0.018     0.099               1.000               0.000
+10            Detector: anatomy (B)  0.940  0.864  0.041     0.475               0.922               0.021
+11           Detector: semantic (C)  0.982  0.936  0.021     0.928               0.956               0.025
+12             MedGuard fusion (LR)  0.989  0.949  0.022     0.944               0.965               0.025
+13            MedGuard fusion (GBM)  0.986  0.944  0.020     0.961               0.946               0.037
+14             Ablation: - modality  0.984  0.940  0.032     0.899               0.963               0.025
+15              Ablation: - anatomy  0.985  0.934  0.018     0.934               0.960               0.025
+16             Ablation: - semantic  0.968  0.916  0.028     0.928               0.938               0.058
+17          Ablation: - uncertainty  0.988  0.944  0.023     0.953               0.955               0.021
+18          Ablation: - calibration  0.989  0.949  0.023     0.944               0.965               0.025
+
+=== seed 1 ===
+  detectors fitted in 4.0s; organ probes: ['bladder', 'brain', 'brain stem', 'colon', 'duodenum', 'esophagus', 'femoral head', 'heart', 'kidney', 'larynx', 'liver', 'lung', 'mandible', 'parotid', 'rectum', 'small bowel', 'spleen', 'stomach']
+  main fusion selected on validation NLL: lr
+                              model  auroc    acc    ece  coverage  selective_accuracy  unsafe_accept_rate
+0                    Majority class  0.500  0.500  0.000     0.000                 NaN               0.000
+1                      Random score  0.467  0.469  0.042     0.000                 NaN               0.000
+2              Text-only classifier  0.500  0.500  0.000     0.000                 NaN               0.000
+3             Image-only classifier  0.604  0.568  0.032     0.000                 NaN               0.000
+4             Raw BiomedCLIP cosine  0.848  0.753  0.046     0.297               0.944               0.017
+5     Rule: modality+anatomy (hard)  0.898  0.898  0.027     0.398               1.000               0.000
+6   Rule: modality x anatomy (soft)  0.923  0.898  0.059     0.477               0.965               0.004
+7      End-to-end MLP on embeddings  0.981  0.932  0.030     1.000               0.934               0.100
+8      Detector: semantic head only  0.978  0.938  0.025     0.973               0.938               0.095
+9            Detector: modality (A)  0.647  0.573  0.014     0.116               1.000               0.000
+10            Detector: anatomy (B)  0.927  0.861  0.046     0.388               0.973               0.000
+11           Detector: semantic (C)  0.986  0.936  0.024     0.977               0.938               0.095
+12             MedGuard fusion (LR)  0.991  0.942  0.027     1.000               0.932               0.108
+13            MedGuard fusion (GBM)  0.988  0.938  0.032     0.998               0.936               0.091
+14             Ablation: - modality  0.988  0.940  0.036     0.981               0.941               0.087
+15              Ablation: - anatomy  0.988  0.940  0.022     0.998               0.933               0.108
+16             Ablation: - semantic  0.979  0.921  0.047     0.907               0.947               0.058
+17          Ablation: - uncertainty  0.991  0.948  0.027     0.996               0.942               0.095
+18          Ablation: - calibration  0.991  0.942  0.031     1.000               0.932               0.108
+
+=== seed 2 ===
+  detectors fitted in 3.5s; organ probes: ['bladder', 'brain', 'colon', 'duodenum', 'femoral head', 'heart', 'kidney', 'liver', 'lung', 'rectum', 'small bowel', 'spleen']
+  main fusion selected on validation NLL: lr
+                              model  auroc    acc    ece  coverage  selective_accuracy  unsafe_accept_rate
+0                    Majority class  0.500  0.500  0.000     0.000                 NaN               0.000
+1                      Random score  0.508  0.486  0.029     0.000                 NaN               0.000
+2              Text-only classifier  0.500  0.500  0.000     0.000                 NaN               0.000
+3             Image-only classifier  0.545  0.537  0.035     0.000                 NaN               0.000
+4             Raw BiomedCLIP cosine  0.885  0.790  0.043     0.460               0.933               0.028
+5     Rule: modality+anatomy (hard)  0.874  0.874  0.028     0.380               0.992               0.000
+6   Rule: modality x anatomy (soft)  0.908  0.833  0.096     0.505               0.964               0.031
+7      End-to-end MLP on embeddings  0.987  0.936  0.025     0.979               0.942               0.080
+8      Detector: semantic head only  0.983  0.934  0.029     0.857               0.971               0.021
+9            Detector: modality (A)  0.589  0.540  0.015     0.083               1.000               0.000
+10            Detector: anatomy (B)  0.919  0.885  0.067     0.357               1.000               0.000
+11           Detector: semantic (C)  0.988  0.945  0.033     0.933               0.967               0.037
+12             MedGuard fusion (LR)  0.995  0.965  0.036     0.936               0.987               0.018
+13            MedGuard fusion (GBM)  0.991  0.952  0.038     0.903               0.980               0.034
+14             Ablation: - modality  0.993  0.959  0.033     0.928               0.985               0.018
+15              Ablation: - anatomy  0.990  0.945  0.037     0.931               0.964               0.055
+16             Ablation: - semantic  0.980  0.929  0.050     0.825               0.959               0.067
+17          Ablation: - uncertainty  0.995  0.960  0.032     0.946               0.984               0.025
+18          Ablation: - calibration  0.995  0.965  0.023     0.936               0.987               0.018
+
+=== seed 3 ===
+  detectors fitted in 3.8s; organ probes: ['bladder', 'brain', 'brain stem', 'colon', 'duodenum', 'esophagus', 'femoral head', 'heart', 'kidney', 'larynx', 'liver', 'lung', 'mandible', 'parotid', 'rectum', 'small bowel', 'spleen']
+  main fusion selected on validation NLL: lr
+                              model  auroc    acc    ece  coverage  selective_accuracy  unsafe_accept_rate
+0                    Majority class  0.500  0.500  0.000     0.000                 NaN               0.000
+1                      Random score  0.516  0.526  0.016     0.000                 NaN               0.000
+2              Text-only classifier  0.500  0.500  0.000     0.000                 NaN               0.000
+3             Image-only classifier  0.616  0.600  0.044     0.000                 NaN               0.000
+4             Raw BiomedCLIP cosine  0.881  0.801  0.038     0.114               1.000               0.000
+5     Rule: modality+anatomy (hard)  0.917  0.917  0.040     0.417               1.000               0.000
+6   Rule: modality x anatomy (soft)  0.928  0.917  0.030     0.465               0.978               0.000
+7      End-to-end MLP on embeddings  0.988  0.927  0.027     0.943               0.950               0.033
+8      Detector: semantic head only  0.985  0.923  0.026     0.955               0.947               0.045
+9            Detector: modality (A)  0.645  0.589  0.024     0.102               1.000               0.000
+10            Detector: anatomy (B)  0.935  0.874  0.048     0.472               0.897               0.000
+11           Detector: semantic (C)  0.986  0.931  0.037     0.919               0.962               0.024
+12             MedGuard fusion (LR)  0.991  0.933  0.044     0.953               0.947               0.012
+13            MedGuard fusion (GBM)  0.991  0.925  0.042     0.957               0.947               0.012
+14             Ablation: - modality  0.986  0.921  0.044     0.933               0.952               0.012
+15              Ablation: - anatomy  0.987  0.923  0.034     0.927               0.965               0.012
+16             Ablation: - semantic  0.970  0.927  0.059     0.919               0.912               0.037
+17          Ablation: - uncertainty  0.991  0.935  0.035     0.963               0.947               0.016
+18          Ablation: - calibration  0.991  0.933  0.045     0.953               0.947               0.012
+
+=== seed 4 ===
+  detectors fitted in 3.6s; organ probes: ['bladder', 'brain', 'colon', 'duodenum', 'esophagus', 'femoral head', 'heart', 'kidney', 'liver', 'lung', 'rectum', 'small bowel', 'spleen']
+  main fusion selected on validation NLL: lr
+                              model  auroc    acc    ece  coverage  selective_accuracy  unsafe_accept_rate
+0                    Majority class  0.500  0.500  0.000     0.000                 NaN               0.000
+1                      Random score  0.490  0.496  0.014     0.000                 NaN               0.000
+2              Text-only classifier  0.500  0.500  0.000     0.000                 NaN               0.000
+3             Image-only classifier  0.597  0.555  0.023     0.000                 NaN               0.000
+4             Raw BiomedCLIP cosine  0.855  0.800  0.064     0.412               0.907               0.061
+5     Rule: modality+anatomy (hard)  0.840  0.840  0.048     0.340               1.000               0.000
+6   Rule: modality x anatomy (soft)  0.856  0.849  0.076     0.353               0.995               0.000
+7      End-to-end MLP on embeddings  0.977  0.899  0.043     0.914               0.937               0.088
+8      Detector: semantic head only  0.969  0.897  0.035     0.872               0.945               0.057
+9            Detector: modality (A)  0.653  0.544  0.010     0.095               1.000               0.000
+10            Detector: anatomy (B)  0.846  0.838  0.089     0.504               0.871               0.088
+11           Detector: semantic (C)  0.977  0.912  0.033     0.935               0.943               0.053
+12             MedGuard fusion (LR)  0.981  0.914  0.035     1.000               0.922               0.076
+13            MedGuard fusion (GBM)  0.980  0.914  0.037     0.990               0.921               0.095
+14             Ablation: - modality  0.977  0.912  0.037     1.000               0.910               0.122
+15              Ablation: - anatomy  0.979  0.918  0.029     0.935               0.943               0.042
+16             Ablation: - semantic  0.960  0.885  0.057     0.876               0.926               0.099
+17          Ablation: - uncertainty  0.981  0.918  0.041     1.000               0.920               0.107
+18          Ablation: - calibration  0.981  0.914  0.028     1.000               0.922               0.076
+
+saved artifacts\gate.joblib  main=MedGuard fusion (LR)  T=0.987 tau_accept=0.796 tau_reject=0.441
+{
+ "n": 486,
+ "pos_rate": 0.5,
+ "auroc": 0.98850954292198,
+ "auprc": 0.9856705050861148,
+ "auprc_incompatible": 0.9903723010790005,
+ "tn": 230,
+ "fp": 13,
+ "fn": 12,
+ "tp": 231,
+ "fpr": 0.053497942386831275,
+ "fnr": 0.04938271604938271,
+ "macro_f1": 0.9485594529943479,
+ "acc": 0.948559670781893,
+ "precision": 0.9467213114754098,
+ "recall": 0.9506172839506173,
+ "f1": 0.9486652977412731,
+ "ece": 0.02244948665036772,
+ "brier": 0.03954312884083941,
+ "nll": 0.13316998112904768,
+ "aurc": 0.0063428556236471215,
+ "accept_rate": 0.4567901234567901,
+ "reject_rate": 0.4876543209876543,
+ "abstain_rate": 0.05555555555555555,
+ "coverage": 0.9444444444444444,
+ "selective_accuracy": 0.9651416122004357,
+ "accept_precision": 0.972972972972973,
+ "reject_precision": 0.9578059071729957,
+ "unsafe_accept_rate": 0.024691358024691357,
+ "compatible_rejected_rate": 0.0411522633744856
+}
+                              model  auroc_mean  auroc_std  acc_mean  ece_mean  coverage_mean  selective_accuracy_mean
+0                    Majority class    0.500000   0.000000  0.500000  0.000000       0.000000                      NaN
+1                      Random score    0.492660   0.019891  0.488541  0.029062       0.000000                      NaN
+2              Text-only classifier    0.500000   0.000000  0.500000  0.000000       0.000000                      NaN
+3             Image-only classifier    0.593715   0.027813  0.569738  0.042301       0.000000                      NaN
+4             Raw BiomedCLIP cosine    0.860804   0.021420  0.780536  0.048764       0.333522                 0.935569
+5     Rule: modality+anatomy (hard)    0.882330   0.028805  0.882330  0.032714       0.383557                 0.998387
+6   Rule: modality x anatomy (soft)    0.896986   0.032326  0.873076  0.070802       0.436599                 0.980301
+7      End-to-end MLP on embeddings    0.982490   0.004753  0.922100  0.030785       0.949041                 0.942276
+8      Detector: semantic head only    0.978049   0.006122  0.923078  0.026707       0.908106                 0.949607
+9            Detector: modality (A)    0.633098   0.025776  0.565624  0.016078       0.098963                 1.000000
+10            Detector: anatomy (B)    0.913512   0.038355  0.864387  0.058236       0.439200                 0.932621
+11           Detector: semantic (C)    0.983741   0.004633  0.931958  0.029351       0.938298                 0.953287
+12             MedGuard fusion (LR)    0.989157   0.005314  0.940448  0.032751       0.966656                 0.950403
+13            MedGuard fusion (GBM)    0.987062   0.004472  0.934715  0.033898       0.961996                 0.945914
+                     model  auroc_mean  auroc_std  ece_mean  coverage_mean  selective_accuracy_mean  unsafe_accept_rate_mean
+0     MedGuard fusion (LR)    0.989157   0.005314  0.032751       0.966656                 0.950403                 0.047902
+1    MedGuard fusion (GBM)    0.987062   0.004472  0.033898       0.961996                 0.945914                 0.053936
+2     Ablation: - modality    0.985683   0.005939  0.036628       0.948269                 0.950338                 0.052913
+3      Ablation: - anatomy    0.985810   0.004384  0.028110       0.945001                 0.953070                 0.048394
+4     Ablation: - semantic    0.971229   0.008154  0.048413       0.890886                 0.936364                 0.063802
+5  Ablation: - uncertainty    0.989406   0.005111  0.031663       0.971652                 0.949442                 0.052736
+6  Ablation: - calibration    0.989157   0.005314  0.029765       0.966656                 0.950403                 0.047902

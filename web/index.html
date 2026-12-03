@@ -3,177 +3,388 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedGuard 2.0 · Reliability Gate</title>
+<title>MedGuard 2.0 — Cross-Modal Reliability Gate</title>
 <style>
-  :root{
-    --bg:#0e1116;--panel:#161b22;--line:#262c36;--ink:#e6e9ee;--mute:#8b94a3;
-    --accept:#2fb67c;--reject:#e5534b;--abstain:#e0a43a;--accent:#6aa4ff;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  header{display:flex;align-items:baseline;gap:14px;padding:22px 32px;border-bottom:1px solid var(--line)}
-  header h1{font-size:19px;margin:0;letter-spacing:.2px}
-  header span{color:var(--mute);font-size:13px}
-  #status{margin-left:auto;font:12px var(--mono);color:var(--mute)}
-  #status.ok::before{content:"● ";color:var(--accept)} #status.bad::before{content:"● ";color:var(--reject)}
-  main{display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:24px;padding:24px 32px;max-width:1280px;margin:auto}
-  @media(max-width:900px){main{grid-template-columns:1fr}}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
-  .label{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mute);margin:0 0 8px}
-  #drop{border:1.5px dashed var(--line);border-radius:8px;aspect-ratio:1;display:grid;place-items:center;cursor:pointer;
-        overflow:hidden;background:#0b0e13;transition:border-color .15s}
-  #drop:hover,#drop.over{border-color:var(--accent)}
-  #drop img{width:100%;height:100%;object-fit:contain}
-  #drop p{color:var(--mute);text-align:center;padding:20px}
-  textarea{width:100%;min-height:72px;resize:vertical;background:#0b0e13;color:var(--ink);border:1px solid var(--line);
-           border-radius:8px;padding:10px 12px;font:inherit;margin-top:16px}
-  textarea:focus{outline:none;border-color:var(--accent)}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
-  .chip{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);cursor:pointer;background:none}
-  .chip:hover{color:var(--ink);border-color:var(--mute)}
-  button.go{width:100%;padding:11px;border:0;border-radius:8px;background:var(--accent);color:#06101f;font-weight:600;font-size:15px;cursor:pointer}
-  button.go:disabled{opacity:.45;cursor:not-allowed}
-  #empty{color:var(--mute);display:grid;place-items:center;min-height:420px;text-align:center}
-  #result{display:none}
-  .verdict{display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:10px;border:1px solid}
-  .verdict .word{font-size:26px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-  .verdict .why{color:var(--ink);opacity:.85}
-  .v-accept{border-color:var(--accept);background:rgba(47,182,124,.08)} .v-accept .word{color:var(--accept)}
-  .v-reject{border-color:var(--reject);background:rgba(229,83,75,.08)} .v-reject .word{color:var(--reject)}
-  .v-abstain{border-color:var(--abstain);background:rgba(224,164,58,.08)} .v-abstain .word{color:var(--abstain)}
-  .gauge{margin:26px 0 8px;position:relative;height:12px;border-radius:6px;
-         background:linear-gradient(90deg,rgba(229,83,75,.35),rgba(224,164,58,.35) 50%,rgba(47,182,124,.35))}
-  .gauge .tick{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--mute)}
-  .gauge .tick span{position:absolute;top:-18px;transform:translateX(-50%);font:11px var(--mono);color:var(--mute);white-space:nowrap}
-  .gauge .needle{position:absolute;top:-7px;width:4px;height:26px;border-radius:2px;background:var(--ink);transform:translateX(-50%);
-                 transition:left .5s cubic-bezier(.2,.8,.2,1)}
-  .pval{font:13px var(--mono);color:var(--mute);display:flex;justify-content:space-between}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
-  @media(max-width:1100px){.grid3{grid-template-columns:1fr}}
-  .card{border:1px solid var(--line);border-radius:8px;padding:14px}
-  .card h3{margin:0 0 2px;font-size:14px}
-  .card .sub{font-size:12px;color:var(--mute);margin-bottom:10px}
-  .score{font:600 22px var(--mono)}
-  .row{display:grid;grid-template-columns:62px 1fr 1fr;gap:6px;align-items:center;font-size:12px;margin:3px 0}
-  .bar{height:7px;border-radius:4px;background:#0b0e13;overflow:hidden}
-  .bar i{display:block;height:100%;border-radius:4px}
-  .bi i{background:var(--accent)} .bq i{background:#b48cff}
-  .legend{font-size:11px;color:var(--mute);display:flex;gap:12px;margin-top:8px}
-  .legend b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-  .note{font-size:12px;color:var(--mute);margin-top:4px}
-  footer{max-width:1280px;margin:0 auto;padding:0 32px 30px;color:var(--mute);font-size:12px}
-  .err{color:var(--reject);margin-top:10px;font-size:13px}
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --border:#e3e6ea; --text:#191919; --text2:#5f6670; --muted:#8a919a;
+  --accent:#257de0; --accent-soft:#e8f1fc; --gray:#b4b4b4;
+  --ok:#0a7d32; --ok-bg:#e6f4ea; --bad:#c62828; --bad-bg:#fdecea; --warn:#9a6400; --warn-bg:#fff4dc;
+  --s2:#f47230; --s3:#00b894; --radius:10px; --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;gap:18px;position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;font-weight:650}
+header .sub{color:var(--text2);font-size:12.5px}
+nav{margin-left:auto;display:flex;gap:4px}
+nav button{border:0;background:none;padding:8px 14px;border-radius:8px;font:inherit;color:var(--text2);cursor:pointer}
+nav button.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--border);color:var(--text2);white-space:nowrap}
+.pill.ready{color:var(--ok);border-color:#b7dfc3;background:var(--ok-bg)}
+.pill.error{color:var(--bad);border-color:#f2b8b5;background:var(--bad-bg)}
+.banner{background:#fffaf0;border-bottom:1px solid #f1e2c0;color:#6b5000;padding:8px 28px;font-size:12.5px}
+main{max-width:1280px;margin:0 auto;padding:22px 28px 60px}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:20px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.card h2{font-size:14px;margin:0 0 12px;font-weight:650}
+.card h3{font-size:12px;margin:16px 0 8px;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.drop{border:1.5px dashed #c9ced4;border-radius:var(--radius);min-height:220px;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;color:var(--text2);text-align:center;padding:10px;background:#fafbfc;overflow:hidden}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop img{max-width:100%;max-height:300px;border-radius:6px}
+textarea{width:100%;min-height:70px;font:inherit;padding:10px;border:1px solid var(--border);border-radius:8px;resize:vertical;margin-top:12px}
+button.primary{width:100%;margin-top:12px;padding:11px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:600 14px system-ui;cursor:pointer}
+button.primary:disabled{opacity:.5;cursor:not-allowed}
+.examples{display:flex;flex-direction:column;gap:6px}
+.ex{border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:#fff;cursor:pointer;text-align:left;font:inherit}
+.ex:hover{border-color:var(--accent)}
+.ex b{font-size:12.5px}.ex div{font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.decision{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--radius);margin-bottom:14px}
+.decision .icon{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff}
+.decision .label{font-size:20px;font-weight:700;letter-spacing:.02em}
+.decision.ACCEPT{background:var(--ok-bg)} .decision.ACCEPT .icon{background:var(--ok)} .decision.ACCEPT .label{color:var(--ok)}
+.decision.REJECT{background:var(--bad-bg)} .decision.REJECT .icon{background:var(--bad)} .decision.REJECT .label{color:var(--bad)}
+.decision.ABSTAIN{background:var(--warn-bg)} .decision.ABSTAIN .icon{background:var(--warn)} .decision.ABSTAIN .label{color:var(--warn)}
+.gauge{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--bad-bg),#f3f4f6 50%,var(--ok-bg));border:1px solid var(--border);margin:26px 0 22px}
+.gauge .mark{position:absolute;top:-5px;width:3px;height:22px;background:var(--text);border-radius:2px}
+.gauge .thr{position:absolute;top:-2px;height:16px;border-left:2px dashed var(--text2)}
+.gauge .lab{position:absolute;font-size:11px;color:var(--text2);transform:translateX(-50%);white-space:nowrap}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bar{display:grid;grid-template-columns:170px 1fr 52px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.bar .track{height:8px;background:#eef0f3;border-radius:4px;overflow:hidden}
+.bar .fill{height:100%;border-radius:4px;background:var(--accent)}
+.bar .v{font-family:var(--mono);font-size:12px;text-align:right}
+.findings li{margin:4px 0}
+.chip{display:inline-block;padding:2px 8px;border-radius:99px;background:#f0f2f5;font-size:12px;margin:2px 4px 2px 0}
+.muted{color:var(--text2)} .small{font-size:12px}
+.err{background:var(--bad-bg);color:var(--bad);border:1px solid #f2b8b5;border-radius:8px;padding:10px 12px;margin-top:12px}
+.spinner{width:22px;height:22px;border:3px solid #dbe6f5;border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;display:inline-block;vertical-align:middle;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{color:var(--muted);text-align:center;padding:60px 10px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.kpi .n{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12px;color:var(--text2)}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dash .wide{grid-column:1/-1}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--text2);font-weight:600;background:#fafbfc}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.cm td{text-align:center;font-size:14px;width:33%}
+svg text{font:11px system-ui;fill:var(--text2)}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;padding:6px 9px;border-radius:6px;font-size:12px;opacity:0;transition:opacity .1s;z-index:20;max-width:280px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--text2);margin-top:6px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--c);vertical-align:-1px}
+.note{font-size:12px;color:var(--text2);margin-top:8px}
+@media (max-width:980px){.grid,.dash,.cols{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <header>
-  <h1>MedGuard 2.0</h1>
-  <span>Uncertainty-aware cross-modal reliability gate for medical VQA</span>
-  <div id="status">connecting…</div>
+  <div>
+    <h1>MedGuard 2.0</h1>
+    <div class="sub">Uncertainty-aware cross-modal reliability gating for medical VQA</div>
+  </div>
+  <span id="status" class="pill">connecting…</span>
+  <nav><button id="tab-analyze" class="active">Analyze</button><button id="tab-results">Research results</button></nav>
 </header>
+<div class="banner"><b>Research prototype.</b> MedGuard judges whether a question is <i>compatible</i> with an image (whether it can sensibly be answered for that image). It does not diagnose and is not clinically validated.</div>
 
 <main>
-  <section class="panel">
-    <p class="label">Image</p>
-    <div id="drop"><p>Drop a CT, MRI or X-ray image here<br>or click to choose</p></div>
-    <input id="file" type="file" accept="image/*" hidden>
-    <textarea id="q" placeholder="Ask a question about the image…"></textarea>
-    <div class="chips">
-      <button class="chip">Is the liver abnormal?</button>
-      <button class="chip">Does the lung look healthy?</button>
-      <button class="chip">Is this a brain MRI?</button>
-      <button class="chip">What modality is used?</button>
-    </div>
-    <button class="go" id="go" disabled>Assess reliability</button>
-    <div class="err" id="err"></div>
-  </section>
-
-  <section class="panel">
-    <div id="empty"><div>Upload an image and ask a question.<br>The gate decides whether a VQA model should answer.</div></div>
-    <div id="result">
-      <div class="verdict" id="verdict"><div class="word" id="word"></div><div class="why" id="why"></div></div>
-      <div class="gauge" id="gauge"><div class="needle" id="needle"></div></div>
-      <div class="pval"><span>incompatible</span><span id="pv"></span><span>compatible</span></div>
-      <div class="grid3">
-        <div class="card"><h3>Modality</h3><div class="sub" id="modsub"></div><div class="score" id="modscore"></div><div id="modrows"></div></div>
-        <div class="card"><h3>Anatomy</h3><div class="sub" id="regsub"></div><div class="score" id="regscore"></div><div id="regrows"></div></div>
-        <div class="card"><h3>Semantic</h3><div class="sub">Learned image–question compatibility</div><div class="score" id="semscore"></div>
-          <div class="note" id="cos"></div><div class="note" id="lat"></div></div>
+<section id="view-analyze">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Input</h2>
+        <label id="drop" class="drop" for="file"><div id="dropmsg"><b>Drop a CT, MRI or X-ray image</b><br><span class="small">or click to choose (PNG / JPEG)</span></div></label>
+        <input id="file" type="file" accept="image/*" hidden>
+        <textarea id="question" placeholder="Ask a question about the image, e.g. “Where is the liver?”"></textarea>
+        <button id="go" class="primary" disabled>Analyze</button>
+        <div id="err"></div>
       </div>
-      <div class="legend"><span><b style="background:var(--accent)"></b>image</span><span><b style="background:#b48cff"></b>question</span></div>
+      <div class="card" style="margin-top:16px">
+        <h2>Held-out SLAKE examples</h2>
+        <div class="small muted" style="margin-bottom:8px">Images from the test split (never seen in training). Clicking loads the input; the result comes from live inference.</div>
+        <div id="examples" class="examples"><span class="muted small">loading…</span></div>
+      </div>
     </div>
-  </section>
+    <div class="card" id="result"><div class="empty">Upload an image and ask a question to see the gate's assessment.</div></div>
+  </div>
+</section>
+
+<section id="view-results" hidden>
+  <div id="dash"><div class="empty"><span class="spinner"></span>Loading experiment results…</div></div>
+</section>
 </main>
-<footer>Research prototype. Outputs come from models trained on SLAKE and are not validated for clinical use.</footer>
+<div id="tip"></div>
 
 <script>
-const $ = id => document.getElementById(id);
-let file = null;
+const $ = s => document.querySelector(s);
+const fmt = (x, d=3) => (x === null || x === undefined || Number.isNaN(x)) ? "—" : Number(x).toFixed(d);
+const pct = (x, d=1) => (x === null || x === undefined || Number.isNaN(x)) ? "—" : (100*x).toFixed(d) + "%";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let file = null, ready = false;
 
-fetch('/api/health').then(r => r.ok ? r.json() : r.json().then(e => Promise.reject(e.detail)))
-  .then(h => { $('status').textContent = `gate ready · ${h.fusion} · T=${h.temperature.toFixed(2)} · ${h.device}`; $('status').className = 'ok'; })
-  .catch(e => { $('status').textContent = typeof e === 'string' ? e : 'backend unreachable'; $('status').className = 'bad'; });
-
-const drop = $('drop');
-drop.onclick = () => $('file').click();
-$('file').onchange = e => setFile(e.target.files[0]);
-drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
-drop.ondragleave = () => drop.classList.remove('over');
-drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); setFile(e.dataTransfer.files[0]); };
-document.querySelectorAll('.chip').forEach(c => c.onclick = () => { $('q').value = c.textContent; ready(); });
-$('q').oninput = ready;
-
-function setFile(f) {
-  if (!f) return;
-  file = f;
-  const img = new Image(); img.src = URL.createObjectURL(f);
-  drop.innerHTML = ''; drop.appendChild(img); ready();
+// ---------------------------------------------------------------- tabs & status
+for (const [b, v] of [["#tab-analyze","#view-analyze"],["#tab-results","#view-results"]]) {
+  $(b).onclick = () => {
+    document.querySelectorAll("nav button").forEach(x => x.classList.remove("active"));
+    $(b).classList.add("active");
+    $("#view-analyze").hidden = v !== "#view-analyze"; $("#view-results").hidden = v !== "#view-results";
+    if (v === "#view-results") loadResults();
+  };
 }
-function ready() { $('go').disabled = !(file && $('q').value.trim()); }
-
-$('go').onclick = async () => {
-  $('err').textContent = ''; $('go').disabled = true; $('go').textContent = 'Assessing…';
-  const fd = new FormData(); fd.append('image', file); fd.append('question', $('q').value.trim());
+async function poll() {
   try {
-    const r = await fetch('/api/assess', { method: 'POST', body: fd });
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.detail || r.statusText);
-    render(d);
-  } catch (e) { $('err').textContent = e.message; }
-  $('go').textContent = 'Assess reliability'; ready();
-};
-
-const pct = x => (100 * x).toFixed(0) + '%';
-function rows(img, q) {
-  return Object.keys(img).map(k => `<div class="row"><span>${k}</span>
-    <div class="bar bi"><i style="width:${pct(img[k])}"></i></div>
-    <div class="bar bq"><i style="width:${pct(q[k])}"></i></div></div>`).join('');
+    const h = await (await fetch("/api/health")).json();
+    const el = $("#status");
+    ready = h.model_status === "ready";
+    el.className = "pill " + (ready ? "ready" : h.model_status === "error" ? "error" : "");
+    el.textContent = ready ? "model ready" : h.model_status === "error" ? "model failed to load" : "loading model…";
+    if (h.error) el.title = h.error;
+    updateBtn();
+    if (!ready && h.model_status !== "error") setTimeout(poll, 1500);
+  } catch { $("#status").textContent = "server unreachable"; $("#status").className = "pill error"; setTimeout(poll, 3000); }
 }
-function render(d) {
-  $('empty').style.display = 'none'; $('result').style.display = 'block';
-  $('verdict').className = 'verdict v-' + d.decision;
-  $('word').textContent = d.decision; $('why').textContent = d.explanation;
-  const g = $('gauge'); g.querySelectorAll('.tick').forEach(t => t.remove());
-  const ta = d.thresholds.accept, tr = d.thresholds.reject;
-  [[tr, 'reject ≤'], [ta, 'accept ≥']].forEach(([v, l], i) => {
-    if (i === 1 && ta === tr) return;
-    const t = document.createElement('div'); t.className = 'tick'; t.style.left = pct(v);
-    t.innerHTML = `<span>${l} ${v.toFixed(2)}</span>`; g.appendChild(t);
+poll();
+
+// ---------------------------------------------------------------- input
+const drop = $("#drop");
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); };
+$("#file").onchange = e => e.target.files[0] && setFile(e.target.files[0]);
+$("#question").oninput = updateBtn;
+function setFile(f) {
+  file = f;
+  const url = URL.createObjectURL(f);
+  drop.innerHTML = `<img alt="preview" src="${url}">`;
+  updateBtn();
+}
+function updateBtn() { $("#go").disabled = !(ready && file && $("#question").value.trim()); }
+
+async function loadExamples() {
+  try {
+    const ex = await (await fetch("/api/examples")).json();
+    if (!ex.length) { $("#examples").innerHTML = '<span class="muted small">No examples (run scripts/06_demo_and_latency.py).</span>'; return; }
+    $("#examples").innerHTML = "";
+    for (const e of ex) {
+      const b = document.createElement("button");
+      b.className = "ex";
+      b.innerHTML = `<b>${esc(e.title)}</b><div>${esc(e.question)}</div>`;
+      b.title = "Ground truth: " + e.ground_truth;
+      b.onclick = async () => {
+        const blob = await (await fetch(`/api/examples/${e.id}/image`)).blob();
+        setFile(new File([blob], e.id + ".png", {type: blob.type}));
+        $("#question").value = e.question; updateBtn();
+        $("#result").dataset.truth = e.ground_truth;
+        if (ready) analyze();
+      };
+      $("#examples").appendChild(b);
+    }
+  } catch { $("#examples").innerHTML = '<span class="muted small">Could not load examples.</span>'; }
+}
+loadExamples();
+$("#file").addEventListener("change", () => delete $("#result").dataset.truth);
+
+// ---------------------------------------------------------------- analyze
+$("#go").onclick = analyze;
+async function analyze() {
+  $("#err").innerHTML = "";
+  $("#go").disabled = true;
+  $("#result").innerHTML = '<div class="empty"><span class="spinner"></span>Running BiomedCLIP and the reliability detectors…</div>';
+  const fd = new FormData(); fd.append("image", file); fd.append("question", $("#question").value);
+  try {
+    const r = await fetch("/api/assess", {method: "POST", body: fd});
+    const j = await r.json();
+    if (!r.ok) throw j.detail || j;
+    renderResult(j);
+  } catch (e) {
+    const d = typeof e === "object" ? e : {message: String(e)};
+    const msg = d.message || d.code || "Request failed";
+    const extra = d.ood_similarity !== undefined ? `<div class="small">Similarity to training scans ${fmt(d.ood_similarity)} &lt; threshold ${fmt(d.threshold)}.</div>` : "";
+    $("#result").innerHTML = `<div class="decision REJECT"><div class="icon">!</div><div><div class="label">INPUT NOT ACCEPTED</div><div class="small">${esc(d.code || "error")}</div></div></div><p>${esc(msg)}</p>${extra}<p class="small muted">No compatibility score is produced for invalid or unsupported inputs.</p>`;
+  } finally { updateBtn(); }
+}
+
+function bars(obj, highlight) {
+  return Object.entries(obj).map(([k, v]) =>
+    `<div class="bar"><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${100*v}%;background:${k===highlight?'var(--accent)':'var(--gray)'}"></div></div><span class="v">${fmt(v,2)}</span></div>`).join("");
+}
+function sig(label, v, hint) {
+  if (v === null || v === undefined) return "";
+  return `<div class="bar" title="${esc(hint)}"><span>${esc(label)}</span><div class="track"><div class="fill" style="width:${Math.max(0,Math.min(1,v))*100}%"></div></div><span class="v">${fmt(v,2)}</span></div>`;
+}
+function renderResult(j) {
+  const icon = {ACCEPT: "✓", REJECT: "✕", ABSTAIN: "?"}[j.decision];
+  const p = j.p_compatible, ta = j.thresholds.accept, tr = j.thresholds.reject;
+  const qp = j.question_parse, s = j.signals;
+  const chips = [...qp.modalities.map(m => "modality: " + m), ...qp.regions.map(r => "region: " + r), ...qp.organs.map(o => "organ: " + o)];
+  const truth = $("#result").dataset.truth;
+  const organ = Object.entries(s.organ_presence).map(([o, v]) => sig(`organ present: ${o}`, v, "organ-presence probe")).join("");
+  $("#result").innerHTML = `
+    <div class="decision ${j.decision}"><div class="icon">${icon}</div>
+      <div><div class="label">${j.decision}</div><div class="small">${esc(j.explanation)}</div></div></div>
+    ${truth ? `<div class="small muted" style="margin-bottom:8px">Dataset ground truth for this example: ${esc(truth)}</div>` : ""}
+    <h3>Calibrated compatibility probability</h3>
+    <div class="gauge">
+      <div class="thr" style="left:${100*tr}%"></div><div class="lab" style="left:${100*tr}%;top:-19px">reject ≤ ${fmt(tr,2)}</div>
+      <div class="thr" style="left:${100*ta}%"></div><div class="lab" style="left:${100*ta}%;top:-19px">accept ≥ ${fmt(ta,2)}</div>
+      <div class="mark" style="left:calc(${100*p}% - 1px)"></div><div class="lab" style="left:${100*p}%;top:18px"><b style="color:var(--text)">p = ${fmt(p,3)}</b></div>
+    </div>
+    ${j.reason === "insufficient_context" ? `<div class="small muted">The model's own decision would have been ${j.model_decision}; the gate abstains because the question gives nothing to verify.</div>` : ""}
+    <h3>Detected inconsistencies</h3>
+    ${j.findings.length ? `<ul class="findings">${j.findings.map(f => `<li><span class="chip">${f.type}</span>${esc(f.text)}</li>`).join("")}</ul>` : '<div class="small muted">None of the individual detectors flagged a conflict.</div>'}
+    <div class="cols">
+      <div>
+        <h3>Detector signals</h3>
+        ${sig("Modality consistency", s.modality_consistency, "P(image modality satisfies the question's presupposed modality); 1 if none")}
+        ${sig("Anatomy consistency", s.anatomy_consistency, "P(image region is the question's region or adjacent); 1 if none")}
+        ${sig("Anatomy (learned text)", s.anatomy_learned_agreement, "agreement of image-region probe and text-region probe")}
+        ${sig("Semantic compatibility", s.semantic_prob, "supervised image–question head (ensemble mean)")}
+        ${organ}
+        <div class="bar"><span>Raw BiomedCLIP cosine</span><div class="track"><div class="fill" style="width:${Math.max(0,s.cosine)*100/0.5}%;background:var(--s3)"></div></div><span class="v">${fmt(s.cosine,3)}</span></div>
+        <h3>Uncertainty</h3>
+        <div class="small">Image modality entropy <b>${fmt(j.uncertainty.image_modality_entropy,3)}</b> · region entropy <b>${fmt(j.uncertainty.image_region_entropy,3)}</b><br>
+        Question region entropy <b>${fmt(j.uncertainty.question_region_entropy,3)}</b> · semantic ensemble sd <b>${fmt(j.uncertainty.semantic_ensemble_std,3)}</b></div>
+      </div>
+      <div>
+        <h3>Image: predicted modality — ${esc(j.image.modality)}</h3>${bars(j.image.p_modality, j.image.modality)}
+        <h3>Image: predicted region — ${esc(j.image.region)}</h3>${bars(j.image.p_region, j.image.region)}
+        <h3>Question presupposes</h3>
+        ${chips.length ? chips.map(c => `<span class="chip">${esc(c)}</span>`).join("") : '<span class="small muted">nothing explicit (no modality or anatomy named)</span>'}
+        ${qp.existence_check ? '<div class="small muted">Existence / identity check: answerable for any image, so only its location clause is checked.</div>' : ""}
+      </div>
+    </div>
+    <div class="note">Latency ${j.latency_ms.total} ms (encoding ${j.latency_ms.encode} ms) · out-of-distribution similarity ${fmt(j.image.ood_similarity,3)} · ${esc(j.disclaimer)}</div>`;
+}
+
+// ---------------------------------------------------------------- results dashboard
+let loaded = false;
+const tip = $("#tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 10) + "px"; }
+function hideTip() { tip.style.opacity = 0; }
+document.addEventListener("mousemove", e => { const t = e.target.closest("[data-tip]"); t ? showTip(e, t.dataset.tip) : hideTip(); });
+
+function hbarChart(rows, metric, opts = {}) {
+  const W = 620, rowH = 24, left = 230, right = 60, H = rows.length * rowH + 30;
+  const lo = opts.lo ?? 0, hi = opts.hi ?? 1, x = v => left + (W - left - right) * (v - lo) / (hi - lo);
+  let g = "";
+  for (const t of opts.ticks || [lo, (lo+hi)/2, hi]) g += `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${H-22}" stroke="#eee"/><text x="${x(t)}" y="${H-6}" text-anchor="middle">${t}</text>`;
+  rows.forEach((r, i) => {
+    const m = r[metric + "_mean"], sd = r[metric + "_std"] || 0, y = i * rowH + 4;
+    const col = opts.color(r);
+    const tipTxt = `<b>${esc(r.model)}</b><br>${metric}: ${fmt(m)} ± ${fmt(sd)} (${r.n_seeds} seeds)`;
+    g += `<text x="${left - 8}" y="${y + 13}" text-anchor="end" style="fill:var(--text)">${esc(r.model)}</text>`;
+    g += `<rect x="${left}" y="${y}" width="${Math.max(0, x(Math.max(m, lo)) - left)}" height="${rowH - 8}" rx="3" fill="${col}" data-tip="${esc(tipTxt)}"/>`;
+    if (sd) g += `<line x1="${x(Math.max(lo,m - sd))}" x2="${x(Math.min(hi,m + sd))}" y1="${y + 8}" y2="${y + 8}" stroke="#444" stroke-width="1.2"/>`;
+    g += `<text x="${x(Math.max(m, lo)) + 6 + (sd ? (x(m+sd)-x(m)) : 0)}" y="${y + 12}" style="fill:var(--text)">${fmt(m)}</text>`;
   });
-  $('needle').style.left = pct(d.p_reliable);
-  $('pv').textContent = `P(compatible) = ${d.p_reliable.toFixed(3)}`;
-  $('modsub').textContent = `Image looks like ${d.image.modality} (${pct(d.image.modality_conf)})` +
-    (d.question.mentions_modality ? '' : ' · question names no modality');
-  $('modscore').textContent = 'agree ' + d.signals.mod_agree.toFixed(2);
-  $('modrows').innerHTML = rows(d.image.p_modality, d.question.p_modality);
-  $('regsub').textContent = `Image looks like ${d.image.region} (${pct(d.image.region_conf)})` +
-    (d.question.mentions_region ? '' : ' · question names no anatomy');
-  $('regscore').textContent = 'agree ' + d.signals.reg_agree.toFixed(2);
-  $('regrows').innerHTML = rows(d.image.p_region, d.question.p_region);
-  $('semscore').textContent = d.signals.semantic_prob.toFixed(2);
-  $('cos').textContent = `BiomedCLIP cosine ${d.signals.cosine.toFixed(3)}`;
-  $('lat').textContent = `${d.latency_ms} ms`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
+}
+function lineChart(series, xl, yl, opts = {}) {
+  const W = 520, H = 300, L = 46, R = 12, T = 10, B = 36;
+  const x = v => L + (W - L - R) * v, y = v => T + (H - T - B) * (1 - (v - (opts.ylo||0)) / ((opts.yhi||1) - (opts.ylo||0)));
+  let g = "";
+  for (let t = 0; t <= 1.0001; t += 0.25) {
+    g += `<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-B}" stroke="#f0f0f0"/><text x="${x(t)}" y="${H-B+14}" text-anchor="middle">${t.toFixed(2)}</text>`;
+    const yv = (opts.ylo||0) + t * ((opts.yhi||1) - (opts.ylo||0));
+    g += `<line x1="${L}" x2="${W-R}" y1="${y(yv)}" y2="${y(yv)}" stroke="#f0f0f0"/><text x="${L-6}" y="${y(yv)+4}" text-anchor="end">${yv.toFixed(2)}</text>`;
+  }
+  if (opts.diag) g += `<line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="#bbb" stroke-dasharray="4 4"/>`;
+  for (const s of series) {
+    const pts = s.pts.filter(p => p[1] !== null && !Number.isNaN(p[1]));
+    g += `<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${pts.map(p => x(p[0]) + "," + y(p[1])).join(" ")}"/>`;
+    if (s.markers) for (const p of pts) g += `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4.5" fill="${s.color}" stroke="#fff" stroke-width="2" data-tip="${esc(`<b>${s.name}</b><br>mean p ${fmt(p[0])}, observed ${fmt(p[1])}${p[2] !== undefined ? ", n=" + p[2] : ""}`)}"/>`;
+  }
+  g += `<text x="${(L + W - R)/2}" y="${H-4}" text-anchor="middle">${xl}</text><text transform="translate(12 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">${yl}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg><div class="legend">${series.map(s => `<span style="--c:${s.color}">${esc(s.name)}</span>`).join("")}</div>`;
+}
+function table(rows, cols, hlFn) {
+  return `<table><tr>${cols.map(c => `<th>${c[0]}</th>`).join("")}</tr>${rows.map(r => `<tr class="${hlFn && hlFn(r) ? "hl" : ""}">${cols.map(c => `<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}</table>`;
+}
+
+async function loadResults() {
+  if (loaded) return;
+  let d;
+  try { const r = await fetch("/api/results"); d = await r.json(); if (!r.ok) throw d.detail; }
+  catch (e) { $("#dash").innerHTML = `<div class="err">Could not load results: ${esc(e?.message || e)}</div>`; return; }
+  loaded = true;
+  const rep = d.report, fd = d.figure_data, main = rep.main_model;
+  const mainRow = d.baselines.find(r => r.model === main);
+  const ms = (k, f = fmt) => `${f(mainRow[k + "_mean"])}<span class="small muted"> ± ${f(mainRow[k + "_std"])}</span>`;
+  const ci = rep.primary_seed_ci95 || {};
+  const kpi = (n, l) => `<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`;
+  const fam = r => r.family === "full" ? "var(--accent)" : r.family === "detector" ? "#7fb0ea" : "var(--gray)";
+  const rel = n => (fd.reliability[n] || []).filter(b => b.n > 0).map(b => [b.mean_p, b.frac_compatible, b.n]);
+  const rc = n => { const s = fd.risk_coverage[n]; return s ? s.coverage.map((c, i) => [c, s.risk[i]]) : []; };
+  const dm = fd.decision_matrix, cm = fd.confusion;
+  const kinds = d.per_category.filter(r => r.dimension === "mismatch_type");
+  const dims = d.per_category.filter(r => r.model === "MedGuard" && r.dimension !== "mismatch_type");
+  const prep = d.data.preparation || {}, s0 = d.data.seed0 || {};
+  const pairs = s0.pairs_per_split_kind || {};
+  const heat = (v, max) => `background:rgba(37,125,224,${0.08 + 0.6 * v / max})`;
+  const dmax = Math.max(...Object.values(dm).flatMap(o => Object.values(o)));
+  $("#dash").innerHTML = `
+  <div class="kpis">
+    ${kpi(ms("auroc"), "Test AUROC (mean ± sd, " + mainRow.n_seeds + " seeds)")}
+    ${kpi(ms("selective_accuracy"), "Selective accuracy on decided pairs")}
+    ${kpi(ms("coverage", pct), "Coverage (not abstained)")}
+    ${kpi(ms("unsafe_accept_rate", pct), "Incompatible pairs wrongly accepted")}
+    ${kpi(ms("ece"), "Expected calibration error")}
+  </div>
+  <div class="dash">
+    <div class="card wide"><h2>Baselines vs. MedGuard — AUROC on held-out test pairs</h2>
+      ${hbarChart(d.baselines, "auroc", {lo: 0.4, hi: 1, ticks: [0.4, 0.6, 0.8, 1.0], color: fam})}
+      <div class="legend"><span style="--c:var(--accent)">full fusion</span><span style="--c:#7fb0ea">individual learned detectors</span><span style="--c:var(--gray)">baselines</span></div>
+      <div class="note">Main model: <b>${esc(main)}</b> (chosen on validation log-loss). Seed-0 cluster-bootstrap 95% CI for AUROC: [${fmt(ci.auroc?.[0])}, ${fmt(ci.auroc?.[1])}]. Text-only and image-only baselines near 0.5 show that neither input alone reveals the label.</div>
+    </div>
+    <div class="card wide"><h2>Baseline table</h2>
+      ${table(d.baselines, [["Model", r => esc(r.model)], ["AUROC", r => fmt(r.auroc_mean)], ["AUPRC", r => fmt(r.auprc_mean)], ["Acc", r => fmt(r.acc_mean)], ["Macro-F1", r => fmt(r.macro_f1_mean)], ["FPR", r => fmt(r.fpr_mean)], ["FNR", r => fmt(r.fnr_mean)], ["ECE", r => fmt(r.ece_mean)], ["Brier", r => fmt(r.brier_mean)], ["Coverage", r => pct(r.coverage_mean)], ["Sel. acc", r => fmt(r.selective_accuracy_mean)], ["Unsafe accept", r => pct(r.unsafe_accept_rate_mean)]], r => r.model === main)}
+      <div class="note">Mean over seeds. FPR = incompatible pairs predicted compatible at p = 0.5. Coverage / selective accuracy use each model's own validation-chosen accept/reject thresholds (target precision ${fd.thresholds.target_precision} on validation).</div>
+    </div>
+    <div class="card"><h2>Ablations — AUROC</h2>${hbarChart(d.ablations, "auroc", {lo: 0.9, hi: 1, ticks: [0.9, 0.95, 1.0], color: r => r.family === "full" ? "var(--accent)" : "var(--gray)"})}</div>
+    <div class="card"><h2>Ablations — decisions & calibration</h2>
+      ${table(d.ablations, [["Variant", r => esc(r.model)], ["ECE", r => fmt(r.ece_mean)], ["Brier", r => fmt(r.brier_mean)], ["Coverage", r => pct(r.coverage_mean)], ["Sel. acc", r => fmt(r.selective_accuracy_mean)], ["Unsafe", r => pct(r.unsafe_accept_rate_mean)]], r => r.model === main)}
+      <div class="note">Removing a group refits the fusion on the remaining features; “− calibration” keeps the model and drops temperature scaling.</div></div>
+    <div class="card"><h2>Reliability diagram (test, seed 0)</h2>
+      ${lineChart([{name: "MedGuard (calibrated)", color: "var(--accent)", pts: rel(main), markers: true}, {name: "MedGuard (uncalibrated)", color: "var(--s2)", pts: rel("Ablation: - calibration"), markers: true}, {name: "Raw cosine", color: "var(--s3)", pts: rel("Raw BiomedCLIP cosine"), markers: true}], "predicted P(compatible)", "observed fraction compatible", {diag: true})}
+      <div class="note">Temperature T = ${fmt(fd.thresholds.temperature)} fitted on validation.</div></div>
+    <div class="card"><h2>Risk–coverage (test, seed 0)</h2>
+      ${lineChart([{name: "MedGuard", color: "var(--accent)", pts: rc(main)}, {name: "End-to-end MLP", color: "var(--s2)", pts: rc("End-to-end MLP on embeddings")}, {name: "Raw cosine", color: "var(--s3)", pts: rc("Raw BiomedCLIP cosine")}], "coverage", "selective risk", {ylo: 0, yhi: 0.3})}
+      <div class="note">Pairs ranked by confidence max(p, 1−p); lower is better.</div></div>
+    <div class="card"><h2>Confusion matrix at p = 0.5 (seed 0)</h2>
+      <table class="cm"><tr><th></th><th>pred. compatible</th><th>pred. incompatible</th></tr>
+      <tr><td>compatible</td><td style="${heat(cm.tp, cm.tp+cm.fn)}">${cm.tp}</td><td style="${heat(cm.fn, cm.tp+cm.fn)}">${cm.fn}</td></tr>
+      <tr><td>incompatible</td><td style="${heat(cm.fp, cm.tn+cm.fp)}">${cm.fp}</td><td style="${heat(cm.tn, cm.tn+cm.fp)}">${cm.tn}</td></tr></table></div>
+    <div class="card"><h2>Three-way decisions (seed 0)</h2>
+      <table class="cm"><tr><th></th><th>ACCEPT</th><th>ABSTAIN</th><th>REJECT</th></tr>
+      ${[["1","compatible"],["0","incompatible"]].map(([k,l]) => `<tr><td>${l}</td>${["accept","abstain","reject"].map(x => `<td style="${heat(dm[k][x], dmax)}">${dm[k][x]}</td>`).join("")}</tr>`).join("")}</table>
+      <div class="note">Thresholds: accept ≥ ${fmt(fd.thresholds.accept)}, reject ≤ ${fmt(fd.thresholds.reject)}. Achieved test accept precision ${fmt(rep.primary_seed_test.accept_precision)}, reject precision ${fmt(rep.primary_seed_test.reject_precision)} (validation target ${fd.thresholds.target_precision}).</div></div>
+    <div class="card wide"><h2>By mismatch type (mean over seeds)</h2>
+      ${table(kinds.filter(r => r.model === "MedGuard"), [["Mismatch type", r => esc(r.value)], ["# incompatible / seed", r => fmt(r.n_incompatible, 1)], ["AUROC vs compatible", r => fmt(r.auroc)], ["Rejected", r => pct(r.reject_rate)], ["Abstained", r => pct(r.abstain_rate)], ["Wrongly accepted", r => pct(r.unsafe_accept_rate)],
+        ["Rule AUROC", r => fmt(kinds.find(k => k.value === r.value && k.model === "Rule (hard)")?.auroc)], ["Cosine AUROC", r => fmt(kinds.find(k => k.value === r.value && k.model === "Raw cosine")?.auroc)], ["MLP AUROC", r => fmt(kinds.find(k => k.value === r.value && k.model === "End-to-end MLP")?.auroc)]])}
+      <div class="note">Rates are over that type's incompatible pairs (accept / abstain / reject). Organ-level mismatches (same modality, compatible region, organ absent per SLAKE labels) are the hardest category.</div></div>
+    <div class="card wide"><h2>By image modality and region (MedGuard, mean over seeds)</h2>
+      ${table(dims, [["Dimension", r => esc(r.dimension.replace(/_/g, " "))], ["Value", r => esc(r.value)], ["pairs / seed", r => fmt(r.n, 1)], ["AUROC", r => fmt(r.auroc)], ["Acc", r => fmt(r.acc)], ["FPR", r => fmt(r.fpr)], ["FNR", r => fmt(r.fnr)], ["Coverage", r => pct(r.coverage)], ["Sel. acc", r => fmt(r.selective_accuracy)]])}</div>
+    <div class="card"><h2>Dataset and leakage control</h2>
+      <div class="small">
+      SLAKE English: <b>${prep.questions}</b> questions on <b>${prep.images}</b> images; <b>${prep.specific_questions}</b> questions presuppose a modality, region or organ and form the labelled task.<br>
+      Seed-0 pairs — train ${JSON.stringify(pairs.train || {})}<br>val ${JSON.stringify(pairs.val || {})}<br>test ${JSON.stringify(pairs.test || {})}<br>
+      Near-duplicate image groups: <b>${s0.near_duplicate_groups}</b> (largest ${s0.largest_group}); images or groups shared across splits: <b>${s0.leakage_checks?.groups_in_multiple_splits}</b>.<br>
+      Shortcut audit (test): every question appears with both labels (${pct(s0.shortcut_audit_test?.questions_with_both_labels, 0)}).
+      </div></div>
+    <div class="card"><h2>Inputs outside the task</h2>
+      <div class="small">
+      <b>Insufficient context.</b> ${rep.insufficient_context_set ? `${rep.insufficient_context_set.n_pairs} test pairs whose question names no modality or anatomy: policy = ABSTAIN. Without the policy the fused model would accept ${pct(rep.insufficient_context_set.model_decision_rates_if_no_policy.accept)}.` : "—"}<br><br>
+      <b>Unsupported images.</b> ${d.ood ? `Threshold ${fmt(d.ood.threshold)} on similarity to training scans flags ${pct(d.ood.masks_flagged_unsupported)} of SLAKE segmentation masks, ${pct(d.ood.noise_flagged_unsupported)} of noise images and ${pct(d.ood.test_scans_flagged_unsupported)} of held-out test scans.` : "—"}<br><br>
+      <b>Latency.</b> ${d.latency ? `median ${fmt(d.latency.median_ms,0)} ms, p95 ${fmt(d.latency.p95_ms,0)} ms per request on ${esc(d.latency.device)} (end-to-end incl. BiomedCLIP); gate alone ${fmt(rep.per_seed[0]?.gate_latency_ms_median ?? rep.per_seed["0"]?.gate_latency_ms_median, 1)} ms.` : "—"}<br><br>
+      <b>External validation (MedVH).</b> ${d.external ? `AUROC ${fmt(d.external.auroc)} on ${d.external.n} pairs.` : esc(d.external_status?.summary || "Not performed.")}
+      </div></div>
+    <div class="card wide"><h2>Static figures</h2><div class="small">
+      ${["baselines_auroc","ablations_auroc","ablations_ece","reliability_diagram","risk_coverage","confusion_matrices","per_mismatch_type","baselines_selective_acc"].map(f => `<a href="/figures/${f}.png" target="_blank">${f}.png</a>`).join(" · ")}</div></div>
+  </div>`;
 }
 </script>
 </body>

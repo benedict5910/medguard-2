@@ -1,0 +1,95 @@
+{
+  "source": "HuggingFace BoKelvin/SLAKE (CC-BY-4.0), English questions only",
+  "english_questions_loaded": 7033,
+  "dropped_missing_image_or_unmapped_label": 0,
+  "questions": 7033,
+  "unique_question_texts": 702,
+  "images": 642,
+  "images_by_modality": {
+    "CT": 282,
+    "MRI": 181,
+    "X-Ray": 179
+  },
+  "images_by_region": {
+    "chest": 250,
+    "abdomen": 170,
+    "head": 165,
+    "pelvis": 41,
+    "neck": 16
+  },
+  "images_by_modality_region": [
+    {
+      "modality": "CT",
+      "region": "abdomen",
+      "n": 133
+    },
+    {
+      "modality": "CT",
+      "region": "chest",
+      "n": 67
+    },
+    {
+      "modality": "CT",
+      "region": "head",
+      "n": 25
+    },
+    {
+      "modality": "CT",
+      "region": "neck",
+      "n": 16
+    },
+    {
+      "modality": "CT",
+      "region": "pelvis",
+      "n": 41
+    },
+    {
+      "modality": "MRI",
+      "region": "abdomen",
+      "n": 37
+    },
+    {
+      "modality": "MRI",
+      "region": "chest",
+      "n": 4
+    },
+    {
+      "modality": "MRI",
+      "region": "head",
+      "n": 140
+    },
+    {
+      "modality": "X-Ray",
+      "region": "chest",
+      "n": 179
+    }
+  ],
+  "raw_location_values": {
+    "Lung": 220,
+    "Abdomen": 170,
+    "Brain_Tissue": 110,
+    "Pelvic Cavity": 41,
+    "Brain": 39,
+    "Chest_lung": 19,
+    "Brain_Face": 16,
+    "Neck": 16,
+    "Chest_heart": 7,
+    "Chest_mediastinal": 4
+  },
+  "official_split_image_overlap": {
+    "test&train": 0,
+    "test&val": 0,
+    "train&val": 0
+  },
+  "specific_questions": 1859,
+  "specific_questions_inconsistent_with_own_image": 0,
+  "questions_presupposing_modality": 169,
+  "questions_presupposing_region": 1690,
+  "questions_presupposing_organ": 1671,
+  "organ_presence_labels": {
+    "images_with_labels": 568,
+    "present": 1086,
+    "absent": 486
+  },
+  "inconsistent_examples": []
+}

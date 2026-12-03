@@ -1,0 +1,2710 @@
+{
+ "xmlab1": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false
+ },
+ "xmlab104": {
+  "lung": true,
+  "liver": false,
+  "heart": false
+ },
+ "xmlab108": {
+  "lung": true,
+  "liver": false,
+  "heart": true
+ },
+ "xmlab109": {
+  "lung": true,
+  "liver": false,
+  "heart": true
+ },
+ "xmlab11": {
+  "liver": true,
+  "spleen": true,
+  "kidney": false
+ },
+ "xmlab110": {
+  "lung": true,
+  "liver": false,
+  "heart": true
+ },
+ "xmlab113": {
+  "lung": true,
+  "liver": false
+ },
+ "xmlab115": {
+  "lung": true,
+  "liver": false
+ },
+ "xmlab123": {
+  "heart": true,
+  "lung": true
+ },
+ "xmlab126": {
+  "lung": true
+ },
+ "xmlab131": {
+  "lung": true
+ },
+ "xmlab132": {
+  "heart": true
+ },
+ "xmlab133": {
+  "lung": true
+ },
+ "xmlab134": {
+  "heart": true
+ },
+ "xmlab136": {
+  "lung": true
+ },
+ "xmlab137": {
+  "lung": true
+ },
+ "xmlab138": {
+  "heart": true
+ },
+ "xmlab14": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab146": {
+  "lung": true
+ },
+ "xmlab149": {
+  "lung": true
+ },
+ "xmlab15": {
+  "liver": true,
+  "spleen": true,
+  "kidney": false
+ },
+ "xmlab150": {
+  "heart": true
+ },
+ "xmlab151": {
+  "heart": true
+ },
+ "xmlab153": {
+  "heart": true
+ },
+ "xmlab154": {
+  "lung": true
+ },
+ "xmlab155": {
+  "heart": true
+ },
+ "xmlab156": {
+  "lung": true
+ },
+ "xmlab157": {
+  "lung": true
+ },
+ "xmlab158": {
+  "heart": true
+ },
+ "xmlab16": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true
+ },
+ "xmlab161": {
+  "heart": true
+ },
+ "xmlab162": {
+  "heart": true
+ },
+ "xmlab163": {
+  "lung": true
+ },
+ "xmlab167": {
+  "lung": true
+ },
+ "xmlab176": {
+  "heart": true
+ },
+ "xmlab178": {
+  "heart": true
+ },
+ "xmlab179": {
+  "lung": true
+ },
+ "xmlab183": {
+  "lung": true
+ },
+ "xmlab184": {
+  "lung": true
+ },
+ "xmlab186": {
+  "heart": true
+ },
+ "xmlab19": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab190": {
+  "lung": true
+ },
+ "xmlab192": {
+  "lung": true
+ },
+ "xmlab193": {
+  "lung": true
+ },
+ "xmlab194": {
+  "lung": true
+ },
+ "xmlab197": {
+  "lung": true
+ },
+ "xmlab198": {
+  "lung": true
+ },
+ "xmlab2": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true
+ },
+ "xmlab20": {
+  "liver": true,
+  "spleen": true,
+  "kidney": false
+ },
+ "xmlab200": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true
+ },
+ "xmlab201": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true
+ },
+ "xmlab202": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true
+ },
+ "xmlab203": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true
+ },
+ "xmlab204": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true
+ },
+ "xmlab209": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab210": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab211": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab212": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab214": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab215": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab216": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab217": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab218": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab221": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab222": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab223": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab225": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab226": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab227": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab23": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true
+ },
+ "xmlab230": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab233": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab236": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab237": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab241": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab242": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab243": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab244": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab246": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab248": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab249": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab251": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab254": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab259": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab26": {
+  "liver": true,
+  "spleen": true,
+  "kidney": false
+ },
+ "xmlab260": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab261": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab262": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab267": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab268": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true,
+  "esophagus": true
+ },
+ "xmlab27": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false
+ },
+ "xmlab271": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab273": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true
+ },
+ "xmlab275": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab276": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab277": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab278": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab279": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab28": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab280": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true,
+  "heart": false,
+  "stomach": true
+ },
+ "xmlab283": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab284": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab286": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab288": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true
+ },
+ "xmlab289": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab29": {
+  "liver": true,
+  "spleen": true,
+  "kidney": false
+ },
+ "xmlab290": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab293": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab297": {
+  "heart": true
+ },
+ "xmlab298": {
+  "lung": true
+ },
+ "xmlab30": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false
+ },
+ "xmlab300": {
+  "heart": true
+ },
+ "xmlab301": {
+  "lung": true
+ },
+ "xmlab305": {
+  "lung": true
+ },
+ "xmlab306": {
+  "heart": true
+ },
+ "xmlab308": {
+  "heart": true
+ },
+ "xmlab31": {
+  "liver": true,
+  "spleen": true,
+  "kidney": false
+ },
+ "xmlab315": {
+  "lung": true
+ },
+ "xmlab32": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab323": {
+  "lung": true
+ },
+ "xmlab328": {
+  "lung": true
+ },
+ "xmlab33": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab331": {
+  "lung": true
+ },
+ "xmlab334": {
+  "lung": true
+ },
+ "xmlab335": {
+  "heart": true
+ },
+ "xmlab340": {
+  "lung": true
+ },
+ "xmlab341": {
+  "lung": true
+ },
+ "xmlab343": {
+  "lung": true
+ },
+ "xmlab345": {
+  "lung": true
+ },
+ "xmlab35": {
+  "liver": true,
+  "spleen": true,
+  "kidney": false
+ },
+ "xmlab352": {
+  "lung": true
+ },
+ "xmlab355": {
+  "lung": true
+ },
+ "xmlab356": {
+  "heart": true
+ },
+ "xmlab358": {
+  "lung": true
+ },
+ "xmlab36": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab362": {
+  "lung": true
+ },
+ "xmlab363": {
+  "lung": true
+ },
+ "xmlab364": {
+  "lung": true
+ },
+ "xmlab365": {
+  "lung": true
+ },
+ "xmlab368": {
+  "heart": true
+ },
+ "xmlab37": {
+  "liver": true,
+  "spleen": true,
+  "kidney": false
+ },
+ "xmlab370": {
+  "lung": true
+ },
+ "xmlab373": {
+  "lung": true
+ },
+ "xmlab376": {
+  "lung": true
+ },
+ "xmlab38": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab381": {
+  "lung": true
+ },
+ "xmlab382": {
+  "lung": true
+ },
+ "xmlab384": {
+  "heart": true
+ },
+ "xmlab387": {
+  "heart": true
+ },
+ "xmlab39": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false
+ },
+ "xmlab392": {
+  "lung": true
+ },
+ "xmlab395": {
+  "eye": true,
+  "temporal lobe": true,
+  "duodenum": false
+ },
+ "xmlab396": {
+  "brain stem": true,
+  "eye": true,
+  "temporal lobe": true,
+  "humerus": false,
+  "stomach": false
+ },
+ "xmlab397": {
+  "brain stem": true,
+  "eye": true,
+  "temporal lobe": true,
+  "mandible": false,
+  "spleen": false
+ },
+ "xmlab398": {
+  "brain stem": true,
+  "temporal lobe": true,
+  "mandible": false
+ },
+ "xmlab399": {
+  "brain stem": true,
+  "temporal lobe": true,
+  "humerus": false,
+  "larynx": false
+ },
+ "xmlab40": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab400": {
+  "brain stem": true,
+  "temporal lobe": true,
+  "humerus": false,
+  "larynx": false
+ },
+ "xmlab402": {
+  "brain stem": true,
+  "ear": true,
+  "temporal lobe": true
+ },
+ "xmlab403": {
+  "brain stem": true,
+  "ear": true,
+  "temporal lobe": true,
+  "parotid": false
+ },
+ "xmlab406": {
+  "brain stem": true,
+  "mandible": true,
+  "parotid": true,
+  "trachea": false
+ },
+ "xmlab409": {
+  "tooth": true,
+  "mandible": true,
+  "parotid": true,
+  "small bowel": false,
+  "trachea": false
+ },
+ "xmlab41": {
+  "brain": true
+ },
+ "xmlab410": {
+  "larynx": true,
+  "stomach": false,
+  "lung": false
+ },
+ "xmlab411": {
+  "tooth": true,
+  "mandible": true,
+  "parotid": true,
+  "rectum": false,
+  "eye": false
+ },
+ "xmlab412": {
+  "tooth": true,
+  "mandible": true,
+  "parotid": true,
+  "ear": false,
+  "temporal lobe": false
+ },
+ "xmlab413": {
+  "tooth": true,
+  "mandible": true,
+  "parotid": true,
+  "stomach": false,
+  "eye": false
+ },
+ "xmlab414": {
+  "mandible": true,
+  "parotid": true,
+  "rectum": false
+ },
+ "xmlab415": {
+  "mandible": true,
+  "parotid": true
+ },
+ "xmlab416": {
+  "mandible": true,
+  "parotid": true,
+  "heart": false
+ },
+ "xmlab417": {
+  "mandible": true,
+  "liver": false,
+  "esophagus": false
+ },
+ "xmlab419": {
+  "larynx": true,
+  "mandible": true,
+  "brain stem": false
+ },
+ "xmlab421": {
+  "larynx": true,
+  "heart": false
+ },
+ "xmlab422": {
+  "larynx": true,
+  "brain stem": false,
+  "esophagus": false
+ },
+ "xmlab423": {
+  "larynx": true,
+  "kidney": false,
+  "temporal lobe": false
+ },
+ "xmlab425": {
+  "larynx": true,
+  "brain stem": false,
+  "trachea": false
+ },
+ "xmlab43": {
+  "brain": true
+ },
+ "xmlab430": {
+  "trachea": true,
+  "esophagus": true
+ },
+ "xmlab431": {
+  "trachea": true,
+  "esophagus": true,
+  "small bowel": false
+ },
+ "xmlab432": {
+  "trachea": true,
+  "esophagus": true
+ },
+ "xmlab433": {
+  "trachea": true,
+  "esophagus": true,
+  "small bowel": false,
+  "kidney": false
+ },
+ "xmlab434": {
+  "trachea": true,
+  "esophagus": true,
+  "femoral head": false,
+  "humerus": false
+ },
+ "xmlab435": {
+  "brain": true
+ },
+ "xmlab437": {
+  "brain": true
+ },
+ "xmlab438": {
+  "brain": true
+ },
+ "xmlab439": {
+  "brain": true
+ },
+ "xmlab44": {
+  "brain": true
+ },
+ "xmlab440": {
+  "brain": true
+ },
+ "xmlab441": {
+  "brain": true
+ },
+ "xmlab443": {
+  "brain": true
+ },
+ "xmlab444": {
+  "brain": true
+ },
+ "xmlab445": {
+  "brain": true
+ },
+ "xmlab446": {
+  "brain": true
+ },
+ "xmlab449": {
+  "brain": true
+ },
+ "xmlab450": {
+  "brain": true
+ },
+ "xmlab451": {
+  "brain": true
+ },
+ "xmlab452": {
+  "brain": true
+ },
+ "xmlab453": {
+  "brain": true
+ },
+ "xmlab454": {
+  "brain": true
+ },
+ "xmlab456": {
+  "brain": true
+ },
+ "xmlab459": {
+  "brain": true
+ },
+ "xmlab461": {
+  "brain": true
+ },
+ "xmlab463": {
+  "brain": true
+ },
+ "xmlab464": {
+  "brain": true
+ },
+ "xmlab466": {
+  "brain": true
+ },
+ "xmlab467": {
+  "brain": true
+ },
+ "xmlab47": {
+  "brain": true
+ },
+ "xmlab470": {
+  "brain": true
+ },
+ "xmlab472": {
+  "brain": true
+ },
+ "xmlab475": {
+  "brain": true
+ },
+ "xmlab477": {
+  "brain": true
+ },
+ "xmlab479": {
+  "brain": true
+ },
+ "xmlab48": {
+  "brain": true
+ },
+ "xmlab480": {
+  "brain": true
+ },
+ "xmlab481": {
+  "brain": true
+ },
+ "xmlab484": {
+  "brain": true
+ },
+ "xmlab485": {
+  "brain": true
+ },
+ "xmlab486": {
+  "brain": true
+ },
+ "xmlab487": {
+  "brain": true
+ },
+ "xmlab489": {
+  "brain": true
+ },
+ "xmlab490": {
+  "brain": true
+ },
+ "xmlab491": {
+  "brain": true
+ },
+ "xmlab492": {
+  "brain": true
+ },
+ "xmlab493": {
+  "brain": true
+ },
+ "xmlab494": {
+  "brain": true
+ },
+ "xmlab5": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true
+ },
+ "xmlab50": {
+  "brain": true
+ },
+ "xmlab500": {
+  "brain": true
+ },
+ "xmlab501": {
+  "brain": true
+ },
+ "xmlab502": {
+  "brain": true
+ },
+ "xmlab504": {
+  "brain": true
+ },
+ "xmlab507": {
+  "brain": true
+ },
+ "xmlab509": {
+  "brain": true
+ },
+ "xmlab51": {
+  "brain": true
+ },
+ "xmlab511": {
+  "brain": true
+ },
+ "xmlab512": {
+  "brain": true
+ },
+ "xmlab514": {
+  "brain": true
+ },
+ "xmlab515": {
+  "brain": true
+ },
+ "xmlab516": {
+  "brain": true
+ },
+ "xmlab519": {
+  "brain": true
+ },
+ "xmlab52": {
+  "brain": true
+ },
+ "xmlab520": {
+  "brain": true
+ },
+ "xmlab521": {
+  "brain": true
+ },
+ "xmlab523": {
+  "brain": true
+ },
+ "xmlab524": {
+  "brain": true
+ },
+ "xmlab526": {
+  "brain": true
+ },
+ "xmlab527": {
+  "brain": true
+ },
+ "xmlab528": {
+  "brain": true
+ },
+ "xmlab530": {
+  "brain": true
+ },
+ "xmlab531": {
+  "brain": true
+ },
+ "xmlab533": {
+  "brain": true
+ },
+ "xmlab534": {
+  "brain": true
+ },
+ "xmlab535": {
+  "brain": true
+ },
+ "xmlab537": {
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "colon": true,
+  "rectum": false
+ },
+ "xmlab539": {
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "colon": true,
+  "femoral head": false,
+  "stomach": false
+ },
+ "xmlab54": {
+  "brain": true
+ },
+ "xmlab541": {
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "lung": true,
+  "spleen": true,
+  "colon": true
+ },
+ "xmlab542": {
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "lung": true,
+  "spleen": true,
+  "colon": true,
+  "mandible": false,
+  "trachea": false
+ },
+ "xmlab545": {
+  "liver": true,
+  "kidney": true,
+  "lung": true,
+  "spleen": true,
+  "colon": true,
+  "small bowel": false
+ },
+ "xmlab547": {
+  "liver": true,
+  "kidney": true,
+  "stomach": true,
+  "lung": true,
+  "spleen": true,
+  "colon": true,
+  "femoral head": false
+ },
+ "xmlab549": {
+  "liver": true,
+  "stomach": true,
+  "lung": true,
+  "spleen": true,
+  "colon": true,
+  "brain stem": false
+ },
+ "xmlab550": {
+  "liver": true,
+  "stomach": true,
+  "lung": true,
+  "spleen": true,
+  "colon": true,
+  "kidney": false
+ },
+ "xmlab551": {
+  "liver": true,
+  "stomach": true,
+  "lung": true,
+  "spleen": true,
+  "colon": true,
+  "rectum": false
+ },
+ "xmlab553": {
+  "kidney": true,
+  "small bowel": true,
+  "larynx": false
+ },
+ "xmlab556": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "femoral head": false
+ },
+ "xmlab558": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "trachea": false
+ },
+ "xmlab559": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "parotid": false
+ },
+ "xmlab56": {
+  "brain": true
+ },
+ "xmlab560": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "mandible": false,
+  "larynx": false
+ },
+ "xmlab562": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "temporal lobe": false
+ },
+ "xmlab564": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "parotid": false
+ },
+ "xmlab565": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true
+ },
+ "xmlab567": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "colon": false
+ },
+ "xmlab568": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "larynx": false
+ },
+ "xmlab57": {
+  "brain": true
+ },
+ "xmlab570": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "humerus": false
+ },
+ "xmlab571": {
+  "liver": true,
+  "stomach": true,
+  "spleen": true,
+  "larynx": false
+ },
+ "xmlab572": {
+  "liver": true,
+  "stomach": true,
+  "spleen": true,
+  "bladder": false
+ },
+ "xmlab574": {
+  "liver": true,
+  "stomach": true,
+  "spleen": true,
+  "ear": false
+ },
+ "xmlab575": {
+  "liver": true,
+  "stomach": true,
+  "lung": true,
+  "spleen": true,
+  "colon": true,
+  "eye": false
+ },
+ "xmlab576": {
+  "liver": true,
+  "stomach": true,
+  "lung": true,
+  "spleen": true,
+  "colon": true,
+  "heart": false,
+  "small bowel": false
+ },
+ "xmlab577": {
+  "liver": true,
+  "stomach": true,
+  "lung": true,
+  "spleen": true,
+  "colon": true
+ },
+ "xmlab579": {
+  "liver": true,
+  "esophagus": true,
+  "heart": true,
+  "lung": true,
+  "kidney": false
+ },
+ "xmlab581": {
+  "liver": true,
+  "esophagus": true,
+  "heart": true,
+  "lung": true
+ },
+ "xmlab582": {
+  "liver": true,
+  "esophagus": true,
+  "heart": true,
+  "lung": true,
+  "temporal lobe": false
+ },
+ "xmlab583": {
+  "liver": true,
+  "esophagus": true,
+  "heart": true,
+  "lung": true,
+  "bladder": false,
+  "femoral head": false
+ },
+ "xmlab584": {
+  "liver": true,
+  "esophagus": true,
+  "heart": true,
+  "lung": true,
+  "kidney": false,
+  "parotid": false
+ },
+ "xmlab585": {
+  "liver": true,
+  "esophagus": true,
+  "heart": true,
+  "lung": true,
+  "parotid": false,
+  "kidney": false
+ },
+ "xmlab588": {
+  "heart": true,
+  "lung": true
+ },
+ "xmlab589": {
+  "heart": true,
+  "lung": true,
+  "small bowel": false
+ },
+ "xmlab590": {
+  "heart": true,
+  "lung": true,
+  "colon": false,
+  "larynx": false
+ },
+ "xmlab591": {
+  "heart": true,
+  "lung": true,
+  "spleen": false,
+  "liver": false
+ },
+ "xmlab593": {
+  "heart": true,
+  "lung": true,
+  "duodenum": false,
+  "kidney": false
+ },
+ "xmlab594": {
+  "esophagus": true,
+  "heart": true,
+  "lung": true,
+  "larynx": false,
+  "bladder": false
+ },
+ "xmlab595": {
+  "esophagus": true,
+  "heart": true,
+  "lung": true,
+  "humerus": false
+ },
+ "xmlab596": {
+  "esophagus": true,
+  "heart": true,
+  "lung": true,
+  "stomach": false
+ },
+ "xmlab598": {
+  "esophagus": true,
+  "heart": true,
+  "lung": true,
+  "liver": false,
+  "stomach": false
+ },
+ "xmlab599": {
+  "esophagus": true,
+  "heart": true,
+  "lung": true
+ },
+ "xmlab6": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab60": {
+  "brain": true
+ },
+ "xmlab600": {
+  "esophagus": true,
+  "heart": true,
+  "lung": true,
+  "temporal lobe": false,
+  "liver": false
+ },
+ "xmlab601": {
+  "rectum": true,
+  "colon": false
+ },
+ "xmlab602": {
+  "rectum": true,
+  "kidney": false
+ },
+ "xmlab603": {
+  "rectum": true,
+  "bladder": true,
+  "colon": false
+ },
+ "xmlab606": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "humerus": false
+ },
+ "xmlab607": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "heart": false
+ },
+ "xmlab608": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "temporal lobe": false,
+  "liver": false
+ },
+ "xmlab610": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "heart": false,
+  "esophagus": false
+ },
+ "xmlab611": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "stomach": false
+ },
+ "xmlab612": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "eye": false,
+  "spleen": false
+ },
+ "xmlab614": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true
+ },
+ "xmlab615": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "brain stem": false
+ },
+ "xmlab616": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "colon": false
+ },
+ "xmlab617": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true
+ },
+ "xmlab618": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "humerus": false
+ },
+ "xmlab619": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab62": {
+  "brain": true
+ },
+ "xmlab620": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab621": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab623": {
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab626": {
+  "rectum": true,
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab627": {
+  "rectum": true,
+  "small bowel": true,
+  "colon": true,
+  "bladder": false
+ },
+ "xmlab63": {
+  "brain": true
+ },
+ "xmlab630": {
+  "small bowel": true,
+  "colon": true,
+  "rectum": false
+ },
+ "xmlab631": {
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab632": {
+  "small bowel": true,
+  "colon": true,
+  "femoral head": false
+ },
+ "xmlab633": {
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab635": {
+  "small bowel": true,
+  "colon": true,
+  "parotid": false
+ },
+ "xmlab637": {
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab638": {
+  "small bowel": true,
+  "colon": true,
+  "femoral head": false
+ },
+ "xmlab64": {
+  "brain": true
+ },
+ "xmlab640": {
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab641": {
+  "small bowel": true,
+  "colon": true,
+  "rectum": false
+ },
+ "xmlab65": {
+  "brain": true
+ },
+ "xmlab66": {
+  "brain": true
+ },
+ "xmlab67": {
+  "brain": true
+ },
+ "xmlab68": {
+  "brain": true
+ },
+ "xmlab69": {
+  "brain": true
+ },
+ "xmlab7": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab70": {
+  "brain": true
+ },
+ "xmlab72": {
+  "brain": true
+ },
+ "xmlab73": {
+  "brain": true
+ },
+ "xmlab75": {
+  "brain": true
+ },
+ "xmlab76": {
+  "brain": true
+ },
+ "xmlab8": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab80": {
+  "lung": true,
+  "liver": false,
+  "heart": true
+ },
+ "xmlab81": {
+  "lung": true,
+  "liver": false,
+  "heart": true
+ },
+ "xmlab87": {
+  "lung": true,
+  "liver": false,
+  "heart": true
+ },
+ "xmlab89": {
+  "lung": true,
+  "liver": false,
+  "heart": false
+ },
+ "xmlab9": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false
+ },
+ "xmlab96": {
+  "lung": true,
+  "liver": false,
+  "heart": true
+ },
+ "xmlab97": {
+  "lung": true,
+  "liver": false,
+  "heart": true
+ },
+ "xmlab0": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true
+ },
+ "xmlab10": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab106": {
+  "lung": true,
+  "liver": false,
+  "heart": false
+ },
+ "xmlab112": {
+  "lung": true,
+  "liver": false
+ },
+ "xmlab119": {
+  "lung": true,
+  "liver": false
+ },
+ "xmlab121": {
+  "lung": true
+ },
+ "xmlab127": {
+  "lung": true
+ },
+ "xmlab128": {
+  "lung": true
+ },
+ "xmlab129": {
+  "lung": true
+ },
+ "xmlab164": {
+  "heart": true
+ },
+ "xmlab191": {
+  "heart": true
+ },
+ "xmlab196": {
+  "heart": true
+ },
+ "xmlab207": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab21": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true
+ },
+ "xmlab22": {
+  "liver": true,
+  "spleen": true,
+  "kidney": false
+ },
+ "xmlab228": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab229": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab238": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab258": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab263": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab270": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab285": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab307": {
+  "lung": true
+ },
+ "xmlab347": {
+  "heart": true
+ },
+ "xmlab348": {
+  "lung": true
+ },
+ "xmlab349": {
+  "lung": true
+ },
+ "xmlab351": {
+  "heart": true
+ },
+ "xmlab353": {
+  "lung": true
+ },
+ "xmlab360": {
+  "lung": true
+ },
+ "xmlab366": {
+  "lung": true
+ },
+ "xmlab379": {
+  "lung": true
+ },
+ "xmlab380": {
+  "lung": true
+ },
+ "xmlab383": {
+  "lung": true
+ },
+ "xmlab391": {
+  "heart": true
+ },
+ "xmlab394": {
+  "eye": true,
+  "temporal lobe": true,
+  "trachea": false
+ },
+ "xmlab4": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false
+ },
+ "xmlab404": {
+  "brain stem": true,
+  "ear": true,
+  "mandible": true,
+  "trachea": false,
+  "lung": false
+ },
+ "xmlab408": {
+  "brain stem": true,
+  "tooth": true,
+  "mandible": true,
+  "parotid": true,
+  "small bowel": false,
+  "trachea": false
+ },
+ "xmlab418": {
+  "mandible": true,
+  "ear": false,
+  "rectum": false
+ },
+ "xmlab42": {
+  "brain": true
+ },
+ "xmlab420": {
+  "larynx": true,
+  "heart": false,
+  "temporal lobe": false
+ },
+ "xmlab424": {
+  "larynx": true,
+  "small bowel": false
+ },
+ "xmlab426": {
+  "larynx": true,
+  "esophagus": false,
+  "humerus": false
+ },
+ "xmlab448": {
+  "brain": true
+ },
+ "xmlab455": {
+  "brain": true
+ },
+ "xmlab457": {
+  "brain": true
+ },
+ "xmlab458": {
+  "brain": true
+ },
+ "xmlab46": {
+  "brain": true
+ },
+ "xmlab460": {
+  "brain": true
+ },
+ "xmlab462": {
+  "brain": true
+ },
+ "xmlab465": {
+  "brain": true
+ },
+ "xmlab476": {
+  "brain": true
+ },
+ "xmlab478": {
+  "brain": true
+ },
+ "xmlab482": {
+  "brain": true
+ },
+ "xmlab488": {
+  "brain": true
+ },
+ "xmlab499": {
+  "brain": true
+ },
+ "xmlab503": {
+  "brain": true
+ },
+ "xmlab505": {
+  "brain": true
+ },
+ "xmlab517": {
+  "brain": true
+ },
+ "xmlab518": {
+  "brain": true
+ },
+ "xmlab522": {
+  "brain": true
+ },
+ "xmlab536": {
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "colon": true,
+  "temporal lobe": false
+ },
+ "xmlab540": {
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "colon": true,
+  "stomach": false,
+  "larynx": false
+ },
+ "xmlab544": {
+  "liver": true,
+  "kidney": true,
+  "lung": true,
+  "spleen": true,
+  "colon": true,
+  "larynx": false,
+  "bladder": false
+ },
+ "xmlab546": {
+  "liver": true,
+  "kidney": true,
+  "lung": true,
+  "spleen": true,
+  "colon": true,
+  "duodenum": false
+ },
+ "xmlab552": {
+  "kidney": true,
+  "small bowel": true,
+  "colon": false
+ },
+ "xmlab555": {
+  "kidney": true,
+  "small bowel": true,
+  "temporal lobe": false,
+  "ear": false
+ },
+ "xmlab563": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "colon": false,
+  "bladder": false
+ },
+ "xmlab566": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "bladder": false
+ },
+ "xmlab569": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "lung": false
+ },
+ "xmlab587": {
+  "esophagus": true,
+  "heart": true,
+  "lung": true,
+  "trachea": false,
+  "kidney": false
+ },
+ "xmlab592": {
+  "heart": true,
+  "lung": true,
+  "esophagus": false,
+  "mandible": false
+ },
+ "xmlab597": {
+  "esophagus": true,
+  "heart": true,
+  "lung": true
+ },
+ "xmlab609": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "larynx": false
+ },
+ "xmlab61": {
+  "brain": true
+ },
+ "xmlab613": {
+  "femoral head": true,
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "kidney": false
+ },
+ "xmlab624": {
+  "rectum": true,
+  "small bowel": true,
+  "colon": true,
+  "bladder": false
+ },
+ "xmlab625": {
+  "rectum": true,
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab636": {
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab639": {
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab102": {
+  "lung": true,
+  "liver": false,
+  "heart": false
+ },
+ "xmlab103": {
+  "lung": true,
+  "liver": false
+ },
+ "xmlab105": {
+  "lung": true,
+  "liver": false,
+  "heart": false
+ },
+ "xmlab124": {
+  "heart": true
+ },
+ "xmlab13": {
+  "liver": true,
+  "spleen": true,
+  "kidney": false
+ },
+ "xmlab130": {
+  "lung": true
+ },
+ "xmlab135": {
+  "heart": true
+ },
+ "xmlab142": {
+  "heart": true
+ },
+ "xmlab147": {
+  "lung": true
+ },
+ "xmlab148": {
+  "heart": true
+ },
+ "xmlab152": {
+  "heart": true
+ },
+ "xmlab169": {
+  "lung": true
+ },
+ "xmlab173": {
+  "lung": true
+ },
+ "xmlab18": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true
+ },
+ "xmlab185": {
+  "lung": true
+ },
+ "xmlab208": {
+  "liver": true,
+  "kidney": true,
+  "spleen": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab219": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab224": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab234": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab235": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab24": {
+  "liver": true,
+  "spleen": true,
+  "kidney": false
+ },
+ "xmlab250": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab252": {
+  "liver": true,
+  "kidney": true,
+  "spleen": true,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab253": {
+  "liver": true,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab269": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab274": {
+  "liver": true,
+  "kidney": false,
+  "spleen": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab299": {
+  "lung": true
+ },
+ "xmlab304": {
+  "lung": true
+ },
+ "xmlab312": {
+  "lung": true
+ },
+ "xmlab314": {
+  "lung": true
+ },
+ "xmlab320": {
+  "heart": true
+ },
+ "xmlab350": {
+  "lung": true
+ },
+ "xmlab357": {
+  "lung": true
+ },
+ "xmlab367": {
+  "lung": true
+ },
+ "xmlab374": {
+  "lung": true
+ },
+ "xmlab375": {
+  "lung": true
+ },
+ "xmlab401": {
+  "brain stem": true,
+  "temporal lobe": true,
+  "spleen": false
+ },
+ "xmlab405": {
+  "brain stem": true,
+  "ear": true,
+  "mandible": true,
+  "bladder": false
+ },
+ "xmlab407": {
+  "brain stem": true,
+  "tooth": true,
+  "mandible": true,
+  "parotid": true
+ },
+ "xmlab427": {
+  "larynx": true,
+  "esophagus": false,
+  "trachea": false
+ },
+ "xmlab428": {
+  "trachea": true,
+  "esophagus": true,
+  "ear": false,
+  "small bowel": false
+ },
+ "xmlab429": {
+  "trachea": true,
+  "esophagus": true,
+  "kidney": false
+ },
+ "xmlab436": {
+  "brain": true
+ },
+ "xmlab442": {
+  "brain": true
+ },
+ "xmlab447": {
+  "brain": true
+ },
+ "xmlab468": {
+  "brain": true
+ },
+ "xmlab469": {
+  "brain": true
+ },
+ "xmlab471": {
+  "brain": true
+ },
+ "xmlab473": {
+  "brain": true
+ },
+ "xmlab474": {
+  "brain": true
+ },
+ "xmlab483": {
+  "brain": true
+ },
+ "xmlab49": {
+  "brain": true
+ },
+ "xmlab495": {
+  "brain": true
+ },
+ "xmlab498": {
+  "brain": true
+ },
+ "xmlab506": {
+  "brain": true
+ },
+ "xmlab508": {
+  "brain": true
+ },
+ "xmlab513": {
+  "brain": true
+ },
+ "xmlab525": {
+  "brain": true
+ },
+ "xmlab529": {
+  "brain": true
+ },
+ "xmlab532": {
+  "brain": true
+ },
+ "xmlab538": {
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "colon": true,
+  "stomach": false
+ },
+ "xmlab543": {
+  "liver": true,
+  "kidney": true,
+  "lung": true,
+  "spleen": true,
+  "colon": true,
+  "trachea": false,
+  "bladder": false
+ },
+ "xmlab548": {
+  "liver": true,
+  "kidney": true,
+  "stomach": true,
+  "lung": true,
+  "spleen": true,
+  "colon": true,
+  "larynx": false
+ },
+ "xmlab554": {
+  "kidney": true,
+  "small bowel": true,
+  "colon": false,
+  "brain stem": false
+ },
+ "xmlab557": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "rectum": false,
+  "heart": false
+ },
+ "xmlab561": {
+  "duodenum": true,
+  "liver": true,
+  "kidney": true,
+  "small bowel": true,
+  "spleen": true,
+  "colon": false,
+  "humerus": false
+ },
+ "xmlab573": {
+  "liver": true,
+  "stomach": true,
+  "spleen": true,
+  "eye": false,
+  "femoral head": false
+ },
+ "xmlab578": {
+  "liver": true,
+  "esophagus": true,
+  "heart": true,
+  "lung": true,
+  "spleen": true,
+  "stomach": false
+ },
+ "xmlab58": {
+  "brain": true
+ },
+ "xmlab580": {
+  "liver": true,
+  "esophagus": true,
+  "heart": true,
+  "lung": true,
+  "stomach": false
+ },
+ "xmlab586": {
+  "esophagus": true,
+  "heart": true,
+  "lung": true,
+  "rectum": false
+ },
+ "xmlab604": {
+  "rectum": true,
+  "bladder": true,
+  "parotid": false
+ },
+ "xmlab605": {
+  "rectum": true,
+  "bladder": true
+ },
+ "xmlab622": {
+  "rectum": true,
+  "bladder": true,
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab628": {
+  "small bowel": true,
+  "colon": true,
+  "rectum": false
+ },
+ "xmlab629": {
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab634": {
+  "small bowel": true,
+  "colon": true
+ },
+ "xmlab100": {
+  "liver": true,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab101": {
+  "liver": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab107": {
+  "liver": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab111": {
+  "liver": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab114": {
+  "liver": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab116": {
+  "liver": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab117": {
+  "liver": true,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab118": {
+  "liver": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab12": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false
+ },
+ "xmlab17": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false
+ },
+ "xmlab205": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab206": {
+  "liver": false,
+  "kidney": true,
+  "spleen": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab220": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab231": {
+  "liver": false,
+  "kidney": true,
+  "spleen": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab232": {
+  "liver": false,
+  "kidney": true,
+  "spleen": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab239": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab240": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab247": {
+  "liver": false,
+  "kidney": true,
+  "spleen": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab255": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab256": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab265": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab266": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab272": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab281": {
+  "lung": true,
+  "heart": false,
+  "esophagus": true
+ },
+ "xmlab282": {
+  "lung": true,
+  "heart": true
+ },
+ "xmlab287": {
+  "lung": true,
+  "heart": false,
+  "esophagus": true
+ },
+ "xmlab292": {
+  "liver": false,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab294": {
+  "liver": false,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab3": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false
+ },
+ "xmlab45": {
+  "brain": true
+ },
+ "xmlab55": {
+  "brain": true
+ },
+ "xmlab59": {
+  "brain": true
+ },
+ "xmlab74": {
+  "brain": true
+ },
+ "xmlab78": {
+  "brain": true
+ },
+ "xmlab79": {
+  "brain": true
+ },
+ "xmlab83": {
+  "liver": false,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab86": {
+  "liver": true,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab88": {
+  "liver": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab91": {
+  "liver": true,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab94": {
+  "liver": false,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab95": {
+  "liver": false,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab98": {
+  "liver": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab99": {
+  "liver": true,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab213": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab245": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab257": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab291": {
+  "liver": false,
+  "kidney": true,
+  "spleen": false
+ },
+ "xmlab34": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false
+ },
+ "xmlab84": {
+  "liver": true,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab92": {
+  "liver": false,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab25": {
+  "liver": false,
+  "kidney": false,
+  "spleen": false
+ },
+ "xmlab264": {
+  "liver": false,
+  "kidney": true,
+  "spleen": false,
+  "lung": false,
+  "heart": false
+ },
+ "xmlab53": {
+  "brain": true
+ },
+ "xmlab71": {
+  "brain": true
+ },
+ "xmlab77": {
+  "brain": true
+ },
+ "xmlab82": {
+  "liver": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab85": {
+  "liver": true,
+  "lung": true,
+  "heart": false
+ },
+ "xmlab90": {
+  "liver": false,
+  "lung": true,
+  "heart": true
+ },
+ "xmlab93": {
+  "liver": false,
+  "lung": false,
+  "heart": false
+ }
+}

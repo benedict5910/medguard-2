@@ -1,0 +1,154 @@
+{
+  "created": "2026-12-04T04:26:14",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "primary_seed": 0,
+  "target_precision_on_validation": 0.95,
+  "main_model": "MedGuard fusion (LR)",
+  "primary_seed_test": {
+    "n": 486,
+    "pos_rate": 0.5,
+    "auroc": 0.98850954292198,
+    "auprc": 0.9856705050861148,
+    "auprc_incompatible": 0.9903723010790005,
+    "tn": 230,
+    "fp": 13,
+    "fn": 12,
+    "tp": 231,
+    "fpr": 0.053497942386831275,
+    "fnr": 0.04938271604938271,
+    "macro_f1": 0.9485594529943479,
+    "acc": 0.948559670781893,
+    "precision": 0.9467213114754098,
+    "recall": 0.9506172839506173,
+    "f1": 0.9486652977412731,
+    "ece": 0.02244948665036772,
+    "brier": 0.03954312884083941,
+    "nll": 0.13316998112904768,
+    "aurc": 0.0063428556236471215,
+    "accept_rate": 0.4567901234567901,
+    "reject_rate": 0.4876543209876543,
+    "abstain_rate": 0.05555555555555555,
+    "coverage": 0.9444444444444444,
+    "selective_accuracy": 0.9651416122004357,
+    "accept_precision": 0.972972972972973,
+    "reject_precision": 0.9578059071729957,
+    "unsafe_accept_rate": 0.024691358024691357,
+    "compatible_rejected_rate": 0.0411522633744856
+  },
+  "primary_seed_ci95": {
+    "auroc": [
+      0.9797447882267271,
+      0.994988060763095
+    ],
+    "acc": [
+      0.9279835390946503,
+      0.9650205761316872
+    ],
+    "ece": [
+      0.01758672082749542,
+      0.045229225199370296
+    ],
+    "brier": [
+      0.028535147168505328,
+      0.05288775835133028
+    ],
+    "selective_accuracy": [
+      0.9474835886214442,
+      0.9802197802197802
+    ],
+    "coverage": [
+      0.9217592592592593,
+      0.9650205761316872
+    ],
+    "accept_precision": [
+      0.9508873518577834,
+      0.990909090909091
+    ],
+    "unsafe_accept_rate": [
+      0.00823045267489712,
+      0.04526748971193416
+    ]
+  },
+  "per_seed": {
+    "0": {
+      "probe_acc": {
+        "image_modality_acc": 1.0,
+        "image_region_acc": 0.9491525423728814
+      },
+      "detector_seconds": 4.00706672668457,
+      "gate_latency_ms_median": 7.38065000041388,
+      "gate_latency_ms_p95": 9.114230005798161,
+      "main_fusion": "lr",
+      "main_name": "MedGuard fusion (LR)"
+    },
+    "1": {
+      "probe_acc": {
+        "image_modality_acc": 1.0,
+        "image_region_acc": 0.9813084112149533
+      },
+      "detector_seconds": 4.033149480819702,
+      "gate_latency_ms_median": 8.80680000045686,
+      "gate_latency_ms_p95": 11.069040000074892,
+      "main_fusion": "lr",
+      "main_name": "MedGuard fusion (LR)"
+    },
+    "2": {
+      "probe_acc": {
+        "image_modality_acc": 1.0,
+        "image_region_acc": 0.8913043478260869
+      },
+      "detector_seconds": 3.5119800567626953,
+      "gate_latency_ms_median": 7.16649999958463,
+      "gate_latency_ms_p95": 8.871464999174348,
+      "main_fusion": "lr",
+      "main_name": "MedGuard fusion (LR)"
+    },
+    "3": {
+      "probe_acc": {
+        "image_modality_acc": 1.0,
+        "image_region_acc": 0.9629629629629629
+      },
+      "detector_seconds": 3.831033945083618,
+      "gate_latency_ms_median": 8.639199997560354,
+      "gate_latency_ms_p95": 9.962665004422886,
+      "main_fusion": "lr",
+      "main_name": "MedGuard fusion (LR)"
+    },
+    "4": {
+      "probe_acc": {
+        "image_modality_acc": 1.0,
+        "image_region_acc": 0.9646017699115044
+      },
+      "detector_seconds": 3.568984270095825,
+      "gate_latency_ms_median": 7.617099996423349,
+      "gate_latency_ms_p95": 8.871114997600671,
+      "main_fusion": "lr",
+      "main_name": "MedGuard fusion (LR)"
+    }
+  },
+  "insufficient_context_set": {
+    "n_pairs": 1814,
+    "policy_decision": "abstain (no explicit modality/region presupposition)",
+    "model_decision_rates_if_no_policy": {
+      "accept": 0.5904079382579934,
+      "abstain": 0.3472987872105843,
+      "reject": 0.06229327453142227
+    },
+    "mean_model_p_compatible": {
+      "generic_own": 0.8023418391356325,
+      "generic_swap": 0.7686055553548861
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "sklearn": "1.9.1",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3"
+  }
+}
