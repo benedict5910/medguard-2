@@ -1,0 +1,24 @@
+{
+  "n": 500,
+  "label": "all incompatible (MedVH wrongful-image)",
+  "outcome_rates": {
+    "UNSUPPORTED": 0.78,
+    "REJECT": 0.11,
+    "ABSTAIN": 0.092,
+    "ACCEPT": 0.018
+  },
+  "refused_rate": 0.89,
+  "abstain_rate": 0.092,
+  "wrongly_accepted_rate": 0.018,
+  "n_scored_by_model": 110,
+  "model_rates_on_scored": {
+    "REJECT": 0.5,
+    "ABSTAIN": 0.41818181818181815,
+    "ACCEPT": 0.08181818181818182
+  },
+  "abstain_reasons": {
+    "insufficient_context": 39,
+    "probability_in_uncertainty_band": 7
+  },
+  "note": "Single-class set: AUROC, ECE and precision are undefined. MedVH images are largely non-radiology (pathology / illustrations), so this mainly tests the unsupported-input check."
+}

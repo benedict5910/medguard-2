@@ -1,0 +1,6 @@
+{
+  "dataset": "MedVH wrongful_image (HF mirror MM-Hallu/MedVH, CC-BY-4.0)",
+  "url": "https://huggingface.co/datasets/MM-Hallu/MedVH/resolve/main/wrongful_image-00000-of-00001.parquet",
+  "available": true,
+  "summary": "MedVH wrongful-image (n=500, all incompatible): refused 89.0% (unsupported input 78.0%, rejected 11.0%), abstained 9.2%, wrongly accepted 1.8%. Single-class set, so no AUROC; mostly non-radiology images."
+}

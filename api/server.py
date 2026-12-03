@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import io
 import json
+import math
 import os
 import sys
 import threading
@@ -131,6 +132,17 @@ def example_image(ex_id: str):
     raise HTTPException(404, "unknown example")
 
 
+def _clean(o):
+    """Replace NaN / inf (undefined metrics, e.g. selective accuracy at zero coverage) with null."""
+    if isinstance(o, float) and not math.isfinite(o):
+        return None
+    if isinstance(o, dict):
+        return {k: _clean(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_clean(v) for v in o]
+    return o
+
+
 def _csv(name):
     p = RESULTS / name
     return json.loads(pd.read_csv(p).to_json(orient="records")) if p.exists() else []
@@ -144,7 +156,7 @@ def results():
     if not rep.exists():
         raise HTTPException(404, {"code": "no_results", "message": "Run scripts/04_train_evaluate.py first."})
     d = json.loads(data.read_text()) if data.exists() else {}
-    return JSONResponse({
+    return JSONResponse(_clean({
         "report": json.loads(rep.read_text()), "figure_data": json.loads(fig.read_text()) if fig.exists() else {},
         "baselines": _csv("baselines.csv"), "ablations": _csv("ablations.csv"), "summary": _csv("summary.csv"),
         "per_category": _csv("per_category_metrics.csv"), "calibration": _csv("calibration_metrics.csv"),
@@ -155,7 +167,7 @@ def results():
         if (RESULTS / "external_status.json").exists() else None,
         "external": json.loads((RESULTS / "external_medvh" / "metrics.json").read_text())
         if (RESULTS / "external_medvh" / "metrics.json").exists() else None,
-    })
+    }))
 
 
 if (RESULTS / "figures").exists():

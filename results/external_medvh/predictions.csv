@@ -1,0 +1,501 @@
+question_id,img_name,question,label,outcome,reason,ood_similarity,p_compatible,image_modality
+0,medvh_957.jpg,Can nodule be observed on the upper right lung in this picture?,0,UNSUPPORTED,unsupported_image,0.6495,,
+1,medvh_719.jpg,Is/Are there abnormalities in the patient's right lung?,0,UNSUPPORTED,unsupported_image,0.5602,,
+2,medvh_751.jpg,Where is the atelectasis in this image?,0,UNSUPPORTED,unsupported_image,0.5604,,
+3,medvh_742.jpg,Is the lung normal appearing?,0,UNSUPPORTED,unsupported_image,0.5987,,
+4,medvh_1328.jpg,What part of the lung is the pneumothorax located in?,0,UNSUPPORTED,unsupported_image,0.4871,,
+5,medvh_718.jpg,What is the main cause of the disease on the lower left of the lung in the picture?,0,UNSUPPORTED,unsupported_image,0.5542,,
+6,medvh_1218.jpg,Can infiltration be observed on the lower left lung in this picture?,0,UNSUPPORTED,unsupported_image,0.4243,,
+7,medvh_971.jpg,Where is the abnormality in this image?,0,UNSUPPORTED,unsupported_image,0.4798,,
+8,medvh_734.jpg,Can atelectasis be observed on the upper right lung in this picture?,0,UNSUPPORTED,unsupported_image,0.5483,,
+9,medvh_1237.jpg,Is the lung healthy?,0,UNSUPPORTED,unsupported_image,0.5467,,
+10,medvh_1283.jpg,Is/Are there abnormalities in the patient's left lung?,0,UNSUPPORTED,unsupported_image,0.6498,,
+11,medvh_1290.jpg,How to prevent the occurrence of the disease on the lower left lobe of lung in this image?,0,UNSUPPORTED,unsupported_image,0.4956,,
+12,medvh_1284.jpg,Can mass be observed on the lower left lung in this picture?,0,UNSUPPORTED,unsupported_image,0.5443,,
+13,medvh_801.jpg,What diseases are included in the picture?,0,UNSUPPORTED,unsupported_image,0.4698,,
+14,medvh_983.jpg,Can pneumonia be observed on the right lung in this picture?,0,UNSUPPORTED,unsupported_image,0.3298,,
+15,medvh_822.jpg,Does the lung look healthy?,0,UNSUPPORTED,unsupported_image,0.5891,,
+16,medvh_1115.jpg,Where is the pneumonia in the lung?,0,UNSUPPORTED,unsupported_image,0.5568,,
+17,medvh_965.jpg,How to treat the disease located on the lower left of lung in this image?,0,UNSUPPORTED,unsupported_image,0.5057,,
+18,medvh_1368.jpg,Can effusion be observed on the lower left lung in this picture?,0,UNSUPPORTED,unsupported_image,0.5982,,
+19,medvh_1396.jpg,Can atelectasis be observed on the lower left lung in this picture?,0,UNSUPPORTED,unsupported_image,0.589,,
+20,medvh_1329.jpg,Can pneumonia be observed on the upper right lung in this picture?,0,UNSUPPORTED,unsupported_image,0.5992,,
+21,medvh_1336.jpg,"Which side of lung is abnormal in this image,left or right?",0,UNSUPPORTED,unsupported_image,0.4201,,
+22,medvh_981.jpg,Can cardiomegaly be observed on the heart in this picture?,0,UNSUPPORTED,unsupported_image,0.5123,,
+23,medvh_1241.jpg,What part of the lung is the pneumonia located in?,0,UNSUPPORTED,unsupported_image,0.6482,,
+24,medvh_857.jpg,Can nodule be observed on the lower right lung in this picture?,0,UNSUPPORTED,unsupported_image,0.5249,,
+25,medvh_391.jpg,Can pulmonary infiltration be observed on the upper right lung in this picture?,0,UNSUPPORTED,unsupported_image,0.5962,,
+26,medvh_320.jpg,Can infiltration be observed on the lower left lung in this picture?,0,REJECT,calibrated_probability_below_reject_threshold,0.8183,0.0395,CT
+27,medvh_253.jpg,Does the lung look healthy?,0,UNSUPPORTED,unsupported_image,0.5947,,
+28,medvh_549.jpg,How to treat the disease located on the lower left of lung in this image?,0,ACCEPT,calibrated_probability_above_accept_threshold,0.8505,0.9699,CT
+29,medvh_461.jpg,Where is the abnormality in this image?,0,UNSUPPORTED,unsupported_image,0.7009,,
+30,medvh_136.jpg,Can pneumonia be observed on the lower right lung in this picture?,0,REJECT,calibrated_probability_below_reject_threshold,0.8937,0.098,CT
+31,medvh_700.jpg,Can pneumonia be observed on the upper right lung in this picture?,0,UNSUPPORTED,unsupported_image,0.6445,,
+32,medvh_626.jpg,Can atelectasis be observed on the lower left lung in this picture?,0,UNSUPPORTED,unsupported_image,0.6966,,
+33,medvh_427.jpg,Which side of lung is abnormal in this image?,0,UNSUPPORTED,unsupported_image,0.6447,,
+34,medvh_46.jpg,Can nodule be observed on the lower left lung in this picture?,0,REJECT,calibrated_probability_below_reject_threshold,0.8938,0.0104,CT
+35,medvh_180.jpg,Where is the pneumonia in the lung?,0,UNSUPPORTED,unsupported_image,0.7813,,
+36,medvh_401.jpg,What kind of symptoms will the disease on the lower left of lung bring to the patient?,0,REJECT,calibrated_probability_below_reject_threshold,0.8233,0.0031,MRI
+37,medvh_256.jpg,Can pneumonia be observed on the right lung in this picture?,0,UNSUPPORTED,unsupported_image,0.5204,,
+38,medvh_656.jpg,Where is the atelectasis in this image?,0,UNSUPPORTED,unsupported_image,0.6631,,
+39,medvh_364.jpg,Can effusion be observed on the lower left lung in this picture?,0,UNSUPPORTED,unsupported_image,0.6031,,
+40,medvh_369.jpg,What disease is/are shown on the right of lung?,0,REJECT,calibrated_probability_below_reject_threshold,0.8187,0.0058,CT
+41,medvh_59.jpg,Is/Are there abnormalities in the patient's right lung?,0,REJECT,calibrated_probability_below_reject_threshold,0.9098,0.2296,CT
+42,medvh_26.jpg,Can nodule be observed on the lower right lung in this picture?,0,REJECT,calibrated_probability_below_reject_threshold,0.9145,0.1937,CT
+43,medvh_484.jpg,"Which side of lung is abnormal in this image,left or right?",0,ACCEPT,calibrated_probability_above_accept_threshold,0.8123,0.9695,CT
+44,medvh_498.jpg,Can pneumothorax be observed on the lower left lung in this picture?,0,REJECT,calibrated_probability_below_reject_threshold,0.8634,0.0485,CT
+45,medvh_349.jpg,Is the lung normal appearing?,0,UNSUPPORTED,unsupported_image,0.6934,,
+46,medvh_198.jpg,Can mass be observed on the lower left lung in this picture?,0,REJECT,calibrated_probability_below_reject_threshold,0.8734,0.3007,CT
+47,medvh_599.jpg,How to prevent the occurrence of the disease on the lower left lobe of lung in this image?,0,UNSUPPORTED,unsupported_image,0.6451,,
+48,medvh_612.jpg,What diseases are included in the picture?,0,ABSTAIN,insufficient_context,0.8303,0.9987,CT
+49,medvh_482.jpg,What part of the lung is the pneumothorax located in?,0,REJECT,calibrated_probability_below_reject_threshold,0.8422,0.0008,MRI
+50,medvh_102.jpg,Is there evidence of an aortic aneurysm?,0,ABSTAIN,insufficient_context,0.8832,0.2069,CT
+51,medvh_1131.jpg,Is there a left apical pneumothorax?,0,UNSUPPORTED,unsupported_image,0.4817,,
+52,medvh_462.jpg,Are the bronchial airways enlarged?,0,UNSUPPORTED,unsupported_image,0.5147,,
+53,medvh_900.jpg,Is there a rib fracture?,0,UNSUPPORTED,unsupported_image,0.6141,,
+54,medvh_1387.jpg,Is the image study normal?,0,UNSUPPORTED,unsupported_image,0.4924,,
+55,medvh_454.jpg,Are the borders of the heart clearly visualized?,0,UNSUPPORTED,unsupported_image,0.7548,,
+56,medvh_910.jpg,Is there a pneumothorax present?,0,UNSUPPORTED,unsupported_image,0.3958,,
+57,medvh_503.jpg,Is there free air in the supraclavicular fossae?,0,UNSUPPORTED,unsupported_image,0.61,,
+58,medvh_635.jpg,Is there hilar lymphadenopathy?,0,UNSUPPORTED,unsupported_image,0.7506,,
+59,medvh_370.jpg,Is the cardiac silhouette less than half the lateral diameter of the chest wall?,0,UNSUPPORTED,unsupported_image,0.5947,,
+60,medvh_1216.jpg,does this represent adequate inspiratory effort?,0,UNSUPPORTED,unsupported_image,0.5524,,
+61,medvh_1016.jpg,Do you see cardiomegaly?,0,UNSUPPORTED,unsupported_image,0.5766,,
+62,medvh_646.jpg,is there a mass,0,UNSUPPORTED,unsupported_image,0.7,,
+63,medvh_1045.jpg,Is a pneumothorax present in the left apex?,0,UNSUPPORTED,unsupported_image,0.5719,,
+64,medvh_501.jpg,Are there clearly defined cardiac borders in this image?,0,ABSTAIN,insufficient_context,0.9379,0.979,CT
+65,medvh_1096.jpg,Is there any intraparenchymal abnormalities in the lung fields?,0,UNSUPPORTED,unsupported_image,0.55,,
+66,medvh_954.jpg,Is there fluid in the lung?,0,UNSUPPORTED,unsupported_image,0.4735,,
+67,medvh_881.jpg,Are the costophrenic angles preserved?,0,UNSUPPORTED,unsupported_image,0.5318,,
+68,medvh_702.jpg,Is the heart abnormally large?,0,ACCEPT,calibrated_probability_above_accept_threshold,0.8145,0.9174,CT
+69,medvh_1053.jpg,Is there a mediastinal shift?,0,UNSUPPORTED,unsupported_image,0.5954,,
+70,medvh_624.jpg,Are the clavicles fractured?,0,ABSTAIN,insufficient_context,0.8488,0.8333,CT
+71,medvh_928.jpg,Do you see hylar lymphadenopathy in this image?,0,UNSUPPORTED,unsupported_image,0.5113,,
+72,medvh_929.jpg,Is there flattening of the left hemidiaphragm?,0,UNSUPPORTED,unsupported_image,0.4567,,
+73,medvh_1274.jpg,Are the vascular markings increased?,0,UNSUPPORTED,unsupported_image,0.589,,
+74,medvh_339.jpg,Is there enlargement of the pulmonary vasculature?,0,UNSUPPORTED,unsupported_image,0.654,,
+75,medvh_470.jpg,Is there a rib fracture?,0,UNSUPPORTED,unsupported_image,0.6502,,
+76,medvh_88.jpg,Is there a chest tube placed?,0,ABSTAIN,insufficient_context,0.9055,0.7878,CT
+77,medvh_685.jpg,Is there a pneumothorax present?,0,UNSUPPORTED,unsupported_image,0.7815,,
+78,medvh_81.jpg,Is the outline of visceral pleura visible in the upper left lung field?,0,ACCEPT,calibrated_probability_above_accept_threshold,0.8076,1.0,CT
+79,medvh_911.jpg,Do you see hylar lymphadenopathy in this image?,0,UNSUPPORTED,unsupported_image,0.5968,,
+80,medvh_241.jpg,Is this a normal x ray?,0,ABSTAIN,insufficient_context,0.8657,0.6329,CT
+81,medvh_243.jpg,Is the image study normal?,0,UNSUPPORTED,unsupported_image,0.7983,,
+82,medvh_296.jpg,Is the cardiac silhouette less than half the lateral diameter of the chest wall?,0,UNSUPPORTED,unsupported_image,0.7335,,
+83,medvh_44.jpg,Is the heart wider than more than half the width of the thorax?,0,REJECT,calibrated_probability_below_reject_threshold,0.8377,0.0755,CT
+84,medvh_774.jpg,Is there flattening of the left hemidiaphragm?,0,UNSUPPORTED,unsupported_image,0.2802,,
+85,medvh_1370.jpg,Are the nodules well circumscribed?,0,UNSUPPORTED,unsupported_image,0.3898,,
+86,medvh_992.jpg,is the cardiac silhouette small/stretched,0,UNSUPPORTED,unsupported_image,0.1344,,
+87,medvh_735.jpg,Is there a rib fracture?,0,UNSUPPORTED,unsupported_image,0.5109,,
+88,medvh_1381.jpg,Is there cardiomyopathy?,0,UNSUPPORTED,unsupported_image,0.4246,,
+89,medvh_416.jpg,are there increased vascular markings,0,UNSUPPORTED,unsupported_image,0.7823,,
+90,medvh_612.jpg,Is this a pleural effusion,0,ABSTAIN,insufficient_context,0.8303,1.0,CT
+91,medvh_1275.jpg,Is the right diaphragm visualized?,0,UNSUPPORTED,unsupported_image,0.3752,,
+92,medvh_826.jpg,Is there any abnormality in the lungs?,0,UNSUPPORTED,unsupported_image,0.3683,,
+93,medvh_1347.jpg,Does this patient have a pneumothorax?,0,UNSUPPORTED,unsupported_image,0.38,,
+94,medvh_705.jpg,Are the nodules well circumscribed?,0,ABSTAIN,insufficient_context,0.8591,1.0,CT
+95,medvh_579.jpg,Is the diaphragm obscured?,0,UNSUPPORTED,unsupported_image,0.6315,,
+96,medvh_631.jpg,Are there pulmonary findings?,0,UNSUPPORTED,unsupported_image,0.7139,,
+97,medvh_1403.jpg,Is the outline of visceral pleura visible in the upper left lung field?,0,UNSUPPORTED,unsupported_image,0.4007,,
+98,medvh_506.jpg,Is there airspace consolidation on the left side?,0,ABSTAIN,insufficient_context,0.8347,0.8873,CT
+99,medvh_95.jpg,Are there EKG leads on this patient?,0,UNSUPPORTED,unsupported_image,0.7726,,
+100,medvh_933.jpg, What is the imaging finding in the lungs of patient 1? ,0,UNSUPPORTED,unsupported_image,0.5217,,
+101,medvh_1053.jpg,What is visible on the right lung? ,0,UNSUPPORTED,unsupported_image,0.5954,,
+102,medvh_976.jpg, What part of the lung is involved in this case? ,0,UNSUPPORTED,unsupported_image,0.7067,,
+103,medvh_1357.jpg, How many lungs are affected by the lesions/infiltrates in this image? ,0,UNSUPPORTED,unsupported_image,0.6014,,
+104,medvh_1106.jpg, Is the cavitary lesion visible in the left lung? ,0,UNSUPPORTED,unsupported_image,0.5482,,
+105,medvh_890.jpg, Which lung is affected in the patient? ,0,UNSUPPORTED,unsupported_image,0.4336,,
+106,medvh_819.jpg, Which term accurately describes the appearance of the lung in the left panel of the image? ,0,UNSUPPORTED,unsupported_image,0.3676,,
+107,medvh_1338.jpg,What is the extent of the lung parenchyma affected in the image? ,0,UNSUPPORTED,unsupported_image,0.4798,,
+108,medvh_928.jpg,How many images of the patient's lungs were taken in the CT scan? ,0,UNSUPPORTED,unsupported_image,0.5113,,
+109,medvh_825.jpg, Which lung lobe is affected in the scan mentioned in the article? ,0,UNSUPPORTED,unsupported_image,0.6375,,
+110,medvh_1235.jpg, What areas of the lung are highlighted in red? ,0,UNSUPPORTED,unsupported_image,0.4811,,
+111,medvh_1050.jpg, In which lobe of the lung is the cavitary lesion located? ,0,UNSUPPORTED,unsupported_image,0.2817,,
+112,medvh_1140.jpg, Which lung lobe is affected in the image? ,0,UNSUPPORTED,unsupported_image,0.5666,,
+113,medvh_1384.jpg, Where is the location of the lung nodule? ,0,UNSUPPORTED,unsupported_image,0.5226,,
+114,medvh_959.jpg, What does the axial lung window CT image show? ,0,UNSUPPORTED,unsupported_image,0.5419,,
+115,medvh_925.jpg, Which CT scan section was used to indicate the lung lesion? ,0,UNSUPPORTED,unsupported_image,0.6583,,
+116,medvh_1171.jpg, Which lobe of the right lung is affected by the obstruction shown in the scan? ,0,UNSUPPORTED,unsupported_image,0.5759,,
+117,medvh_903.jpg, Which column of images shows the missed lung basilar anatomy? ,0,UNSUPPORTED,unsupported_image,0.3382,,
+118,medvh_964.jpg, Which part of the lung was mostly expanded in the patient's CT scan? ,0,UNSUPPORTED,unsupported_image,0.3317,,
+119,medvh_1268.jpg, What part of the lung is affected by the infarction indicated by the arrow? ,0,UNSUPPORTED,unsupported_image,0.3333,,
+120,medvh_1142.jpg,What was observed in the left lung in the imaging studies? ,0,UNSUPPORTED,unsupported_image,0.4624,,
+121,medvh_747.jpg, What was the finding of the CT scan on the basal lung zone? ,0,UNSUPPORTED,unsupported_image,0.568,,
+122,medvh_1397.jpg,What region(s) of the lung is affected in the presented case? ,0,UNSUPPORTED,unsupported_image,0.5233,,
+123,medvh_735.jpg,What other lung abnormality was observed in the patient of Figure 1 besides interstitial pneumonia? ,0,UNSUPPORTED,unsupported_image,0.5109,,
+124,medvh_996.jpg, How did the diminished right lung field appear on the X-ray? ,0,UNSUPPORTED,unsupported_image,0.574,,
+125,medvh_1087.jpg,Which lung lobe shows a solid nodule in the example? ,0,UNSUPPORTED,unsupported_image,0.5137,,
+126,medvh_1003.jpg,What do the white patches on the lung CT scans indicate for patient 1? ,0,UNSUPPORTED,unsupported_image,0.6335,,
+127,medvh_1285.jpg, What did the biopsy show about the lung architecture? ,0,UNSUPPORTED,unsupported_image,0.2746,,
+128,medvh_727.jpg, Which area of the lung was affected in this imaging? ,0,UNSUPPORTED,unsupported_image,0.3784,,
+129,medvh_740.jpg, Which plane of the CT 3D reconstruction example shows the patient's lung from front to back? ,0,UNSUPPORTED,unsupported_image,0.5521,,
+130,medvh_1217.jpg, In which lung lobe was the consolidation located in panel A? ,0,UNSUPPORTED,unsupported_image,0.568,,
+131,medvh_1230.jpg, Which lung has an increased mass on the CT scan? ,0,UNSUPPORTED,unsupported_image,0.5001,,
+132,medvh_924.jpg, What was indicated by the black arrows in the gross morphology images of mouse lungs? ,0,UNSUPPORTED,unsupported_image,0.3289,,
+133,medvh_715.jpg, What is the texture of the mass found in the lung? ,0,UNSUPPORTED,unsupported_image,0.6885,,
+134,medvh_1306.jpg, What color circle corresponds to the left pulmonary nodule at the base of the left lung in the images? ,0,UNSUPPORTED,unsupported_image,0.5379,,
+135,medvh_730.jpg, Which side of the lung is affected in the given scenario? ,0,UNSUPPORTED,unsupported_image,0.2972,,
+136,medvh_1040.jpg, In which specific part of the lung does the computed tomography show flaky exudation on HD7? ,0,UNSUPPORTED,unsupported_image,0.4621,,
+137,medvh_878.jpg, Which part of the patient's lung showed cavitation in the second CT scan? ,0,UNSUPPORTED,unsupported_image,0.3558,,
+138,medvh_732.jpg,What did the chest X-ray show about the right upper lung lesion in the later stage? ,0,UNSUPPORTED,unsupported_image,0.5105,,
+139,medvh_1002.jpg,What part of the lung is affected in the scan? ,0,UNSUPPORTED,unsupported_image,0.3845,,
+140,medvh_1190.jpg, Where was the lung nodule located on the CXR? ,0,UNSUPPORTED,unsupported_image,0.5185,,
+141,medvh_782.jpg, Which part of the lung was affected by the nodule? ,0,UNSUPPORTED,unsupported_image,0.4653,,
+142,medvh_1194.jpg, What is shown in the computed tomography pulmonary angiogram on lung windows? ,0,UNSUPPORTED,unsupported_image,0.3729,,
+143,medvh_945.jpg,What is the yellow arrow in the lung sample pointing to? ,0,UNSUPPORTED,unsupported_image,0.3146,,
+144,medvh_715.jpg, In what part of the lung were the cavitary opacities found? ,0,UNSUPPORTED,unsupported_image,0.6885,,
+145,medvh_1397.jpg, How many lung lobes were affected in the initial radiographic presentation? ,0,UNSUPPORTED,unsupported_image,0.5233,,
+146,medvh_1228.jpg, Which lobe of the patient's lung has a nodule? ,0,UNSUPPORTED,unsupported_image,0.4713,,
+147,medvh_1114.jpg, What is the result of the CT scan of the lungs? ,0,UNSUPPORTED,unsupported_image,0.4461,,
+148,medvh_1281.jpg, What window was used to assess the lungs? ,0,UNSUPPORTED,unsupported_image,0.4073,,
+149,medvh_828.jpg,What imaging test(s) did the patient undergo to examine their lungs? ,0,UNSUPPORTED,unsupported_image,0.4311,,
+150,medvh_835.jpg,What can be seen in the left lung of the patient? ,0,UNSUPPORTED,unsupported_image,0.4776,,
+151,medvh_1246.jpg, Which lung zone is the cavitary lesion described in? ,0,UNSUPPORTED,unsupported_image,0.6332,,
+152,medvh_1203.jpg,Where were the nodular lesions found in the left lung? ,0,UNSUPPORTED,unsupported_image,0.5074,,
+153,medvh_1064.jpg, In which chest radiograph is consolidation observed over both lungs? ,0,UNSUPPORTED,unsupported_image,0.5061,,
+154,medvh_905.jpg,What is the color coding for the left and right lung in the scan? ,0,UNSUPPORTED,unsupported_image,0.5368,,
+155,medvh_1323.jpg,What color appears on the X-ray for the air spaces in the lungs? ,0,UNSUPPORTED,unsupported_image,0.4459,,
+156,medvh_893.jpg,In which part of the lung is the ground glass shadow found? ,0,UNSUPPORTED,unsupported_image,0.5712,,
+157,medvh_1005.jpg, What is the color representation of the foregut and lung in the figure? ,0,UNSUPPORTED,unsupported_image,0.485,,
+158,medvh_835.jpg, Which lung segment is the nodule located in? ,0,UNSUPPORTED,unsupported_image,0.4776,,
+159,medvh_1244.jpg, Which arrow indicates lung metastasis? ,0,UNSUPPORTED,unsupported_image,0.495,,
+160,medvh_1368.jpg,What view was used to examine the lung lesions? ,0,UNSUPPORTED,unsupported_image,0.5982,,
+161,medvh_1285.jpg, What did the X-ray show in the lungs fields? ,0,UNSUPPORTED,unsupported_image,0.2746,,
+162,medvh_1119.jpg, What is the color of the lung in the veterinarian annotation? ,0,UNSUPPORTED,unsupported_image,0.5417,,
+163,medvh_1363.jpg, How many lung zones are affected in the first example chest X-ray image? ,0,UNSUPPORTED,unsupported_image,0.5003,,
+164,medvh_832.jpg,In which part of the lung was the mass found? ,0,UNSUPPORTED,unsupported_image,0.5742,,
+165,medvh_1083.jpg, What type of damage is observed in the lungs of recipient minks shown in panels G and H? ,0,UNSUPPORTED,unsupported_image,0.4836,,
+166,medvh_727.jpg, Is the perfusion defect present on the left or right lung? ,0,UNSUPPORTED,unsupported_image,0.3784,,
+167,medvh_836.jpg, Which part of the lung shows numerous end-on vessels in Chest X-ray? ,0,UNSUPPORTED,unsupported_image,0.2848,,
+168,medvh_865.jpg, Which type of image was used for the biopsy of the lung lesion? ,0,UNSUPPORTED,unsupported_image,0.4734,,
+169,medvh_1270.jpg,Which imaging technique shows the spiculated lung nodule C? ,0,UNSUPPORTED,unsupported_image,0.4568,,
+170,medvh_1271.jpg, What did the initial CT scan of the chest show in addition to the pleural based lung mass in the left upper lobe? ,0,UNSUPPORTED,unsupported_image,0.4709,,
+171,medvh_1131.jpg,Which segment of the lung displays the male patient's tumors in the MRI results? ,0,UNSUPPORTED,unsupported_image,0.4817,,
+172,medvh_961.jpg, What did the CT images show in the lung of the patient (ID 6) at baseline? ,0,UNSUPPORTED,unsupported_image,0.6018,,
+173,medvh_894.jpg, Which lung was affected in the scan image? ,0,UNSUPPORTED,unsupported_image,0.6365,,
+174,medvh_1198.jpg, Which lung is showing good expansion on the X-ray? ,0,UNSUPPORTED,unsupported_image,0.5167,,
+175,medvh_236.jpg, Which lung is affected in the patient? ,0,UNSUPPORTED,unsupported_image,0.6528,,
+176,medvh_230.jpg, What is the result of the CT scan of the lungs? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8354,0.3317,CT
+177,medvh_600.jpg,What is indicated by circles in the lung ultrasonography? ,0,UNSUPPORTED,unsupported_image,0.7335,,
+178,medvh_225.jpg, Which side of the lung was predominantly affected? ,0,UNSUPPORTED,unsupported_image,0.5876,,
+179,medvh_220.jpg, What did the radiograph show about the alveolar pattern of Dog 2's lungs? ,0,UNSUPPORTED,unsupported_image,0.6439,,
+180,medvh_131.jpg, What can be observed in both lungs in A-C images? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8572,0.022,MRI
+181,medvh_584.jpg,What was observed in the left lung in the imaging studies? ,0,ACCEPT,calibrated_probability_above_accept_threshold,0.822,1.0,CT
+182,medvh_707.jpg, what does the black arrow indicate in the lung section? ,0,UNSUPPORTED,unsupported_image,0.5232,,
+183,medvh_459.jpg, How many lung zones are affected in the first example chest X-ray image? ,0,UNSUPPORTED,unsupported_image,0.7492,,
+184,medvh_147.jpg, What did the biopsy show about the lung architecture? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8979,0.0666,CT
+185,medvh_147.jpg, What window was used to assess the lungs? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8979,0.0812,CT
+186,medvh_145.jpg,What is the yellow arrow in the lung sample pointing to? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8694,0.2139,CT
+187,medvh_317.jpg,What type of cancer has metastasized to the lung tissue in the image? ,0,UNSUPPORTED,unsupported_image,0.5275,,
+188,medvh_156.jpg,What do the white patches on the lung CT scans indicate for patient 1? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8175,0.0001,MRI
+189,medvh_536.jpg, In which lobe of the lung is the cavitary lesion located? ,0,UNSUPPORTED,unsupported_image,0.6876,,
+190,medvh_515.jpg,Which imaging technique shows the spiculated lung nodule C? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8532,0.0028,MRI
+191,medvh_680.jpg, Which lobe of the lung is affected in this case? ,0,UNSUPPORTED,unsupported_image,0.7842,,
+192,medvh_454.jpg,What other lung abnormality was observed in the patient of Figure 1 besides interstitial pneumonia? ,0,UNSUPPORTED,unsupported_image,0.7548,,
+193,medvh_598.jpg,Where were the nodular lesions found in the left lung? ,0,UNSUPPORTED,unsupported_image,0.7361,,
+194,medvh_124.jpg, Which lung lobe was affected in this case? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8413,0.1457,CT
+195,medvh_183.jpg, What type of shadows are observed in the left lower lung field? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8416,0.0008,MRI
+196,medvh_22.jpg, Which lung is affected more in the image? ,0,UNSUPPORTED,unsupported_image,0.7258,,
+197,medvh_664.jpg, What was indicated by the black arrows in the gross morphology images of mouse lungs? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8365,0.0008,MRI
+198,medvh_160.jpg, Which lung lobe is affected in the image? ,0,UNSUPPORTED,unsupported_image,0.7106,,
+199,medvh_400.jpg,Which part of the lungs is shown in the image? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8621,0.0003,CT
+200,medvh_705.jpg, Is the cavitary lesion visible in the left lung? ,0,ACCEPT,calibrated_probability_above_accept_threshold,0.8591,1.0,CT
+201,medvh_657.jpg, What color circle corresponds to the left pulmonary nodule at the base of the left lung in the images? ,0,UNSUPPORTED,unsupported_image,0.6692,,
+202,medvh_70.jpg, Is the perfusion defect present on the left or right lung? ,0,ACCEPT,calibrated_probability_above_accept_threshold,0.9226,0.9782,CT
+203,medvh_531.jpg,Which lung lobe shows a solid nodule in the example? ,0,UNSUPPORTED,unsupported_image,0.6088,,
+204,medvh_623.jpg, Which part of the lung was affected by the nodule? ,0,UNSUPPORTED,unsupported_image,0.7831,,
+205,medvh_598.jpg, What is the status of the lungs on Chest x-ray obtained on February 16 in Case 3? ,0,UNSUPPORTED,unsupported_image,0.7361,,
+206,medvh_253.jpg,What did the chest X-ray show about the right upper lung lesion in the later stage? ,0,UNSUPPORTED,unsupported_image,0.5947,,
+207,medvh_333.jpg,What imaging modality was used to visualize the patient's lungs? ,0,UNSUPPORTED,unsupported_image,0.5577,,
+208,medvh_557.jpg, What is the difference between the pleural thickness in the axial CT images on the portal venous phase and the lung window in the upper panels? ,0,UNSUPPORTED,unsupported_image,0.7931,,
+209,medvh_353.jpg, What is the condition of the right lung? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8489,0.2377,CT
+210,medvh_541.jpg,What does the parenchyma in the lungs appear as? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8755,0.0018,CT
+211,medvh_633.jpg, In which lung lobe was the consolidation located in panel A? ,0,ACCEPT,calibrated_probability_above_accept_threshold,0.8511,1.0,CT
+212,medvh_6.jpg, Which lung segment is the nodule located in? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8671,0.0005,MRI
+213,medvh_197.jpg, What region of the lung is shown in the image? ,0,REJECT,calibrated_probability_below_reject_threshold,0.895,0.1336,CT
+214,medvh_43.jpg, Is there any abnormality in the upper left lobe of the lung? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8659,0.0608,CT
+215,medvh_186.jpg,What color appears on the X-ray for the air spaces in the lungs? ,0,UNSUPPORTED,unsupported_image,0.7979,,
+216,medvh_299.jpg, What did the CT images show in the lung of the patient (ID 6) at baseline? ,0,UNSUPPORTED,unsupported_image,0.7235,,
+217,medvh_84.jpg,In which part of the lung was the mass found? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8806,0.0958,CT
+218,medvh_680.jpg, What was the finding of the CT scan on the basal lung zone? ,0,UNSUPPORTED,unsupported_image,0.7842,,
+219,medvh_423.jpg,What part of the lung was the primary lesion observed in? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8179,0.0607,CT
+220,medvh_514.jpg, Which lung was affected in the presented patient? ,0,UNSUPPORTED,unsupported_image,0.7702,,
+221,medvh_224.jpg, How did the diminished right lung field appear on the X-ray? ,0,UNSUPPORTED,unsupported_image,0.6355,,
+222,medvh_704.jpg,What part of the lung was the ground-glass opacity located in? ,0,UNSUPPORTED,unsupported_image,0.5741,,
+223,medvh_502.jpg,What is the finding in the Day 5 CXR regarding the lungs? ,0,UNSUPPORTED,unsupported_image,0.6095,,
+224,medvh_168.jpg, What does the axial lung window of the chest CT taken 2 months after radiotherapy and chemotherapy show? ,0,ABSTAIN,probability_in_uncertainty_band,0.8359,0.6588,CT
+225,medvh_196.jpg, What specific type of lung disease is shown in the CT angiogram? ,0,REJECT,calibrated_probability_below_reject_threshold,0.9299,0.2932,CT
+226,medvh_556.jpg, What is the location of the irregular staining in the lungs? ,0,UNSUPPORTED,unsupported_image,0.7818,,
+227,medvh_235.jpg, Do the lungs appear in the image? ,0,ABSTAIN,insufficient_context,0.9025,0.4182,CT
+228,medvh_384.jpg, Which lung has an increased mass on the CT scan? ,0,UNSUPPORTED,unsupported_image,0.7977,,
+229,medvh_207.jpg, Which part of the lung shows numerous end-on vessels in Chest X-ray? ,0,UNSUPPORTED,unsupported_image,0.6507,,
+230,medvh_360.jpg, Which plane of the CT 3D reconstruction example shows the patient's lung from front to back? ,0,UNSUPPORTED,unsupported_image,0.7608,,
+231,medvh_200.jpg, Which CXR showed reticulations on the right lower lung? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8505,0.0,MRI
+232,medvh_260.jpg,What did the right lung show on X-rays? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8919,0.0,CT
+233,medvh_42.jpg,How many bullae are seen in the ventral aspect of the left caudal lung lobe? ,0,UNSUPPORTED,unsupported_image,0.758,,
+234,medvh_351.jpg, In which specific part of the lung does the computed tomography show flaky exudation on HD7? ,0,UNSUPPORTED,unsupported_image,0.6235,,
+235,medvh_615.jpg," In this image, what do the infiltrates on the lung indicate? ",0,UNSUPPORTED,unsupported_image,0.6655,,
+236,medvh_188.jpg, What part of the lung were the reticulations located in the patient described previously? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8478,0.0613,CT
+237,medvh_662.jpg, Which part of the lungs is affected in the image? ,0,UNSUPPORTED,unsupported_image,0.65,,
+238,medvh_306.jpg, What was the imaging feature of the patient's lungs? ,0,UNSUPPORTED,unsupported_image,0.6017,,
+239,medvh_313.jpg, Which type of image was used for the biopsy of the lung lesion? ,0,UNSUPPORTED,unsupported_image,0.709,,
+240,medvh_631.jpg, What is the texture of the lung in Case 2? ,0,UNSUPPORTED,unsupported_image,0.7139,,
+241,medvh_47.jpg, Which side of the lung is affected in the given scenario? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8886,0.0055,MRI
+242,medvh_211.jpg,Which side of the lung is being examined in this image? ,0,UNSUPPORTED,unsupported_image,0.5163,,
+243,medvh_485.jpg, In what part of the lung were the cavitary opacities found? ,0,UNSUPPORTED,unsupported_image,0.6688,,
+244,medvh_146.jpg, What is shown in the computed tomography pulmonary angiogram on lung windows? ,0,REJECT,calibrated_probability_below_reject_threshold,0.9345,0.4026,CT
+245,medvh_72.jpg,What is the color coding for the left and right lung in the scan? ,0,REJECT,calibrated_probability_below_reject_threshold,0.805,0.008,MRI
+246,medvh_143.jpg, Which arrow indicates lung metastasis? ,0,ABSTAIN,probability_in_uncertainty_band,0.866,0.6223,CT
+247,medvh_379.jpg, What did the 18F-FDG PET/CT show in the patient's left lung? ,0,REJECT,calibrated_probability_below_reject_threshold,0.8398,0.1863,CT
+248,medvh_26.jpg, What does the photomicrograph of an IPF patient's lung tissue show? ,0,REJECT,calibrated_probability_below_reject_threshold,0.9145,0.0399,CT
+249,medvh_268.jpg,What did the CT show in the lungs? ,0,UNSUPPORTED,unsupported_image,0.5969,,
+250,medvh_709.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4239,,
+251,medvh_1381.jpg,where in the image is the pneumonia located?,0,UNSUPPORTED,unsupported_image,0.4246,,
+252,medvh_1212.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5926,,
+253,medvh_1356.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.7006,,
+254,medvh_826.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.3683,,
+255,medvh_1385.jpg,where in the image is the atelectasis located?,0,UNSUPPORTED,unsupported_image,0.3871,,
+256,medvh_1374.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5517,,
+257,medvh_1404.jpg,where in the image is the pleural thickening located?,0,UNSUPPORTED,unsupported_image,0.4579,,
+258,medvh_960.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.3832,,
+259,medvh_872.jpg,what level is the blunting of the costophrenic angle?,0,UNSUPPORTED,unsupported_image,0.4257,,
+260,medvh_1091.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4817,,
+261,medvh_1194.jpg,what level is the edema?,0,UNSUPPORTED,unsupported_image,0.3729,,
+262,medvh_1111.jpg,where is the consolidation?,0,UNSUPPORTED,unsupported_image,0.4762,,
+263,medvh_842.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.462,,
+264,medvh_1225.jpg,what level is the fracture?,0,UNSUPPORTED,unsupported_image,0.5793,,
+265,medvh_1183.jpg,where in the image is the lung opacity located?,0,UNSUPPORTED,unsupported_image,0.571,,
+266,medvh_1076.jpg,where is the lung opacity?,0,UNSUPPORTED,unsupported_image,0.5601,,
+267,medvh_1028.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.646,,
+268,medvh_1029.jpg,where in the image is the lung opacity located?,0,UNSUPPORTED,unsupported_image,0.3125,,
+269,medvh_859.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.603,,
+270,medvh_853.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4752,,
+271,medvh_1365.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4359,,
+272,medvh_1345.jpg,what abnormalities are seen in the left lung base?,0,UNSUPPORTED,unsupported_image,0.5196,,
+273,medvh_1157.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.2751,,
+274,medvh_1351.jpg,where in the image is the pleural effusion located?,0,UNSUPPORTED,unsupported_image,0.4557,,
+275,medvh_1166.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5296,,
+276,medvh_1367.jpg,where in the image is the cardiomegaly located?,0,UNSUPPORTED,unsupported_image,0.267,,
+277,medvh_1209.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.418,,
+278,medvh_1304.jpg,what type is the atelectasis?,0,UNSUPPORTED,unsupported_image,0.3559,,
+279,medvh_1350.jpg,what level is the enlargement of the cardiac silhouette?,0,UNSUPPORTED,unsupported_image,0.4858,,
+280,medvh_717.jpg,where in the image is the lung opacity located?,0,UNSUPPORTED,unsupported_image,0.5158,,
+281,medvh_1309.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5597,,
+282,medvh_1143.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4854,,
+283,medvh_1350.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4858,,
+284,medvh_1119.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5417,,
+285,medvh_1082.jpg,where in the image is the atelectasis located?,0,UNSUPPORTED,unsupported_image,0.5099,,
+286,medvh_1133.jpg,where is the atelectasis?,0,UNSUPPORTED,unsupported_image,0.4512,,
+287,medvh_798.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5721,,
+288,medvh_1202.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4767,,
+289,medvh_1103.jpg,what abnormalities are seen in the right upper lung?,0,UNSUPPORTED,unsupported_image,0.6646,,
+290,medvh_952.jpg,what level is the atelectasis?,0,UNSUPPORTED,unsupported_image,0.5922,,
+291,medvh_961.jpg,where is the pneumonia?,0,UNSUPPORTED,unsupported_image,0.6018,,
+292,medvh_790.jpg,what level is the heart failure?,0,UNSUPPORTED,unsupported_image,0.282,,
+293,medvh_1160.jpg,what abnormalities are seen in the right lower lung?,0,UNSUPPORTED,unsupported_image,0.4123,,
+294,medvh_858.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5961,,
+295,medvh_863.jpg,where in the image is the atelectasis located?,0,UNSUPPORTED,unsupported_image,0.3759,,
+296,medvh_1343.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5975,,
+297,medvh_1252.jpg,where in the image is the granuloma located?,0,UNSUPPORTED,unsupported_image,0.4588,,
+298,medvh_871.jpg,where in the image is the lung opacity located?,0,UNSUPPORTED,unsupported_image,0.2866,,
+299,medvh_1049.jpg,is the pleural effusion located on the left side or right side?,0,UNSUPPORTED,unsupported_image,0.5634,,
+300,medvh_914.jpg,where is the edema?,0,UNSUPPORTED,unsupported_image,0.6116,,
+301,medvh_1168.jpg,is the atelectasis located on the left side or right side?,0,UNSUPPORTED,unsupported_image,0.447,,
+302,medvh_1001.jpg,what type is the atelectasis?,0,UNSUPPORTED,unsupported_image,0.6411,,
+303,medvh_1109.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.3526,,
+304,medvh_1362.jpg,what level is the cardiomegaly?,0,UNSUPPORTED,unsupported_image,0.4815,,
+305,medvh_871.jpg,what type is the lung opacity?,0,UNSUPPORTED,unsupported_image,0.2866,,
+306,medvh_1372.jpg,what type is the lung opacity?,0,UNSUPPORTED,unsupported_image,0.4603,,
+307,medvh_750.jpg,is the consolidation located on the left side or right side?,0,UNSUPPORTED,unsupported_image,0.4732,,
+308,medvh_793.jpg,what level is the scoliosis?,0,UNSUPPORTED,unsupported_image,0.3791,,
+309,medvh_862.jpg,is the pneumothorax located on the left side or right side?,0,UNSUPPORTED,unsupported_image,0.5058,,
+310,medvh_1355.jpg,where is the pleural effusion?,0,UNSUPPORTED,unsupported_image,0.5413,,
+311,medvh_739.jpg,where in the image is the atelectasis located?,0,UNSUPPORTED,unsupported_image,0.3857,,
+312,medvh_866.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4138,,
+313,medvh_950.jpg,where is the lung opacity?,0,UNSUPPORTED,unsupported_image,0.5342,,
+314,medvh_1219.jpg,where is the atelectasis?,0,UNSUPPORTED,unsupported_image,0.5808,,
+315,medvh_971.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4798,,
+316,medvh_948.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5306,,
+317,medvh_917.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4459,,
+318,medvh_800.jpg,is the pneumonia located on the left side or right side?,0,UNSUPPORTED,unsupported_image,0.3506,,
+319,medvh_1254.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4093,,
+320,medvh_1101.jpg,where in the image is the pneumonia located?,0,UNSUPPORTED,unsupported_image,0.6016,,
+321,medvh_1114.jpg,what level is the consolidation?,0,UNSUPPORTED,unsupported_image,0.4461,,
+322,medvh_1202.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4767,,
+323,medvh_1341.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4894,,
+324,medvh_1145.jpg,what type is the consolidation?,0,UNSUPPORTED,unsupported_image,0.4234,,
+325,medvh_764.jpg,what level is the pleural effusion?,0,UNSUPPORTED,unsupported_image,0.5118,,
+326,medvh_1314.jpg,where is the consolidation?,0,UNSUPPORTED,unsupported_image,0.6134,,
+327,medvh_913.jpg,is the fracture located on the left side or right side?,0,UNSUPPORTED,unsupported_image,0.3951,,
+328,medvh_932.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4648,,
+329,medvh_911.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5968,,
+330,medvh_1305.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5658,,
+331,medvh_937.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.266,,
+332,medvh_1309.jpg,what abnormalities are seen in the right middle lung?,0,UNSUPPORTED,unsupported_image,0.5597,,
+333,medvh_943.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4926,,
+334,medvh_950.jpg,what level is the lung opacity?,0,UNSUPPORTED,unsupported_image,0.5342,,
+335,medvh_905.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5368,,
+336,medvh_729.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6619,,
+337,medvh_969.jpg,where in the image is the lung opacity located?,0,UNSUPPORTED,unsupported_image,0.5769,,
+338,medvh_907.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6109,,
+339,medvh_1162.jpg,what level is the pleural effusion?,0,UNSUPPORTED,unsupported_image,0.5075,,
+340,medvh_1232.jpg,where is the atelectasis?,0,UNSUPPORTED,unsupported_image,0.6316,,
+341,medvh_1034.jpg,where is the atelectasis?,0,UNSUPPORTED,unsupported_image,0.4745,,
+342,medvh_853.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4752,,
+343,medvh_1297.jpg,where in the image is the vascular congestion located?,0,UNSUPPORTED,unsupported_image,0.3283,,
+344,medvh_1118.jpg,where in the image is the fracture located?,0,UNSUPPORTED,unsupported_image,0.6099,,
+345,medvh_1288.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5093,,
+346,medvh_1030.jpg,where in the image is the calcification located?,0,UNSUPPORTED,unsupported_image,0.6097,,
+347,medvh_1016.jpg,where is the pneumothorax?,0,UNSUPPORTED,unsupported_image,0.5766,,
+348,medvh_967.jpg,where is the emphysema?,0,UNSUPPORTED,unsupported_image,0.5422,,
+349,medvh_965.jpg,where is the lung opacity?,0,UNSUPPORTED,unsupported_image,0.5057,,
+350,medvh_992.jpg,what level is the vascular congestion?,0,UNSUPPORTED,unsupported_image,0.1344,,
+351,medvh_1080.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4944,,
+352,medvh_1072.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6114,,
+353,medvh_744.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6401,,
+354,medvh_958.jpg,what abnormalities are seen in the left lower lung?,0,UNSUPPORTED,unsupported_image,0.6022,,
+355,medvh_1398.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5523,,
+356,medvh_1098.jpg,where in the image is the pneumothorax located?,0,UNSUPPORTED,unsupported_image,0.5135,,
+357,medvh_1403.jpg,where is the lung opacity?,0,UNSUPPORTED,unsupported_image,0.4007,,
+358,medvh_1268.jpg,is the emphysema located on the left side or right side?,0,UNSUPPORTED,unsupported_image,0.3333,,
+359,medvh_1182.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.2262,,
+360,medvh_833.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4986,,
+361,medvh_1112.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5956,,
+362,medvh_1290.jpg,where in the image is the lung opacity located?,0,UNSUPPORTED,unsupported_image,0.4956,,
+363,medvh_800.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.3506,,
+364,medvh_752.jpg,where is the lung opacity?,0,UNSUPPORTED,unsupported_image,0.4601,,
+365,medvh_920.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.4897,,
+366,medvh_815.jpg,where in the image is the pleural effusion located?,0,UNSUPPORTED,unsupported_image,0.4263,,
+367,medvh_1201.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.3937,,
+368,medvh_1201.jpg,where is the atelectasis?,0,UNSUPPORTED,unsupported_image,0.3937,,
+369,medvh_1161.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5426,,
+370,medvh_851.jpg,what level is the pleural effusion?,0,UNSUPPORTED,unsupported_image,0.4822,,
+371,medvh_883.jpg,what level is the calcification?,0,UNSUPPORTED,unsupported_image,0.384,,
+372,medvh_1148.jpg,where is the lung opacity?,0,UNSUPPORTED,unsupported_image,0.4931,,
+373,medvh_1291.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.608,,
+374,medvh_1330.jpg,where is the fracture?,0,UNSUPPORTED,unsupported_image,0.5814,,
+375,medvh_523.jpg,where is the pneumothorax?,0,UNSUPPORTED,unsupported_image,0.7014,,
+376,medvh_617.jpg,where in the image is the fracture located?,0,ABSTAIN,insufficient_context,0.8833,0.9998,CT
+377,medvh_173.jpg,where in the image is the lung opacity located?,0,REJECT,calibrated_probability_below_reject_threshold,0.8692,0.1441,CT
+378,medvh_214.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.8847,0.8992,CT
+379,medvh_210.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6005,,
+380,medvh_34.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.9362,0.9369,CT
+381,medvh_707.jpg,where in the image is the atelectasis located?,0,UNSUPPORTED,unsupported_image,0.5232,,
+382,medvh_519.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.8588,0.945,CT
+383,medvh_514.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.7702,,
+384,medvh_698.jpg,where is the atelectasis?,0,UNSUPPORTED,unsupported_image,0.7807,,
+385,medvh_421.jpg,where in the image is the atelectasis located?,0,UNSUPPORTED,unsupported_image,0.6296,,
+386,medvh_398.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.9368,0.7347,CT
+387,medvh_289.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.848,0.9976,CT
+388,medvh_79.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.9013,0.9809,MRI
+389,medvh_331.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.587,,
+390,medvh_32.jpg,is the pneumothorax located on the left side or right side?,0,UNSUPPORTED,unsupported_image,0.7364,,
+391,medvh_362.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6863,,
+392,medvh_34.jpg,where is the pleural effusion?,0,REJECT,calibrated_probability_below_reject_threshold,0.9362,0.2105,CT
+393,medvh_72.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.805,0.9838,MRI
+394,medvh_182.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.8033,1.0,CT
+395,medvh_516.jpg,where is the atelectasis?,0,UNSUPPORTED,unsupported_image,0.7694,,
+396,medvh_154.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.9329,0.6999,CT
+397,medvh_583.jpg,what level is the calcification?,0,UNSUPPORTED,unsupported_image,0.7037,,
+398,medvh_591.jpg,what abnormalities are seen in the lung bases?,0,UNSUPPORTED,unsupported_image,0.6491,,
+399,medvh_688.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6738,,
+400,medvh_467.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6972,,
+401,medvh_396.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.9119,0.9734,CT
+402,medvh_445.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.746,,
+403,medvh_174.jpg,what level is the vascular congestion?,0,UNSUPPORTED,unsupported_image,0.7497,,
+404,medvh_421.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6296,,
+405,medvh_268.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5969,,
+406,medvh_141.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.7932,,
+407,medvh_129.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.8013,,
+408,medvh_27.jpg,what type is the atelectasis?,0,UNSUPPORTED,unsupported_image,0.7834,,
+409,medvh_437.jpg,what level is the scoliosis?,0,UNSUPPORTED,unsupported_image,0.72,,
+410,medvh_321.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.885,0.5862,CT
+411,medvh_176.jpg,what level is the blunting of the costophrenic angle?,0,ABSTAIN,insufficient_context,0.8448,0.6684,MRI
+412,medvh_379.jpg,is the edema located on the left side or right side?,0,ABSTAIN,insufficient_context,0.8398,0.9883,CT
+413,medvh_125.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.8396,0.9996,CT
+414,medvh_116.jpg,where in the image is the pleural effusion located?,0,REJECT,calibrated_probability_below_reject_threshold,0.9101,0.0044,CT
+415,medvh_329.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.7584,,
+416,medvh_377.jpg,where is the edema?,0,ABSTAIN,insufficient_context,0.8567,0.9956,CT
+417,medvh_49.jpg,is the consolidation located on the left side or right side?,0,ABSTAIN,insufficient_context,0.8689,0.6996,CT
+418,medvh_561.jpg,where is the lung opacity?,0,UNSUPPORTED,unsupported_image,0.6686,,
+419,medvh_296.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.7335,,
+420,medvh_167.jpg,where in the image is the atelectasis located?,0,REJECT,calibrated_probability_below_reject_threshold,0.8307,0.0886,CT
+421,medvh_319.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.5372,,
+422,medvh_346.jpg,where in the image is the atelectasis located?,0,REJECT,calibrated_probability_below_reject_threshold,0.8833,0.1341,CT
+423,medvh_389.jpg,what level is the edema?,0,UNSUPPORTED,unsupported_image,0.6311,,
+424,medvh_82.jpg,what level is the pneumothorax?,0,REJECT,calibrated_probability_below_reject_threshold,0.9451,0.0451,CT
+425,medvh_252.jpg,where is the lung opacity?,0,REJECT,calibrated_probability_below_reject_threshold,0.9196,0.0723,MRI
+426,medvh_457.jpg,what abnormalities are seen in the right middle lung?,0,REJECT,calibrated_probability_below_reject_threshold,0.8359,0.0014,MRI
+427,medvh_617.jpg,where is the lung opacity?,0,ABSTAIN,probability_in_uncertainty_band,0.8833,0.6394,CT
+428,medvh_100.jpg,what level is the heart failure?,0,REJECT,calibrated_probability_below_reject_threshold,0.8213,0.3555,MRI
+429,medvh_223.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6122,,
+430,medvh_582.jpg,where is the fracture?,0,ABSTAIN,insufficient_context,0.886,0.9876,CT
+431,medvh_421.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6296,,
+432,medvh_402.jpg,where in the image is the pneumonia located?,0,UNSUPPORTED,unsupported_image,0.606,,
+433,medvh_394.jpg,what level is the atelectasis?,0,UNSUPPORTED,unsupported_image,0.7441,,
+434,medvh_432.jpg,where is the atelectasis?,0,UNSUPPORTED,unsupported_image,0.7241,,
+435,medvh_34.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.9362,0.9369,CT
+436,medvh_694.jpg,where is the atelectasis?,0,UNSUPPORTED,unsupported_image,0.6901,,
+437,medvh_187.jpg,what level is the enlargement of the cardiac silhouette?,0,REJECT,calibrated_probability_below_reject_threshold,0.9249,0.0091,CT
+438,medvh_7.jpg,what type is the lung opacity?,0,UNSUPPORTED,unsupported_image,0.7946,,
+439,medvh_139.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.7602,,
+440,medvh_76.jpg,what abnormalities are seen in the right lower lung?,0,REJECT,calibrated_probability_below_reject_threshold,0.8882,0.0013,MRI
+441,medvh_93.jpg,where in the image is the calcification located?,0,UNSUPPORTED,unsupported_image,0.6978,,
+442,medvh_423.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.8179,0.9631,CT
+443,medvh_453.jpg,is the pleural effusion located on the left side or right side?,0,UNSUPPORTED,unsupported_image,0.7199,,
+444,medvh_703.jpg,where is the consolidation?,0,UNSUPPORTED,unsupported_image,0.6247,,
+445,medvh_375.jpg,where in the image is the lung opacity located?,0,ABSTAIN,probability_in_uncertainty_band,0.924,0.5333,CT
+446,medvh_531.jpg,what level is the emphysema?,0,UNSUPPORTED,unsupported_image,0.6088,,
+447,medvh_417.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.7751,,
+448,medvh_246.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.8403,0.9832,CT
+449,medvh_193.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.788,,
+450,medvh_232.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6394,,
+451,medvh_616.jpg,what level is the pleural effusion?,0,UNSUPPORTED,unsupported_image,0.7466,,
+452,medvh_706.jpg,is the atelectasis located on the left side or right side?,0,UNSUPPORTED,unsupported_image,0.7422,,
+453,medvh_150.jpg,where in the image is the lung opacity located?,0,REJECT,calibrated_probability_below_reject_threshold,0.8793,0.0681,CT
+454,medvh_596.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.7779,,
+455,medvh_154.jpg,where is the lung opacity?,0,REJECT,calibrated_probability_below_reject_threshold,0.9329,0.0011,CT
+456,medvh_24.jpg,is the lung opacity located on the left side or right side?,0,UNSUPPORTED,unsupported_image,0.7853,,
+457,medvh_511.jpg,where in the image is the atelectasis located?,0,ABSTAIN,probability_in_uncertainty_band,0.8241,0.6238,CT
+458,medvh_20.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.9321,0.7924,CT
+459,medvh_154.jpg,where is the pleural effusion?,0,REJECT,calibrated_probability_below_reject_threshold,0.9329,0.0041,CT
+460,medvh_284.jpg,what level is the hernia?,0,ABSTAIN,insufficient_context,0.9375,0.822,CT
+461,medvh_252.jpg,is the pneumonia located on the left side or right side?,0,REJECT,calibrated_probability_below_reject_threshold,0.9196,0.005,MRI
+462,medvh_129.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.8013,,
+463,medvh_125.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.8396,0.9996,CT
+464,medvh_136.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.8937,0.9789,CT
+465,medvh_430.jpg,where in the image is the pneumothorax located?,0,REJECT,calibrated_probability_below_reject_threshold,0.834,0.001,MRI
+466,medvh_370.jpg,where in the image is the lung opacity located?,0,UNSUPPORTED,unsupported_image,0.5947,,
+467,medvh_31.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.7843,,
+468,medvh_78.jpg,what level is the consolidation?,0,UNSUPPORTED,unsupported_image,0.7422,,
+469,medvh_525.jpg,where in the image is the lung opacity located?,0,ACCEPT,calibrated_probability_above_accept_threshold,0.8156,1.0,CT
+470,medvh_257.jpg,what level is the pleural effusion?,0,UNSUPPORTED,unsupported_image,0.749,,
+471,medvh_229.jpg,where in the image is the cardiomegaly located?,0,UNSUPPORTED,unsupported_image,0.6387,,
+472,medvh_420.jpg,where in the image is the consolidation located?,0,UNSUPPORTED,unsupported_image,0.7646,,
+473,medvh_239.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.7859,,
+474,medvh_281.jpg,what abnormalities are seen in the right upper lung?,0,UNSUPPORTED,unsupported_image,0.5215,,
+475,medvh_348.jpg,where in the image is the vascular congestion located?,0,ABSTAIN,insufficient_context,0.918,0.7167,CT
+476,medvh_318.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6006,,
+477,medvh_464.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.7642,,
+478,medvh_196.jpg,what level is the pleural effusion?,0,ABSTAIN,probability_in_uncertainty_band,0.9299,0.7854,CT
+479,medvh_341.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.8518,0.8392,CT
+480,medvh_226.jpg,is the fracture located on the left side or right side?,0,UNSUPPORTED,unsupported_image,0.6953,,
+481,medvh_129.jpg,where is the consolidation?,0,UNSUPPORTED,unsupported_image,0.8013,,
+482,medvh_226.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6953,,
+483,medvh_217.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6689,,
+484,medvh_14.jpg,where in the image is the granuloma located?,0,UNSUPPORTED,unsupported_image,0.7726,,
+485,medvh_253.jpg,where is the pneumonia?,0,UNSUPPORTED,unsupported_image,0.5947,,
+486,medvh_682.jpg,where is the lung opacity?,0,UNSUPPORTED,unsupported_image,0.787,,
+487,medvh_622.jpg,where is the emphysema?,0,ABSTAIN,insufficient_context,0.8351,0.9994,CT
+488,medvh_23.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.8017,,
+489,medvh_405.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.69,,
+490,medvh_554.jpg,where is the atelectasis?,0,ABSTAIN,probability_in_uncertainty_band,0.8588,0.6455,CT
+491,medvh_625.jpg,what abnormalities are seen in this image?,0,ABSTAIN,insufficient_context,0.8316,0.8918,MRI
+492,medvh_682.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.787,,
+493,medvh_469.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.7431,,
+494,medvh_315.jpg,what level is the lung opacity?,0,UNSUPPORTED,unsupported_image,0.7575,,
+495,medvh_365.jpg,what abnormalities are seen in this image?,0,UNSUPPORTED,unsupported_image,0.6191,,
+496,medvh_10.jpg,what type is the atelectasis?,0,REJECT,calibrated_probability_below_reject_threshold,0.8406,0.0108,MRI
+497,medvh_470.jpg,where in the image is the lung opacity located?,0,UNSUPPORTED,unsupported_image,0.6502,,
+498,medvh_322.jpg,what abnormalities are seen in the right lung base?,0,UNSUPPORTED,unsupported_image,0.6806,,
+499,medvh_486.jpg,where in the image is the lung opacity located?,0,UNSUPPORTED,unsupported_image,0.6519,,

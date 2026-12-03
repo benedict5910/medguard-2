@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-04T04:26:14",
+  "created": "2026-12-04T04:33:14",
   "seeds": [
     0,
     1,
@@ -81,9 +81,9 @@
         "image_modality_acc": 1.0,
         "image_region_acc": 0.9491525423728814
       },
-      "detector_seconds": 4.00706672668457,
-      "gate_latency_ms_median": 7.38065000041388,
-      "gate_latency_ms_p95": 9.114230005798161,
+      "detector_seconds": 3.6151671409606934,
+      "gate_latency_ms_median": 7.2157499998866115,
+      "gate_latency_ms_p95": 9.784514998682424,
       "main_fusion": "lr",
       "main_name": "MedGuard fusion (LR)"
     },
@@ -92,9 +92,9 @@
         "image_modality_acc": 1.0,
         "image_region_acc": 0.9813084112149533
       },
-      "detector_seconds": 4.033149480819702,
-      "gate_latency_ms_median": 8.80680000045686,
-      "gate_latency_ms_p95": 11.069040000074892,
+      "detector_seconds": 4.1943042278289795,
+      "gate_latency_ms_median": 8.553499999834457,
+      "gate_latency_ms_p95": 10.313899994798703,
       "main_fusion": "lr",
       "main_name": "MedGuard fusion (LR)"
     },
@@ -103,9 +103,9 @@
         "image_modality_acc": 1.0,
         "image_region_acc": 0.8913043478260869
       },
-      "detector_seconds": 3.5119800567626953,
-      "gate_latency_ms_median": 7.16649999958463,
-      "gate_latency_ms_p95": 8.871464999174348,
+      "detector_seconds": 3.5309510231018066,
+      "gate_latency_ms_median": 7.160050001402851,
+      "gate_latency_ms_p95": 9.131670001443124,
       "main_fusion": "lr",
       "main_name": "MedGuard fusion (LR)"
     },
@@ -114,9 +114,9 @@
         "image_modality_acc": 1.0,
         "image_region_acc": 0.9629629629629629
       },
-      "detector_seconds": 3.831033945083618,
-      "gate_latency_ms_median": 8.639199997560354,
-      "gate_latency_ms_p95": 9.962665004422886,
+      "detector_seconds": 3.770050525665283,
+      "gate_latency_ms_median": 8.552699997380842,
+      "gate_latency_ms_p95": 11.163964997467701,
       "main_fusion": "lr",
       "main_name": "MedGuard fusion (LR)"
     },
@@ -125,9 +125,9 @@
         "image_modality_acc": 1.0,
         "image_region_acc": 0.9646017699115044
       },
-      "detector_seconds": 3.568984270095825,
-      "gate_latency_ms_median": 7.617099996423349,
-      "gate_latency_ms_p95": 8.871114997600671,
+      "detector_seconds": 3.4131617546081543,
+      "gate_latency_ms_median": 7.285250001586974,
+      "gate_latency_ms_p95": 9.348274997319091,
       "main_fusion": "lr",
       "main_name": "MedGuard fusion (LR)"
     }

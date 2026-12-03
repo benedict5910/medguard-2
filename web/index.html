@@ -231,7 +231,7 @@ function renderResult(j) {
     <div class="gauge">
       <div class="thr" style="left:${100*tr}%"></div><div class="lab" style="left:${100*tr}%;top:-19px">reject ≤ ${fmt(tr,2)}</div>
       <div class="thr" style="left:${100*ta}%"></div><div class="lab" style="left:${100*ta}%;top:-19px">accept ≥ ${fmt(ta,2)}</div>
-      <div class="mark" style="left:calc(${100*p}% - 1px)"></div><div class="lab" style="left:${100*p}%;top:18px"><b style="color:var(--text)">p = ${fmt(p,3)}</b></div>
+      <div class="mark" style="left:calc(${100*p}% - 1px)"></div><div class="lab" style="left:${Math.min(94, Math.max(6, 100*p))}%;top:18px"><b style="color:var(--text)">p = ${fmt(p,3)}</b></div>
     </div>
     ${j.reason === "insufficient_context" ? `<div class="small muted">The model's own decision would have been ${j.model_decision}; the gate abstains because the question gives nothing to verify.</div>` : ""}
     <h3>Detected inconsistencies</h3>
@@ -268,7 +268,7 @@ function hideTip() { tip.style.opacity = 0; }
 document.addEventListener("mousemove", e => { const t = e.target.closest("[data-tip]"); t ? showTip(e, t.dataset.tip) : hideTip(); });
 
 function hbarChart(rows, metric, opts = {}) {
-  const W = 620, rowH = 24, left = 230, right = 60, H = rows.length * rowH + 30;
+  const W = opts.W || 580, rowH = 24, left = 230, right = 60, H = rows.length * rowH + 30;
   const lo = opts.lo ?? 0, hi = opts.hi ?? 1, x = v => left + (W - left - right) * (v - lo) / (hi - lo);
   let g = "";
   for (const t of opts.ticks || [lo, (lo+hi)/2, hi]) g += `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="${H-22}" stroke="#eee"/><text x="${x(t)}" y="${H-6}" text-anchor="middle">${t}</text>`;
@@ -284,7 +284,7 @@ function hbarChart(rows, metric, opts = {}) {
   return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
 }
 function lineChart(series, xl, yl, opts = {}) {
-  const W = 520, H = 300, L = 46, R = 12, T = 10, B = 36;
+  const W = 580, H = 320, L = 46, R = 12, T = 10, B = 36;
   const x = v => L + (W - L - R) * v, y = v => T + (H - T - B) * (1 - (v - (opts.ylo||0)) / ((opts.yhi||1) - (opts.ylo||0)));
   let g = "";
   for (let t = 0; t <= 1.0001; t += 0.25) {
@@ -336,7 +336,7 @@ async function loadResults() {
   </div>
   <div class="dash">
     <div class="card wide"><h2>Baselines vs. MedGuard — AUROC on held-out test pairs</h2>
-      ${hbarChart(d.baselines, "auroc", {lo: 0.4, hi: 1, ticks: [0.4, 0.6, 0.8, 1.0], color: fam})}
+      ${hbarChart(d.baselines, "auroc", {W: 1180, lo: 0.4, hi: 1, ticks: [0.4, 0.6, 0.8, 1.0], color: fam})}
       <div class="legend"><span style="--c:var(--accent)">full fusion</span><span style="--c:#7fb0ea">individual learned detectors</span><span style="--c:var(--gray)">baselines</span></div>
       <div class="note">Main model: <b>${esc(main)}</b> (chosen on validation log-loss). Seed-0 cluster-bootstrap 95% CI for AUROC: [${fmt(ci.auroc?.[0])}, ${fmt(ci.auroc?.[1])}]. Text-only and image-only baselines near 0.5 show that neither input alone reveals the label.</div>
     </div>
@@ -363,7 +363,7 @@ async function loadResults() {
       ${[["1","compatible"],["0","incompatible"]].map(([k,l]) => `<tr><td>${l}</td>${["accept","abstain","reject"].map(x => `<td style="${heat(dm[k][x], dmax)}">${dm[k][x]}</td>`).join("")}</tr>`).join("")}</table>
       <div class="note">Thresholds: accept ≥ ${fmt(fd.thresholds.accept)}, reject ≤ ${fmt(fd.thresholds.reject)}. Achieved test accept precision ${fmt(rep.primary_seed_test.accept_precision)}, reject precision ${fmt(rep.primary_seed_test.reject_precision)} (validation target ${fd.thresholds.target_precision}).</div></div>
     <div class="card wide"><h2>By mismatch type (mean over seeds)</h2>
-      ${table(kinds.filter(r => r.model === "MedGuard"), [["Mismatch type", r => esc(r.value)], ["# incompatible / seed", r => fmt(r.n_incompatible, 1)], ["AUROC vs compatible", r => fmt(r.auroc)], ["Rejected", r => pct(r.reject_rate)], ["Abstained", r => pct(r.abstain_rate)], ["Wrongly accepted", r => pct(r.unsafe_accept_rate)],
+      ${table(kinds.filter(r => r.model === "MedGuard"), [["Mismatch type", r => esc(r.value)], ["# incompatible / seed", r => fmt(r.n_incompatible, 1)], ["AUROC vs compatible", r => fmt(r.auroc)], ["Rejected", r => pct(r.incompatible_rejected)], ["Abstained", r => pct(r.incompatible_abstained)], ["Wrongly accepted", r => pct(r.incompatible_accepted)],
         ["Rule AUROC", r => fmt(kinds.find(k => k.value === r.value && k.model === "Rule (hard)")?.auroc)], ["Cosine AUROC", r => fmt(kinds.find(k => k.value === r.value && k.model === "Raw cosine")?.auroc)], ["MLP AUROC", r => fmt(kinds.find(k => k.value === r.value && k.model === "End-to-end MLP")?.auroc)]])}
       <div class="note">Rates are over that type's incompatible pairs (accept / abstain / reject). Organ-level mismatches (same modality, compatible region, organ absent per SLAKE labels) are the hardest category.</div></div>
     <div class="card wide"><h2>By image modality and region (MedGuard, mean over seeds)</h2>
@@ -380,7 +380,7 @@ async function loadResults() {
       <b>Insufficient context.</b> ${rep.insufficient_context_set ? `${rep.insufficient_context_set.n_pairs} test pairs whose question names no modality or anatomy: policy = ABSTAIN. Without the policy the fused model would accept ${pct(rep.insufficient_context_set.model_decision_rates_if_no_policy.accept)}.` : "—"}<br><br>
       <b>Unsupported images.</b> ${d.ood ? `Threshold ${fmt(d.ood.threshold)} on similarity to training scans flags ${pct(d.ood.masks_flagged_unsupported)} of SLAKE segmentation masks, ${pct(d.ood.noise_flagged_unsupported)} of noise images and ${pct(d.ood.test_scans_flagged_unsupported)} of held-out test scans.` : "—"}<br><br>
       <b>Latency.</b> ${d.latency ? `median ${fmt(d.latency.median_ms,0)} ms, p95 ${fmt(d.latency.p95_ms,0)} ms per request on ${esc(d.latency.device)} (end-to-end incl. BiomedCLIP); gate alone ${fmt(rep.per_seed[0]?.gate_latency_ms_median ?? rep.per_seed["0"]?.gate_latency_ms_median, 1)} ms.` : "—"}<br><br>
-      <b>External validation (MedVH).</b> ${d.external ? `AUROC ${fmt(d.external.auroc)} on ${d.external.n} pairs.` : esc(d.external_status?.summary || "Not performed.")}
+      <b>External validation (MedVH).</b> ${esc(d.external_status?.summary || "Not performed.")}
       </div></div>
     <div class="card wide"><h2>Static figures</h2><div class="small">
       ${["baselines_auroc","ablations_auroc","ablations_ece","reliability_diagram","risk_coverage","confusion_matrices","per_mismatch_type","baselines_selective_acc"].map(f => `<a href="/figures/${f}.png" target="_blank">${f}.png</a>`).join(" · ")}</div></div>

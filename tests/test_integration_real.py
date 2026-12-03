@@ -86,3 +86,15 @@ def test_changing_image_changes_decision(real_service):
     pb = real_service.assess(Image.open(ROOT / b["image_path"]), b["question"])
     assert pa["p_compatible"] > pb["p_compatible"] + 0.3
     assert pb["decision"] == "REJECT" and pa["decision"] != "REJECT"
+
+
+def test_results_endpoint_serves_dashboard_data():
+    os.environ["MEDGUARD_NO_AUTOLOAD"] = "1"
+    from fastapi.testclient import TestClient
+    import api.server as server
+    r = TestClient(server.app).get("/api/results")
+    assert r.status_code == 200
+    j = r.json()
+    assert j["baselines"] and j["ablations"] and j["report"]["main_model"]
+    ex = TestClient(server.app).get("/api/examples").json()
+    assert {e["id"] for e in ex} >= {"compatible", "modality", "anatomy", "organ", "ambiguous", "unsupported"}

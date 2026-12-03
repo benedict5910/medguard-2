@@ -19,7 +19,7 @@
     "organ_unc"
   ],
   "fusion": "lr",
-  "created": "2026-12-04T04:26:14",
+  "created": "2026-12-04T04:33:14",
   "encoder": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
   "train_images": null,
   "temperature": 0.9868029368095789,

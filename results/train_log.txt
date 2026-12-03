@@ -1,6 +1,6 @@
 
 === seed 0 ===
-  detectors fitted in 4.0s; organ probes: ['bladder', 'brain', 'colon', 'esophagus', 'femoral head', 'heart', 'kidney', 'liver', 'lung', 'rectum', 'small bowel', 'spleen', 'stomach']
+  detectors fitted in 3.6s; organ probes: ['bladder', 'brain', 'colon', 'esophagus', 'femoral head', 'heart', 'kidney', 'liver', 'lung', 'rectum', 'small bowel', 'spleen', 'stomach']
   main fusion selected on validation NLL: lr
                               model  auroc    acc    ece  coverage  selective_accuracy  unsafe_accept_rate
 0                    Majority class  0.500  0.500  0.000     0.000                 NaN               0.000
@@ -24,7 +24,7 @@
 18          Ablation: - calibration  0.989  0.949  0.023     0.944               0.965               0.025
 
 === seed 1 ===
-  detectors fitted in 4.0s; organ probes: ['bladder', 'brain', 'brain stem', 'colon', 'duodenum', 'esophagus', 'femoral head', 'heart', 'kidney', 'larynx', 'liver', 'lung', 'mandible', 'parotid', 'rectum', 'small bowel', 'spleen', 'stomach']
+  detectors fitted in 4.2s; organ probes: ['bladder', 'brain', 'brain stem', 'colon', 'duodenum', 'esophagus', 'femoral head', 'heart', 'kidney', 'larynx', 'liver', 'lung', 'mandible', 'parotid', 'rectum', 'small bowel', 'spleen', 'stomach']
   main fusion selected on validation NLL: lr
                               model  auroc    acc    ece  coverage  selective_accuracy  unsafe_accept_rate
 0                    Majority class  0.500  0.500  0.000     0.000                 NaN               0.000
@@ -96,7 +96,7 @@
 18          Ablation: - calibration  0.991  0.933  0.045     0.953               0.947               0.012
 
 === seed 4 ===
-  detectors fitted in 3.6s; organ probes: ['bladder', 'brain', 'colon', 'duodenum', 'esophagus', 'femoral head', 'heart', 'kidney', 'liver', 'lung', 'rectum', 'small bowel', 'spleen']
+  detectors fitted in 3.4s; organ probes: ['bladder', 'brain', 'colon', 'duodenum', 'esophagus', 'femoral head', 'heart', 'kidney', 'liver', 'lung', 'rectum', 'small bowel', 'spleen']
   main fusion selected on validation NLL: lr
                               model  auroc    acc    ece  coverage  selective_accuracy  unsafe_accept_rate
 0                    Majority class  0.500  0.500  0.000     0.000                 NaN               0.000

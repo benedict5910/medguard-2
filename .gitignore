@@ -10,3 +10,4 @@ data/slake/
 data/processed/splits/*/generic.csv
 # stale duplicate checkout left by the original environment
 medguard2/
+data/medvh/

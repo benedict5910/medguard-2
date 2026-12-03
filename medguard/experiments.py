@@ -197,6 +197,11 @@ def per_category(per_pair: pd.DataFrame, score_cols: dict) -> pd.DataFrame:
                 r.update(acc=float(((p >= 0.5) == y).mean()))
             if model == "MedGuard" and "decision" in sub:
                 r.update(decision_report(sub["decision"], y))
+                neg = sub["decision"].to_numpy()[y == 0]
+                if len(neg):  # outcomes of the incompatible pairs only (sum to 1)
+                    r.update(incompatible_accepted=float((neg == "accept").mean()),
+                             incompatible_abstained=float((neg == "abstain").mean()),
+                             incompatible_rejected=float((neg == "reject").mean()))
             rows.append(r)
 
     for kind, g in per_pair[per_pair["label"] == 0].groupby("kind"):
