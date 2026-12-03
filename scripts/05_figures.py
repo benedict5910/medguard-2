@@ -27,15 +27,16 @@ def hbar(df, metric, title, fname, highlight=("full",), xlim=None):
     df = df.iloc[::-1]
     fig, ax = plt.subplots(figsize=(7.5, 0.34 * len(df) + 1.2))
     colors = [BLUE if f in highlight else GRAY for f in df["family"]]
+    if xlim:
+        ax.set_xlim(*xlim)
     ax.barh(df["model"], df[f"{metric}_mean"], xerr=df[f"{metric}_std"].fillna(0), color=colors, height=0.62,
             error_kw={"ecolor": INK2, "elinewidth": 1, "capsize": 2})
-    for y, v in enumerate(df[f"{metric}_mean"]):
-        ax.text(v + 0.005, y, f"{v:.3f}", va="center", fontsize=8, color=INK)
+    for y, (v, sd) in enumerate(zip(df[f"{metric}_mean"], df[f"{metric}_std"].fillna(0))):
+        ax.text(v + sd + 0.008 * (ax.get_xlim()[1] - ax.get_xlim()[0]) / 0.6, y, f"{v:.3f}", va="center", fontsize=8,
+                color=INK)
     ax.set_xlabel(f"{metric.upper()} on held-out test (mean ± sd over seeds)")
     ax.set_title(title, loc="left", fontsize=11, color=INK)
     ax.grid(axis="y", visible=False)
-    if xlim:
-        ax.set_xlim(*xlim)
     fig.tight_layout()
     fig.savefig(OUT / fname, dpi=150)
     plt.close(fig)

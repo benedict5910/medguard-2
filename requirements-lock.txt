@@ -32,9 +32,10 @@ numpy==2.4.6
 open_clip_torch==4.2.2
 opentelemetry-api==1.45.3
 packaging==26.4
-pandas==3.1.2
+pandas==2.3.3
 pillow==13.0.0
 pluggy==1.7.0
+pyarrow==26.0.1
 pydantic==2.14.4
 pydantic_core==2.50.5
 Pygments==2.21.0
@@ -43,6 +44,7 @@ pytest==9.2.0
 python-dateutil==4.0.0
 python-dotenv==1.2.4
 python-multipart==0.0.34
+pytz==2026.6
 PyYAML==6.0.4
 regex==2026.12.2
 requests==2.34.2

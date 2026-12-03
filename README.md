@@ -1,40 +1,65 @@
-# MedGuard 2.0 — Uncertainty-Aware Cross-Modal Reliability Gating for Robust Medical VQA
+# MedGuard 2.0: Uncertainty-Aware Cross-Modal Reliability Gating for Robust Medical VQA
 
-A gate that sits in front of a medical VQA model and decides **accept / reject / abstain**
-for an (image, question) pair, using frozen BiomedCLIP embeddings.
+MedGuard sits in front of a medical VQA model. Given an image and a question, it asks whether
+the question can sensibly be answered for that image (compatibility) and returns
+**ACCEPT / REJECT / ABSTAIN**, a calibrated probability, the individual detector signals and
+an explanation. It is a research prototype: it **does not diagnose and is not clinically validated**.
 
-| Component | Implementation |
-|---|---|
-| Modality classification | Logistic probe on image embedding → {CT, MRI, X-Ray}; question modality from lexicon + text probe |
-| Anatomy consistency | Image region probe vs question region (lexicon + text probe) → agreement score |
-| Semantic compatibility | Learned head on [i⊙t, \|i−t\|] + zero-shot cosine |
-| Fusion | Gradient-boosted (or LR) model over agreement scores + entropies; train features cross-fitted out-of-fold |
-| Calibration | Temperature scaling on validation; ECE / Brier / NLL |
-| Decisions | Accept/reject thresholds chosen on validation for a precision target (default 0.95); between = abstain |
-| Evaluation | Baselines B0–B4, ablations (−modality, −anatomy, −semantic, −entropies, −calibration), multi-seed, error breakdown by mismatch type and question specificity, external manifest eval |
+Everything runs locally on frozen BiomedCLIP embeddings
+(`microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224`) with SLAKE (English) as the dataset.
 
-**Task construction.** Positives are SLAKE questions with their own image. Negatives re-pair a
-question with a same-split image of a different modality, or the same modality but a different body
-region. Same-modality/same-region swaps are not used as negatives (the question may still be valid).
-Generic questions ("what modality is this?") are flagged `specific=False` and reported separately,
-because no detector can tell those mismatches from the text.
+## Headline results (SLAKE, held-out test images, 5 seeds; full tables in `results/`)
 
-**Leakage control.** Splits are re-drawn grouped by image and stratified by (modality, region);
-`assert_no_leakage` runs during prep, and negatives only use images from the same split.
+| Model | AUROC | Acc | ECE | Coverage | Selective acc. | Incompatible accepted |
+|---|---|---|---|---|---|---|
+| Text-only classifier | 0.500 ± 0.000 | 0.500 | – | 0% | – | – |
+| Image-only classifier | 0.594 ± 0.028 | 0.570 | – | 0% | – | – |
+| Raw BiomedCLIP cosine | 0.861 ± 0.021 | 0.781 | 0.049 | 33% | 0.936 | 3.1% |
+| Rule: modality + anatomy | 0.882 ± 0.029 | 0.882 | 0.033 | 38% | 0.998 | 0.0% |
+| End-to-end MLP on embeddings | 0.982 ± 0.005 | 0.922 | 0.031 | 95% | 0.942 | 6.7% |
+| **MedGuard fusion (LR)** | **0.989 ± 0.005** | **0.940** | 0.033 | 97% | 0.950 | 4.8% |
 
-## Run (Windows / Linux; a CPU is enough — SLAKE-en is ~640 images)
+Text-only and image-only baselines near chance show that the dataset construction does not
+leak the label through either input alone. The gain over a plain end-to-end MLP is small but
+consistent across seeds. Calibration and the uncertainty features bring **no measurable gain**,
+and organ-level mismatches stay hard: 21% of them are wrongly accepted. See
+[PROJECT_STATUS.md](PROJECT_STATUS.md) for the honest summary and limitations.
 
-```bash
-python -m venv .venv && .venv\Scripts\activate      # Linux: source .venv/bin/activate
-pip install -r requirements.txt
-python -m pytest -q                                  # 9 tests, synthetic fixture
-python scripts/01_prepare_slake.py                   # downloads BoKelvin/SLAKE, writes data/processed + data_report.json
-python scripts/02_embed.py                           # BiomedCLIP -> cache/*.npz (one-off)
-python scripts/03_train_evaluate.py --seeds 0 1 2    # results/summary.csv, artifacts/gate.joblib
-uvicorn api.server:app --port 8000                   # open http://localhost:8000
+## Quick start (Windows)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\reproduce.ps1     # venv, data, embeddings, training, results, tests
+powershell -ExecutionPolicy Bypass -File .\start_app.ps1     # http://127.0.0.1:8000
 ```
 
-External test: convert MedVH (or any set) into `image_path,question,label` CSV, then
-`python scripts/04_external_eval.py --manifest <csv> --name medvh`.
+The trained gate (`artifacts/gate.joblib`), split manifests and results are committed, so after
+`reproduce.ps1 -SetupOnly` the app starts without retraining. BiomedCLIP weights (~800 MB) are
+downloaded on first use to the Hugging Face cache.
 
-Research prototype: no clinical safety or diagnostic reliability is claimed.
+## Pipeline (each step resumable)
+
+```powershell
+.venv\Scripts\python scripts/01_prepare_slake.py        # download SLAKE (HF BoKelvin/SLAKE), labels, question parsing, organ presence
+.venv\Scripts\python scripts/02_embed.py                # BiomedCLIP image + question embeddings -> cache/
+.venv\Scripts\python scripts/03_build_dataset.py        # near-duplicate groups, splits, labelled pairs (seeds 0-4) -> data/processed/splits
+.venv\Scripts\python scripts/04_train_evaluate.py       # detectors, fusion, calibration, baselines, ablations -> results/, artifacts/
+.venv\Scripts\python scripts/05_figures.py              # results/figures/*.png
+.venv\Scripts\python scripts/06_demo_and_latency.py     # held-out demo examples, OOD check, latency
+.venv\Scripts\python scripts/07_external_medvh.py       # MedVH wrongful-image external check
+.venv\Scripts\python -m pytest -q                       # unit + API + integration tests
+```
+
+## Layout
+
+```
+medguard/data/question_parse.py  presupposition parser (modality / region / organ)
+medguard/data/slake.py           SLAKE loading, label normalisation, organ-presence evidence
+medguard/data/splits.py          near-duplicate grouping, grouped stratified splits, folds
+medguard/data/pairs.py           compatible / incompatible pair construction with shortcut controls
+medguard/gate.py                 detectors A-C, OOF stacking, fusion, calibration, thresholds, OOD
+medguard/experiments.py          baselines, ablations, per-category metrics (one protocol)
+api/                             FastAPI service (real inference, readiness, error handling)
+web/index.html                   demo UI + results dashboard (reads saved results only)
+```
+
+Architecture notes: [ARCHITECTURE.md](ARCHITECTURE.md). Data: SLAKE (CC-BY-4.0); MedVH wrongful-image mirror (CC-BY-4.0).
