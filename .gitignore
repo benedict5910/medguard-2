@@ -1,0 +1,7 @@
+data/
+cache/
+results/
+artifacts/
+__pycache__/
+*.pyc
+.venv/
