@@ -19,3 +19,8 @@ uvicorn[standard]
 python-multipart
 httpx
 pytest
+# text safety engine + downstream LLM
+sentencepiece
+protobuf
+datasketch>=1.6
+google-genai>=1.0

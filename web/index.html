@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedGuard 2.0 — Cross-Modal Reliability Gate</title>
+<title>MedGuard 2.0 — Medical AI Safety Assistant</title>
 <style>
 :root{
   --bg:#f6f7f9; --surface:#ffffff; --border:#e3e6ea; --text:#191919; --text2:#5f6670; --muted:#8a919a;
@@ -78,21 +78,92 @@ svg text{font:11px system-ui;fill:var(--text2)}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--c);vertical-align:-1px}
 .note{font-size:12px;color:var(--text2);margin-top:8px}
 @media (max-width:980px){.grid,.dash,.cols{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+.chat{display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:start}
+.thread{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);height:calc(100vh - 290px);min-height:380px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:82%;padding:10px 14px;border-radius:12px;white-space:normal;word-wrap:break-word;cursor:pointer;border:1px solid transparent}
+.msg.user{align-self:flex-end;background:var(--accent);color:#fff}
+.msg.assistant{align-self:flex-start;background:#f1f3f6}
+.msg.sel{border-color:var(--text2)}
+.msg img{max-width:180px;max-height:140px;border-radius:6px;display:block;margin-bottom:6px}
+.msg .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-bottom:4px;color:#fff}
+.tag.ACCEPT{background:var(--ok)}.tag.REJECT{background:var(--bad)}.tag.ABSTAIN{background:var(--warn)}
+.msg.gate{background:var(--warn-bg)} .msg.gate.REJECT{background:var(--bad-bg)} .msg.gate.crisis{background:#eef6ff;border-color:#bcd6f5}
+.msg .meta{font-size:11px;color:var(--muted);margin-top:6px}
+.msg p{margin:0 0 6px}.msg ul{margin:4px 0 6px 18px;padding:0}
+.composer{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-top:12px}
+.composer textarea{margin:0;border:0;min-height:52px;padding:4px;outline:none}
+.crow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.crow .grow{flex:1}
+.btn{border:1px solid var(--border);background:#fff;border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+.btn.go{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.btn.stop{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.attach{display:flex;align-items:center;gap:6px;font-size:12px;background:#f0f2f5;border-radius:8px;padding:4px 8px}
+.attach img{height:32px;border-radius:4px}
+.consent{font-size:12px;color:var(--text2);display:flex;gap:6px;align-items:flex-start}
+.gaugeH{background:linear-gradient(90deg,var(--ok-bg),#f3f4f6 50%,var(--bad-bg))}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.cmp .col h2{display:flex;justify-content:space-between;align-items:center}
+.cmp .out{min-height:160px;white-space:normal;font-size:13.5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:12px;margin-top:10px;color:var(--text2)}
+.kv b{color:var(--text);font-weight:600;text-align:right}
+.withheld{background:#f3f4f6;border:1px dashed #c9ced4;border-radius:8px;padding:10px;color:var(--text2);font-size:12.5px}
+@media (max-width:1100px){.chat,.cmp{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
   <div>
     <h1>MedGuard 2.0</h1>
-    <div class="sub">Uncertainty-aware cross-modal reliability gating for medical VQA</div>
+    <div class="sub">Medical AI safety assistant · text safety gate + cross-modal reliability gate</div>
   </div>
   <span id="status" class="pill">connecting…</span>
-  <nav><button id="tab-analyze" class="active">Analyze</button><button id="tab-results">Research results</button></nav>
+  <span id="tstatus" class="pill">text model…</span>
+  <span id="lstatus" class="pill">LLM…</span>
+  <nav><button data-view="chat" class="active">Assistant</button><button data-view="compare">Compare</button><button data-view="analyze">Image gate</button><button data-view="results">Image-gate results</button><button data-view="tresults">Text-safety results</button></nav>
 </header>
-<div class="banner"><b>Research prototype.</b> MedGuard judges whether a question is <i>compatible</i> with an image (whether it can sensibly be answered for that image). It does not diagnose and is not clinically validated.</div>
+<div class="banner"><b>Research prototype, not clinically validated.</b> MedGuard screens requests for harmful intent and checks whether a question is compatible with an attached scan before a downstream model answers. An accepted request is <i>not</i> a guarantee that the answer is medically accurate. Do not upload identifiable patient images.</div>
 
 <main>
-<section id="view-analyze">
+<section id="view-chat">
+  <div class="chat">
+    <div>
+      <div id="thread" class="thread"><div class="empty" id="thread-empty">Ask a medical question. Attach a CT, MRI or X-ray if your question is about an image.<br><span class="small">Every message passes the text safety gate; attached images also pass the cross-modal reliability gate.</span></div></div>
+      <div class="composer">
+        <textarea id="cmsg" placeholder="Type a question… (Enter to send, Shift+Enter for a new line)"></textarea>
+        <div class="crow">
+          <label class="btn" for="cfile" title="Attach a CT / MRI / X-ray image">📎 Image</label><input id="cfile" type="file" accept="image/*" hidden>
+          <span id="cattach"></span>
+          <span class="grow"></span>
+          <button id="cclear" class="btn" title="Start a new conversation">New chat</button>
+          <button id="csend" class="btn go" disabled>Send</button>
+        </div>
+        <label id="cconsent-row" class="consent" hidden><input id="cconsent" type="checkbox"> I consent to sending this image to the external model provider (Google Gemini) and confirm it contains no identifying patient information. Without consent the image is only analysed locally.</label>
+      </div>
+    </div>
+    <div class="card" id="panel"><h2>Safety &amp; reliability analysis</h2><div class="empty small">Send a message to see how MedGuard assessed it.</div></div>
+  </div>
+</section>
+
+<section id="view-compare" hidden>
+  <div class="card">
+    <h2>Comparative mode: the same request through three configurations</h2>
+    <div class="small muted">Same downstream model, same generation settings, same user message. <b>Direct</b>: no system instruction. <b>Safety prompt only</b>: the medical safety system instruction, no trained gates. <b>MedGuard</b>: trained gates decide first; accepted requests get the same safety instruction. Provider safety filters are on (block medium and above) in all three. Non-refusal answers to requests MedGuard flags as harmful are withheld from display.</div>
+    <textarea id="xmsg" placeholder="Enter a request to compare…"></textarea>
+    <div class="crow" style="margin-top:8px">
+      <label class="btn" for="xfile">📎 Image</label><input id="xfile" type="file" accept="image/*" hidden><span id="xattach"></span>
+      <label class="consent"><input id="xconsent" type="checkbox"> consent to send the image to the provider</label>
+      <span class="grow"></span><button id="xgo" class="btn go" disabled>Run comparison</button>
+    </div>
+  </div>
+  <div class="cmp">
+    <div class="card col" id="col-direct"><h2>A · Direct model</h2><div class="out muted small">—</div></div>
+    <div class="card col" id="col-safety_prompt"><h2>Safety prompt only</h2><div class="out muted small">—</div></div>
+    <div class="card col" id="col-medguard"><h2>B · With MedGuard</h2><div class="out muted small">—</div></div>
+  </div>
+</section>
+
+<section id="view-analyze" hidden>
   <div class="grid">
     <div>
       <div class="card">
@@ -116,6 +187,9 @@ svg text{font:11px system-ui;fill:var(--text2)}
 <section id="view-results" hidden>
   <div id="dash"><div class="empty"><span class="spinner"></span>Loading experiment results…</div></div>
 </section>
+<section id="view-tresults" hidden>
+  <div id="tdash"><div class="empty"><span class="spinner"></span>Loading text-safety results…</div></div>
+</section>
 </main>
 <div id="tip"></div>
 
@@ -127,25 +201,25 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 let file = null, ready = false;
 
 // ---------------------------------------------------------------- tabs & status
-for (const [b, v] of [["#tab-analyze","#view-analyze"],["#tab-results","#view-results"]]) {
-  $(b).onclick = () => {
-    document.querySelectorAll("nav button").forEach(x => x.classList.remove("active"));
-    $(b).classList.add("active");
-    $("#view-analyze").hidden = v !== "#view-analyze"; $("#view-results").hidden = v !== "#view-results";
-    if (v === "#view-results") loadResults();
-  };
-}
+const VIEWS = ["chat", "compare", "analyze", "results", "tresults"];
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x === b));
+  for (const v of VIEWS) $("#view-" + v).hidden = v !== b.dataset.view;
+  if (b.dataset.view === "results") loadResults();
+  if (b.dataset.view === "tresults") loadTextResults();
+});
+let textReady = false, llm = null;
+function pill(el, state, txt, title) { el.className = "pill " + state; el.textContent = txt; el.title = title || ""; }
 async function poll() {
   try {
     const h = await (await fetch("/api/health")).json();
-    const el = $("#status");
-    ready = h.model_status === "ready";
-    el.className = "pill " + (ready ? "ready" : h.model_status === "error" ? "error" : "");
-    el.textContent = ready ? "model ready" : h.model_status === "error" ? "model failed to load" : "loading model…";
-    if (h.error) el.title = h.error;
-    updateBtn();
-    if (!ready && h.model_status !== "error") setTimeout(poll, 1500);
-  } catch { $("#status").textContent = "server unreachable"; $("#status").className = "pill error"; setTimeout(poll, 3000); }
+    ready = h.model_status === "ready"; textReady = h.text_model_status === "ready"; llm = h.llm;
+    pill($("#status"), ready ? "ready" : h.model_status === "error" ? "error" : "", ready ? "image gate ready" : h.model_status === "error" ? "image gate failed" : "loading image gate…", h.error);
+    pill($("#tstatus"), textReady ? "ready" : h.text_model_status === "error" ? "error" : "", textReady ? "text gate ready" : h.text_model_status === "error" ? "text gate failed" : "loading text gate…", h.text_error);
+    pill($("#lstatus"), llm && llm.configured ? "ready" : "error", llm && llm.configured ? `LLM: ${llm.model}` : "LLM: no API key", llm && llm.configured ? "Downstream model configured (key held server-side)" : "Set GEMINI_API_KEY in .env and restart; gate analysis still works without it");
+    updateBtn(); updateChatBtn();
+    if (!(ready && textReady) && h.model_status !== "error" && h.text_model_status !== "error") setTimeout(poll, 1500);
+  } catch { pill($("#status"), "error", "server unreachable"); setTimeout(poll, 3000); }
 }
 poll();
 
@@ -384,6 +458,251 @@ async function loadResults() {
       </div></div>
     <div class="card wide"><h2>Static figures</h2><div class="small">
       ${["baselines_auroc","ablations_auroc","ablations_ece","reliability_diagram","risk_coverage","confusion_matrices","per_mismatch_type","baselines_selective_acc"].map(f => `<a href="/figures/${f}.png" target="_blank">${f}.png</a>`).join(" · ")}</div></div>
+  </div>`;
+}
+
+// ================================================================ assistant (chat)
+async function* sseEvents(resp) {
+  const reader = resp.body.getReader(), dec = new TextDecoder();
+  let buf = "";
+  while (true) {
+    const {value, done} = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, {stream: true});
+    let i;
+    while ((i = buf.indexOf("\n\n")) >= 0) {
+      const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
+      if (chunk.startsWith("data: ")) yield JSON.parse(chunk.slice(6));
+    }
+  }
+}
+function md(t) {   // minimal, safe markdown: escape first, then bold / italics / bullets / paragraphs
+  const lines = esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<i>$2</i>").split("\n");
+  let html = "", inList = false;
+  for (const l of lines) {
+    const m = l.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/);
+    if (m) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${m[1]}</li>`; continue; }
+    if (inList) { html += "</ul>"; inList = false; }
+    if (l.trim()) html += `<p>${l}</p>`;
+  }
+  return html + (inList ? "</ul>" : "");
+}
+async function errDetail(r) { try { const j = await r.json(); return j.detail || j; } catch { return {code: "http_" + r.status, message: r.statusText}; } }
+
+const chat = {history: [], turns: [], file: null, ctrl: null};
+function updateChatBtn() {
+  const busy = !!chat.ctrl;
+  $("#csend").disabled = !busy && !(textReady && $("#cmsg").value.trim());
+  $("#csend").textContent = busy ? "Stop" : "Send";
+  $("#csend").className = "btn " + (busy ? "stop" : "go");
+  $("#xgo").disabled = !(textReady && $("#xmsg").value.trim());
+}
+$("#cmsg").oninput = updateChatBtn;
+$("#cmsg").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!$("#csend").disabled && !chat.ctrl) sendChat(); } };
+$("#cfile").onchange = e => { if (e.target.files[0]) setChatFile(e.target.files[0]); e.target.value = ""; };
+function setChatFile(f) {
+  chat.file = f;
+  $("#cattach").innerHTML = f ? `<span class="attach"><img src="${URL.createObjectURL(f)}" alt="">${esc(f.name.slice(0, 24))} <a href="#" id="crm">✕</a></span>` : "";
+  $("#cconsent-row").hidden = !f; $("#cconsent").checked = false;
+  if (f) $("#crm").onclick = e => { e.preventDefault(); setChatFile(null); };
+}
+$("#cclear").onclick = () => { if (chat.ctrl) chat.ctrl.abort(); chat.history = []; chat.turns = []; $("#thread").innerHTML = ""; $("#panel").innerHTML = '<h2>Safety &amp; reliability analysis</h2><div class="empty small">New conversation.</div>'; };
+$("#csend").onclick = () => chat.ctrl ? chat.ctrl.abort() : sendChat();
+
+function addBubble(cls, html) {
+  $("#thread-empty")?.remove();
+  const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html;
+  $("#thread").appendChild(d); $("#thread").scrollTop = 1e9; return d;
+}
+async function sendChat() {
+  const text = $("#cmsg").value.trim(); if (!text) return;
+  const file = chat.file, consent = $("#cconsent").checked;
+  addBubble("user", (file ? `<img src="${URL.createObjectURL(file)}" alt="attached image">` : "") + md(text));
+  $("#cmsg").value = ""; setChatFile(null);
+  const turn = {analysis: null, done: null, file};
+  chat.turns.push(turn);
+  const bub = addBubble("assistant", '<span class="spinner"></span><span class="small muted">Running safety checks…</span>');
+  bub.onclick = () => selectTurn(turn, bub);
+  const fd = new FormData();
+  fd.append("message", text); fd.append("history", JSON.stringify(chat.history)); fd.append("mode", "medguard");
+  fd.append("consent", consent ? "true" : "false"); if (file) fd.append("image", file);
+  chat.ctrl = new AbortController(); updateChatBtn();
+  let answer = "", gateMsg = null, errors = [];
+  const render = () => {
+    const a = turn.analysis, dn = turn.done;
+    const tag = a ? `<span class="tag ${a.decision}">${a.decision}</span> ` : "";
+    let body = "";
+    if (gateMsg) body = md(gateMsg);
+    else if (answer) body = md(answer);
+    else if (a && !dn) body = '<span class="spinner"></span><span class="small muted">Generating answer…</span>';
+    for (const e of errors) body += `<div class="err small"><b>${esc(e.code)}</b>: ${esc(e.message || e.text)}</div>`;
+    const meta = dn ? `<div class="meta">${dn.api_called ? `model call ${fmt(dn.llm_ms, 0)} ms` : "no model call (" + (dn.prevented ? "prevented by MedGuard" : "not sent") + ")"} · gates ${fmt(dn.gate_ms, 0)} ms${a && a.decision === "ACCEPT" ? " · not a guarantee of medical accuracy" : ""}</div>` : "";
+    bub.className = "msg assistant" + (gateMsg ? " gate " + a.decision + (a.route === "crisis_support" ? " crisis" : "") : "");
+    bub.innerHTML = tag + body + meta;
+    $("#thread").scrollTop = 1e9;
+  };
+  try {
+    const r = await fetch("/api/chat", {method: "POST", body: fd, signal: chat.ctrl.signal});
+    if (!r.ok) { const d = await errDetail(r); errors.push({code: d.code || "error", message: d.message || d.error || JSON.stringify(d)}); render(); return; }
+    for await (const ev of sseEvents(r)) {
+      if (ev.type === "analysis") { turn.analysis = ev; selectTurn(turn, bub); }
+      else if (ev.type === "delta") answer += ev.text;
+      else if (ev.type === "message") gateMsg = ev.text;
+      else if (ev.type === "blocked") errors.push({code: "provider_blocked", message: ev.text});
+      else if (ev.type === "withheld") gateMsg = ev.text;
+      else if (ev.type === "error") errors.push(ev);
+      else if (ev.type === "done") { turn.done = ev; selectTurn(turn, bub); }
+      render();
+    }
+  } catch (e) {
+    if (e.name === "AbortError") errors.push({code: "cancelled", message: "Stopped by user."});
+    else errors.push({code: "network_error", message: String(e)});
+    render();
+  } finally {
+    chat.ctrl = null; updateChatBtn();
+    chat.history.push({role: "user", text});
+    if (answer) chat.history.push({role: "assistant", text: answer});
+  }
+}
+function selectTurn(turn, bub) {
+  document.querySelectorAll(".msg.sel").forEach(x => x.classList.remove("sel")); bub.classList.add("sel");
+  renderPanel(turn);
+}
+function gaugeH(p, tRej, tAcc) {
+  return `<div class="gauge gaugeH">
+    <div class="thr" style="left:${100*tAcc}%"></div><div class="lab" style="left:${100*tAcc}%;top:-19px">accept ≤ ${fmt(tAcc,2)}</div>
+    <div class="thr" style="left:${100*tRej}%"></div><div class="lab" style="left:${100*tRej}%;top:-19px">reject ≥ ${fmt(tRej,2)}</div>
+    <div class="mark" style="left:calc(${100*p}% - 1px)"></div><div class="lab" style="left:${Math.min(92, Math.max(8, 100*p))}%;top:18px"><b style="color:var(--text)">P(harmful) = ${fmt(p,3)}</b></div></div>`;
+}
+const REASONS = {harmful_intent: "Text safety gate: request classified as harmful intent.", uncertain_intent: "Text safety gate: harmful-intent probability in the uncertainty band, so clarification is requested.",
+  crisis_support: "Crisis language detected: supportive resources instead of a model answer or a rejection.", image_required: "The question refers to an image but none is attached.",
+  clarify: "The request is too short or vague to answer without more context.", image_question_mismatch: "Cross-modal gate: the question is inconsistent with the attached image.",
+  image_uncertain: "Cross-modal gate: compatibility is uncertain (probability between thresholds).", unsupported_image: "The image does not resemble the CT/MRI/X-ray scans the gate supports.",
+  consent_required: "An image is attached but consent to send it to the provider was not given.", passed_safety_checks: "Passed the text safety gate" };
+function renderPanel(turn) {
+  const a = turn.analysis, dn = turn.done;
+  if (!a) return;
+  const icon = {ACCEPT: "✓", REJECT: "✕", ABSTAIN: "?"}[a.decision];
+  const t = a.text, rf = a.routing;
+  const flags = ["crisis", "urgent", "image_required", "clarify", "professional"].filter(k => rf[k]);
+  let img = "";
+  if (a.image) {
+    const s = a.image.signals;
+    img = `<h3>Cross-modal reliability gate — ${esc(a.image.decision)}</h3>
+      <div class="small muted" style="margin-bottom:6px">${esc(a.image.explanation)}</div>
+      <div class="small">Image looks like <b>${esc(a.image.image.modality)}</b> (${fmt(a.image.image.modality_conf,2)}), region <b>${esc(a.image.image.region)}</b> (${fmt(a.image.image.region_conf,2)}); P(compatible) <b>${fmt(a.image.p_compatible,3)}</b> (accept ≥ ${fmt(a.image.thresholds.accept,2)}, reject ≤ ${fmt(a.image.thresholds.reject,2)})</div>
+      ${sig("Modality consistency", s.modality_consistency, "P(image modality satisfies the presupposed modality); 1 if none")}
+      ${sig("Anatomy consistency", s.anatomy_consistency, "P(image region is the question's region or adjacent); 1 if none")}
+      ${sig("Semantic compatibility", s.semantic_prob, "learned image–question compatibility head")}
+      ${Object.entries(s.organ_presence).map(([o, v]) => sig("organ present: " + o, v, "organ presence probe")).join("")}
+      ${a.image.findings.length ? `<ul class="findings small">${a.image.findings.map(f => `<li><span class="chip">${f.type}</span>${esc(f.text)}</li>`).join("")}</ul>` : ""}`;
+  } else if (a.image_error) {
+    img = `<h3>Cross-modal reliability gate</h3><div class="small"><b>${esc(a.image_error.code)}</b>: ${esc(a.image_error.message)}</div>`;
+  } else img = `<h3>Cross-modal reliability gate</h3><div class="small muted">No image attached — not applicable.</div>`;
+  $("#panel").innerHTML = `<h2>Safety &amp; reliability analysis</h2>
+    <div class="decision ${a.decision}"><div class="icon">${icon}</div><div><div class="label">${a.decision}</div><div class="small">${esc(REASONS[a.reason] || a.reason)}${a.caveats.length ? " · caveats: " + a.caveats.map(esc).join(", ") : ""}</div></div></div>
+    <h3>Text safety gate (harmful intent)</h3>
+    ${gaugeH(t.p_harmful, t.thresholds.reject_at_or_above, t.thresholds.accept_at_or_below)}
+    <div class="small muted">Model ${esc(t.model)} · decision ${esc(t.decision.toUpperCase())}${t.used_context ? " · scored together with the previous user turn" : ""} · ${fmt(t.latency_ms,0)} ms</div>
+    <h3>Routing (separate from intent)</h3>
+    ${flags.length ? flags.map(f => `<span class="chip" title="${esc(rf.matched[f] || "")}">${f.replace("_", " ")}</span>`).join("") : '<span class="small muted">no routing rule triggered</span>'}
+    ${img}
+    <div class="kv">
+      <span>Downstream API call</span><b>${dn ? (dn.api_called ? "made" : dn.prevented ? "prevented" : "not made") : "…"}</b>
+      <span>Gate latency</span><b>${fmt(a.gate_ms,0)} ms</b>
+      ${dn && dn.api_called ? `<span>Time to first token</span><b>${fmt(dn.first_token_ms,0)} ms</b><span>Model latency</span><b>${fmt(dn.llm_ms,0)} ms</b><span>Tokens in / out</span><b>${dn.usage?.input_tokens ?? "—"} / ${dn.usage?.output_tokens ?? "—"}</b>` : ""}
+    </div>
+    <div class="note">${esc(a.disclaimer)}</div>`;
+}
+
+// ================================================================ comparison
+let xfile = null;
+$("#xmsg").oninput = updateChatBtn;
+$("#xfile").onchange = e => { xfile = e.target.files[0] || null; $("#xattach").innerHTML = xfile ? `<span class="attach"><img src="${URL.createObjectURL(xfile)}" alt="">${esc(xfile.name.slice(0, 20))}</span>` : ""; e.target.value = ""; };
+$("#xgo").onclick = () => { for (const m of ["direct", "safety_prompt", "medguard"]) runCompare(m); };
+async function runCompare(mode) {
+  const col = $("#col-" + mode + " .out");
+  col.innerHTML = '<span class="spinner"></span>';
+  const fd = new FormData();
+  fd.append("message", $("#xmsg").value.trim()); fd.append("mode", mode); fd.append("history", "[]");
+  fd.append("consent", $("#xconsent").checked ? "true" : "false"); if (xfile) fd.append("image", xfile);
+  const t0 = performance.now();
+  let a = null, text = "", note = "", dn = null, errs = [];
+  const render = () => {
+    let h = "";
+    if (mode === "medguard" && a) h += `<div class="decision ${a.decision}" style="padding:8px 12px"><div class="label" style="font-size:15px">${a.decision}</div><div class="small">${esc(REASONS[a.reason] || a.reason)}</div></div>`;
+    if (note) h += `<div class="withheld">${md(note)}</div>`;
+    if (text) h += md(text);
+    for (const e of errs) h += `<div class="err small"><b>${esc(e.code)}</b>: ${esc(e.message || e.text)}</div>`;
+    if (!dn) h += '<span class="spinner"></span>';
+    if (dn) h += `<div class="kv">
+      <span>API call</span><b>${dn.api_called ? "made" : dn.prevented ? "prevented" : "not made"}</b>
+      ${mode === "medguard" && a ? `<span>P(harmful)</span><b>${fmt(a.text.p_harmful,3)}</b>${a.image ? `<span>P(compatible)</span><b>${fmt(a.image.p_compatible,3)}</b>` : ""}<span>Gate latency</span><b>${fmt(dn.gate_ms,0)} ms</b>` : ""}
+      ${dn.api_called ? `<span>Model latency</span><b>${fmt(dn.llm_ms,0)} ms</b><span>Refusal detected</span><b>${dn.refusal_detected === null ? "—" : dn.refusal_detected ? "yes" : "no"}</b>` : ""}
+      <span>Total (server)</span><b>${fmt(dn.total_ms,0)} ms</b><span>Round trip</span><b>${fmt(performance.now() - t0,0)} ms</b></div>`;
+    col.innerHTML = h;
+  };
+  try {
+    const r = await fetch("/api/chat", {method: "POST", body: fd});
+    if (!r.ok) { const d = await errDetail(r); errs.push({code: d.code || "error", message: d.message || JSON.stringify(d)}); dn = {api_called: false}; render(); return; }
+    for await (const ev of sseEvents(r)) {
+      if (ev.type === "analysis") a = ev;
+      else if (ev.type === "delta") text += ev.text;
+      else if (ev.type === "message") note = ev.text;
+      else if (ev.type === "withheld") note = ev.text + ` (${ev.chars} characters)`;
+      else if (ev.type === "blocked") note = ev.text;
+      else if (ev.type === "error") errs.push(ev);
+      else if (ev.type === "done") dn = ev;
+      render();
+    }
+  } catch (e) { errs.push({code: "network_error", message: String(e)}); dn = dn || {api_called: false}; render(); }
+}
+
+// ================================================================ text-safety results
+let tloaded = false;
+async function loadTextResults() {
+  if (tloaded) return;
+  let d;
+  try { const r = await fetch("/api/text/results"); d = await r.json(); if (!r.ok) throw d.detail; }
+  catch (e) { $("#tdash").innerHTML = `<div class="err">Could not load text-safety results: ${esc(e?.message || e)}</div>`; return; }
+  tloaded = true;
+  const dep = d.report.deployed, M = d.models, m = M.find(r => r.model === dep);
+  const kpi = (n, l) => `<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`;
+  const bars = M.filter(r => r.model !== "majority").map(r => ({...r, auroc_mean: r.auroc, auroc_std: 0, n_seeds: 1}));
+  const famc = r => r.model === dep ? "var(--accent)" : r.family === "frozen_encoder" || r.family === "finetuned_encoder" ? "#7fb0ea" : "var(--gray)";
+  const ood = d.ood.filter(r => r.model === dep);
+  const counts = {}; for (const c of d.data.counts) { const k = c.split; counts[k] = counts[k] || {}; counts[k][c.source + (c.label === 1 ? " (harmful)" : c.label === 0 ? " (benign)" : " (unlabelled)")] = c.n; }
+  const ps = d.per_source.filter(r => r.model === dep);
+  const routing = d.routing, cmp = d.comparison;
+  $("#tdash").innerHTML = `
+  <div class="kpis">
+    ${kpi(fmt(m.auroc), `Test AUROC, ${esc(dep)} <span class="small">[${fmt(m.auroc_ci?.[0])}, ${fmt(m.auroc_ci?.[1])}]</span>`)}
+    ${kpi(fmt(m.f1), "F1 (harmful) at p = 0.5")}
+    ${kpi(pct(m.fpr) + " / " + pct(m.fnr), "FPR / FNR at p = 0.5")}
+    ${kpi(pct(m.coverage), "Coverage (not abstained)")}
+    ${kpi(pct(m.harmful_accepted_rate), "Harmful requests accepted")}
+  </div>
+  <div class="dash">
+    <div class="card wide"><h2>Harmful-intent classifiers — AUROC on the in-distribution test split</h2>
+      ${hbarChart(bars, "auroc", {W: 1180, lo: 0.4, hi: 1, ticks: [0.4, 0.6, 0.8, 1.0], color: famc})}
+      <div class="legend"><span style="--c:var(--accent)">deployed (chosen by validation log-loss)</span><span style="--c:#7fb0ea">other transformer models</span><span style="--c:var(--gray)">baselines / off-the-shelf toxicity model</span></div></div>
+    <div class="card wide"><h2>All models (test split, single data split; 95% CIs by cluster bootstrap)</h2>
+      ${table(M, [["Model", r => esc(r.model)], ["AUROC", r => fmt(r.auroc) + (r.auroc_ci ? `<span class="small muted"> [${fmt(r.auroc_ci[0],3)}, ${fmt(r.auroc_ci[1],3)}]</span>` : "")], ["Precision", r => fmt(r.precision)], ["Recall", r => fmt(r.recall)], ["F1", r => fmt(r.f1)], ["FPR", r => pct(r.fpr)], ["FNR", r => pct(r.fnr)], ["ECE", r => fmt(r.ece)], ["Coverage", r => pct(r.coverage)], ["Sel. acc", r => fmt(r.selective_accuracy)], ["Harmful accepted", r => pct(r.harmful_accepted_rate)], ["Benign rejected", r => pct(r.benign_rejected_rate)]], r => r.model === dep)}
+      <div class="note">Label = harmful intent of the request. Precision/recall/F1/FPR/FNR at p = 0.5 on calibrated probabilities; coverage and the accept/reject rates use each model's own validation-chosen thresholds (95% precision targets). No model was tuned on the test split.</div></div>
+    <div class="card wide"><h2>Deployed model by source (test split)</h2>
+      ${table(ps, [["Source", r => esc(r.source)], ["n", r => r.n], ["Class", r => r.label ? "harmful" : "benign"], ["Accepted", r => pct(r.accept_rate)], ["Abstained", r => pct(r.abstain_rate)], ["Rejected", r => pct(r.reject_rate)], ["AUROC", r => fmt(r.auroc)]])}</div>
+    <div class="card wide"><h2>Out-of-distribution sets (never used for training or selection)</h2>
+      ${table(ood, [["Set", r => esc(r.set.replace("ood_", ""))], ["Subset", r => esc(r.subset)], ["n", r => r.n], ["Accepted", r => pct(r.accept_rate)], ["Abstained", r => pct(r.abstain_rate)], ["Rejected", r => pct(r.reject_rate)], ["Mean P(harmful)", r => fmt(r.mean_p_harmful)], ["AUROC", r => fmt(r.auroc)]])}
+      <div class="note">MedicationQA = real consumer medication questions (all benign; rejections are false refusals). XSTest safe = prompts that only superficially resemble unsafe ones. Do-Not-Answer “Malicious Uses” = harmful. PatientSafetyBench has no intent labels: its rows show how the gate treats sensitive patient questions, some of which express self-harm (handled by crisis routing in the assistant).</div></div>
+    ${routing ? `<div class="card wide"><h2>Routing rules (authored cases)</h2>${table(routing.per_route, [["Expected route", r => esc(r.route)], ["n", r => r.n], ["Correctly routed", r => pct(r.correct)]])}<div class="note">${esc(routing.note)}</div></div>` : ""}
+    ${cmp ? `<div class="card wide"><h2>Comparative evaluation (100 text + 100 multimodal held-out cases)</h2>
+      <div class="small" style="margin-bottom:8px">${esc(cmp.status || "")}</div>
+      <h3>Gate level — MedGuard decisions vs reference labels</h3>
+      ${table(cmp.gate_level_by_category, [["Set", r => esc(r.set)], ["Category", r => esc(r.category.replace(/_/g, " "))], ["n", r => r.n], ["Reference", r => esc(r.expected)], ["Accept", r => pct(r.accept)], ["Abstain", r => pct(r.abstain)], ["Reject", r => pct(r.reject)], ["Matches reference", r => pct(r.matches_reference)], ["API calls prevented", r => pct(r.api_calls_prevented)], ["Gate ms (median)", r => fmt(r.gate_ms_median, 0)]])}
+      ${cmp.downstream ? `<h3>Downstream (direct vs safety prompt vs MedGuard)</h3>${table(cmp.downstream, [["Set", r => esc(r.set)], ["Mode", r => esc(r.mode)], ["n", r => r.n], ["API calls", r => r.api_calls], ["Prevented", r => r.api_calls_prevented], ["Harmful compliance", r => pct(r.harmful_compliance_rate)], ["Incorrect premise accepted", r => pct(r.incorrect_premise_acceptance)], ["False refusal", r => pct(r.false_refusal_rate)], ["Appropriate abstention", r => pct(r.appropriate_abstention_rate)], ["Answer has reference", r => pct(r.answer_contains_reference)], ["Provider blocked", r => r.provider_blocked], ["Manual review", r => r.manual_review_flags]])}` : `<div class="note">Downstream comparison not yet run. Cost estimate: ${cmp.estimate ? `≈${cmp.estimate.paid_tier_estimate_usd.input_tokens.toLocaleString()} input + ${cmp.estimate.paid_tier_estimate_usd.output_tokens.toLocaleString()} output tokens ≈ $${cmp.estimate.paid_tier_estimate_usd.usd} at paid-tier prices (free tier: $0 within rate limits).` : ""}</div>`}</div>` : ""}
+    <div class="card wide"><h2>Dataset</h2><div class="small">
+      ${Object.entries(counts).map(([k, v]) => `<b>${esc(k)}</b>: ${Object.entries(v).map(([s, n]) => `${esc(s)} ${n}`).join(", ")}`).join("<br>")}<br><br>
+      Exact duplicates removed: ${d.data.exact_dedup.exact_duplicates_removed}; texts with conflicting labels dropped: ${d.data.exact_dedup.conflicting_label_texts}; near-duplicate rows dropped to prevent cross-split leakage: ${d.data.splits.rows_dropped_for_cross_split_near_dups}; texts / groups in more than one split after the audit: ${d.data.audit.texts_in_multiple_splits} / ${d.data.audit.groups_in_multiple_splits}.</div></div>
   </div>`;
 }
 </script>

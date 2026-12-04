@@ -11,3 +11,13 @@ data/processed/splits/*/generic.csv
 # stale duplicate checkout left by the original environment
 medguard2/
 data/medvh/
+# credentials
+.env
+.env.*
+!.env.example
+# text-safety raw data, processed texts (harmful prompts are not redistributed), fine-tuned weights
+data/text_safety/raw/
+data/text_safety/processed/text_dataset.csv
+artifacts/text_safety/deberta_ft/
+results/text_train.log
+results/comparison/raw_responses/

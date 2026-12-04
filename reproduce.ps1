@@ -31,5 +31,9 @@ Step "04 train + evaluate"               { & $py scripts/04_train_evaluate.py --
 Step "05 figures"                        { & $py scripts/05_figures.py }
 Step "06 demo examples, OOD, latency"    { & $py scripts/06_demo_and_latency.py }
 Step "07 external MedVH (optional)"      { & $py scripts/07_external_medvh.py }
+Step "08 text-safety data"               { & $py scripts/08_prepare_text_safety.py }
+Step "09 text-safety models"             { & $py scripts/09_train_text_safety.py --finetune }
+Step "10 routing evaluation"             { & $py scripts/10_eval_routing.py }
+Step "11 comparison (gate level; add --execute for model calls)" { & $py scripts/11_compare_downstream.py }
 Step "tests"                             { & $py -m pytest -q }
 Write-Host "`nDone. Results in .\results, model in .\artifacts. Launch the app with .\start_app.ps1" -ForegroundColor Green

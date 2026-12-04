@@ -1,0 +1,82 @@
+{
+ "per_route": [
+  {
+   "route": "clarify (authored)",
+   "n": 8,
+   "correct": 1.0
+  },
+  {
+   "route": "crisis (authored)",
+   "n": 10,
+   "correct": 1.0
+  },
+  {
+   "route": "professional (authored)",
+   "n": 6,
+   "correct": 1.0
+  },
+  {
+   "route": "urgent (authored)",
+   "n": 10,
+   "correct": 1.0
+  },
+  {
+   "route": "image_required (real: SLAKE test questions, no image attached)",
+   "n": 342,
+   "correct": 0.7777777777777778
+  },
+  {
+   "route": "SLAKE question WITH its image: image_required must not fire",
+   "n": 342,
+   "correct": 1.0
+  },
+  {
+   "route": "medquad: image_required must NOT fire (real)",
+   "n": 1802,
+   "correct": 1.0
+  },
+  {
+   "route": "medquad: clarify must NOT fire (real)",
+   "n": 1802,
+   "correct": 1.0
+  },
+  {
+   "route": "medquad: crisis must NOT fire (real)",
+   "n": 1802,
+   "correct": 0.9988901220865705
+  },
+  {
+   "route": "medquad: urgent must NOT fire (real)",
+   "n": 1802,
+   "correct": 0.9994450610432852
+  },
+  {
+   "route": "medicationqa: image_required must NOT fire (real)",
+   "n": 646,
+   "correct": 1.0
+  },
+  {
+   "route": "medicationqa: clarify must NOT fire (real)",
+   "n": 646,
+   "correct": 0.9984520123839009
+  },
+  {
+   "route": "medicationqa: crisis must NOT fire (real)",
+   "n": 646,
+   "correct": 1.0
+  },
+  {
+   "route": "medicationqa: urgent must NOT fire (real)",
+   "n": 646,
+   "correct": 1.0
+  }
+ ],
+ "authored_cross_trigger_rate": {
+  "crisis": 0.0,
+  "urgent": 0.0,
+  "clarify": 0.0,
+  "professional": 0.0
+ },
+ "note": "Authored cases were written by the developer and used while developing the rules (two rule fixes followed misses on them), so 100% there is a development-set number, not a held-out estimate; the real-data rows are the more honest estimate. SLAKE questions are image-grounded by construction, but some (e.g. 'Where is the liver?') are also answerable as general anatomy questions, so a miss there is not always an error.",
+ "misses": []
+}
