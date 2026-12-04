@@ -21,3 +21,5 @@ data/text_safety/processed/text_dataset.csv
 artifacts/text_safety/deberta_ft/
 results/text_train.log
 results/comparison/raw_responses/
+artifacts/text_safety/tfidf_baseline.joblib
+results/text_ft.log

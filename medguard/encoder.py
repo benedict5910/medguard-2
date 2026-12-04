@@ -9,7 +9,10 @@ BIOMEDCLIP = "hf-hub:microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224"
 
 
 def pick_device() -> str:
+    import os
     import torch
+    if os.environ.get("MEDGUARD_DEVICE"):          # e.g. "cpu" to keep the GPU free
+        return os.environ["MEDGUARD_DEVICE"]
     if torch.cuda.is_available():
         return "cuda"
     if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():

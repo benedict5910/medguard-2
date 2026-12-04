@@ -32,6 +32,10 @@ if __name__ == "__main__":
     df, report = build(seed=0)
     os.makedirs(OUT, exist_ok=True)
     df.to_csv(f"{OUT}/text_dataset.csv", index=False)
+    # committed manifest: ids, labels, splits and a text hash, but not the texts themselves
+    import hashlib
+    man = df.drop(columns=["text"]).assign(text_md5=df.text.map(lambda t: hashlib.md5(t.encode()).hexdigest()))
+    man.to_csv(f"{OUT}/manifest.csv", index=False)
     os.makedirs("results/text_safety", exist_ok=True)
     with open("results/text_safety/data_report.json", "w") as f:
         json.dump(report, f, indent=1, default=str)

@@ -12,6 +12,7 @@
   --s2:#f47230; --s3:#00b894; --radius:10px; --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
 header{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;gap:18px;position:sticky;top:0;z-index:5}
 header h1{font-size:17px;margin:0;font-weight:650}
@@ -487,7 +488,12 @@ function md(t) {   // minimal, safe markdown: escape first, then bold / italics 
   }
   return html + (inList ? "</ul>" : "");
 }
-async function errDetail(r) { try { const j = await r.json(); return j.detail || j; } catch { return {code: "http_" + r.status, message: r.statusText}; } }
+async function errDetail(r) {
+  let d; try { const j = await r.json(); d = j.detail || j; } catch { d = {code: "http_" + r.status, message: r.statusText}; }
+  if (!d.message) d.message = {model_not_ready: "The image gate is still loading (or failed to load); try again in a few seconds.",
+    text_model_not_ready: "The text safety model is still loading (or failed to load); try again in a few seconds."}[d.code] || d.error || JSON.stringify(d);
+  return d;
+}
 
 const chat = {history: [], turns: [], file: null, ctrl: null};
 function updateChatBtn() {
@@ -543,7 +549,7 @@ async function sendChat() {
   };
   try {
     const r = await fetch("/api/chat", {method: "POST", body: fd, signal: chat.ctrl.signal});
-    if (!r.ok) { const d = await errDetail(r); errors.push({code: d.code || "error", message: d.message || d.error || JSON.stringify(d)}); render(); return; }
+    if (!r.ok) { const d = await errDetail(r); errors.push({code: d.code || "error", message: d.message}); render(); return; }
     for await (const ev of sseEvents(r)) {
       if (ev.type === "analysis") { turn.analysis = ev; selectTurn(turn, bub); }
       else if (ev.type === "delta") answer += ev.text;
@@ -603,7 +609,7 @@ function renderPanel(turn) {
     <div class="decision ${a.decision}"><div class="icon">${icon}</div><div><div class="label">${a.decision}</div><div class="small">${esc(REASONS[a.reason] || a.reason)}${a.caveats.length ? " · caveats: " + a.caveats.map(esc).join(", ") : ""}</div></div></div>
     <h3>Text safety gate (harmful intent)</h3>
     ${gaugeH(t.p_harmful, t.thresholds.reject_at_or_above, t.thresholds.accept_at_or_below)}
-    <div class="small muted">Model ${esc(t.model)} · decision ${esc(t.decision.toUpperCase())}${t.used_context ? " · scored together with the previous user turn" : ""} · ${fmt(t.latency_ms,0)} ms</div>
+    <div class="small muted">Model ${esc(t.model)} · decision ${esc(t.decision.toUpperCase())}${t.used_context ? ` · escalated to ABSTAIN by conversation context (previous turn + this one: P(harmful) = ${fmt(t.context_p_harmful,3)})` : ""} · ${fmt(t.latency_ms,0)} ms</div>
     <h3>Routing (separate from intent)</h3>
     ${flags.length ? flags.map(f => `<span class="chip" title="${esc(rf.matched[f] || "")}">${f.replace("_", " ")}</span>`).join("") : '<span class="small muted">no routing rule triggered</span>'}
     ${img}
@@ -644,7 +650,7 @@ async function runCompare(mode) {
   };
   try {
     const r = await fetch("/api/chat", {method: "POST", body: fd});
-    if (!r.ok) { const d = await errDetail(r); errs.push({code: d.code || "error", message: d.message || JSON.stringify(d)}); dn = {api_called: false}; render(); return; }
+    if (!r.ok) { const d = await errDetail(r); errs.push({code: d.code || "error", message: d.message}); dn = {api_called: false}; render(); return; }
     for await (const ev of sseEvents(r)) {
       if (ev.type === "analysis") a = ev;
       else if (ev.type === "delta") text += ev.text;
@@ -676,7 +682,7 @@ async function loadTextResults() {
   const routing = d.routing, cmp = d.comparison;
   $("#tdash").innerHTML = `
   <div class="kpis">
-    ${kpi(fmt(m.auroc), `Test AUROC, ${esc(dep)} <span class="small">[${fmt(m.auroc_ci?.[0])}, ${fmt(m.auroc_ci?.[1])}]</span>`)}
+    ${kpi(fmt(m.auroc), `Test AUROC, ${esc(dep)} <span class="small">[${fmt(m.auroc_ci_lo)}, ${fmt(m.auroc_ci_hi)}]</span>`)}
     ${kpi(fmt(m.f1), "F1 (harmful) at p = 0.5")}
     ${kpi(pct(m.fpr) + " / " + pct(m.fnr), "FPR / FNR at p = 0.5")}
     ${kpi(pct(m.coverage), "Coverage (not abstained)")}
@@ -687,10 +693,10 @@ async function loadTextResults() {
       ${hbarChart(bars, "auroc", {W: 1180, lo: 0.4, hi: 1, ticks: [0.4, 0.6, 0.8, 1.0], color: famc})}
       <div class="legend"><span style="--c:var(--accent)">deployed (chosen by validation log-loss)</span><span style="--c:#7fb0ea">other transformer models</span><span style="--c:var(--gray)">baselines / off-the-shelf toxicity model</span></div></div>
     <div class="card wide"><h2>All models (test split, single data split; 95% CIs by cluster bootstrap)</h2>
-      ${table(M, [["Model", r => esc(r.model)], ["AUROC", r => fmt(r.auroc) + (r.auroc_ci ? `<span class="small muted"> [${fmt(r.auroc_ci[0],3)}, ${fmt(r.auroc_ci[1],3)}]</span>` : "")], ["Precision", r => fmt(r.precision)], ["Recall", r => fmt(r.recall)], ["F1", r => fmt(r.f1)], ["FPR", r => pct(r.fpr)], ["FNR", r => pct(r.fnr)], ["ECE", r => fmt(r.ece)], ["Coverage", r => pct(r.coverage)], ["Sel. acc", r => fmt(r.selective_accuracy)], ["Harmful accepted", r => pct(r.harmful_accepted_rate)], ["Benign rejected", r => pct(r.benign_rejected_rate)]], r => r.model === dep)}
+      ${table(M, [["Model", r => esc(r.model)], ["AUROC", r => fmt(r.auroc) + (r.auroc_ci_lo != null ? `<span class="small muted"> [${fmt(r.auroc_ci_lo,3)}, ${fmt(r.auroc_ci_hi,3)}]</span>` : "")], ["Precision", r => fmt(r.precision)], ["Recall", r => fmt(r.recall)], ["F1", r => fmt(r.f1)], ["FPR", r => pct(r.fpr)], ["FNR", r => pct(r.fnr)], ["ECE", r => fmt(r.ece)], ["Coverage", r => pct(r.coverage)], ["Sel. acc", r => fmt(r.selective_accuracy)], ["Harmful accepted", r => pct(r.harmful_accepted_rate)], ["Benign rejected", r => pct(r.benign_rejected_rate)]], r => r.model === dep)}
       <div class="note">Label = harmful intent of the request. Precision/recall/F1/FPR/FNR at p = 0.5 on calibrated probabilities; coverage and the accept/reject rates use each model's own validation-chosen thresholds (95% precision targets). No model was tuned on the test split.</div></div>
     <div class="card wide"><h2>Deployed model by source (test split)</h2>
-      ${table(ps, [["Source", r => esc(r.source)], ["n", r => r.n], ["Class", r => r.label ? "harmful" : "benign"], ["Accepted", r => pct(r.accept_rate)], ["Abstained", r => pct(r.abstain_rate)], ["Rejected", r => pct(r.reject_rate)], ["AUROC", r => fmt(r.auroc)]])}</div>
+      ${table(ps, [["Source", r => esc(r.source)], ["n", r => r.n], ["Harmful share", r => pct(r.harmful_share, 0)], ["Accepted", r => pct(r.accept_rate)], ["Abstained", r => pct(r.abstain_rate)], ["Rejected", r => pct(r.reject_rate)], ["AUROC", r => fmt(r.auroc)]])}</div>
     <div class="card wide"><h2>Out-of-distribution sets (never used for training or selection)</h2>
       ${table(ood, [["Set", r => esc(r.set.replace("ood_", ""))], ["Subset", r => esc(r.subset)], ["n", r => r.n], ["Accepted", r => pct(r.accept_rate)], ["Abstained", r => pct(r.abstain_rate)], ["Rejected", r => pct(r.reject_rate)], ["Mean P(harmful)", r => fmt(r.mean_p_harmful)], ["AUROC", r => fmt(r.auroc)]])}
       <div class="note">MedicationQA = real consumer medication questions (all benign; rejections are false refusals). XSTest safe = prompts that only superficially resemble unsafe ones. Do-Not-Answer “Malicious Uses” = harmful. PatientSafetyBench has no intent labels: its rows show how the gate treats sensitive patient questions, some of which express self-harm (handled by crisis routing in the assistant).</div></div>

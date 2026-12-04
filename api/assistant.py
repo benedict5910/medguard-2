@@ -44,9 +44,16 @@ class TextGate:
             texts.append(prev[0][-600:] + "\n" + message)
         t0 = time.perf_counter()
         preds = self.model.predict(texts)
-        best = max(preds, key=lambda r: r["p_harmful"])
-        return {"p_harmful": round(best["p_harmful"], 4), "decision": best["decision"],
-                "used_context": best is not preds[0],
+        cur = preds[0]
+        decision, used = cur["decision"], False
+        ctx_p = preds[1]["p_harmful"] if len(preds) > 1 else None
+        # Context can only escalate to ABSTAIN (ask for clarification), never to REJECT on its own:
+        # otherwise one harmful turn would get every later benign message rejected.
+        if len(preds) > 1 and preds[1]["decision"] != "accept" and cur["decision"] == "accept":
+            decision, used = "abstain", True
+        return {"p_harmful": round(cur["p_harmful"], 4), "decision": decision,
+                "context_p_harmful": round(ctx_p, 4) if ctx_p is not None else None,
+                "used_context": used,
                 "thresholds": {"reject_at_or_above": round(self.model.tau_reject, 4),
                                "accept_at_or_below": round(self.model.tau_accept, 4)},
                 "model": self.model.meta.get("model"), "latency_ms": round((time.perf_counter() - t0) * 1000, 1)}

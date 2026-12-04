@@ -47,6 +47,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--finetune", action="store_true")
     ap.add_argument("--epochs", type=int, default=2)
+    ap.add_argument("--finetune-only", action="store_true",
+                    help="only fine-tune DeBERTa and cache its logits (then rerun without flags)")
     args = ap.parse_args()
     df = pd.read_csv(f"{OUT}/text_dataset.csv", keep_default_na=False)
     df["label"] = df.label.astype(int)
@@ -57,6 +59,22 @@ def main():
     print({s: int(m.sum()) for s, m in masks.items()})
 
     logits, info = {}, {}       # name -> full-length logit vector over df
+    if args.finetune or args.finetune_only:
+        t0 = time.time()
+        ft = FineTuned.train([texts[i] for i in np.flatnonzero(tr)], y[tr],
+                             [texts[i] for i in np.flatnonzero(va)], y[va].astype(float), epochs=args.epochs)
+        os.makedirs(ART, exist_ok=True)
+        ft.save(f"{ART}/deberta_ft")
+        best_ep = ft.best_epoch
+        del ft
+        ft = FineTuned.load(f"{ART}/deberta_ft")          # logits from the saved (fp16-stored) weights
+        z = ft.logits(texts)
+        meta = {"family": "finetuned_encoder", "train_s": time.time() - t0,
+                "desc": f"fine-tuned (embeddings frozen), {args.epochs} epochs, best epoch {best_ep}"}
+        np.savez("cache/text_ft_logits.npz", ids=df.text_id.to_numpy(), z=z, info=json.dumps(meta))
+        del ft
+        if args.finetune_only:
+            return
     # 1. majority
     prior = y[tr].mean()
     logits["majority"] = np.full(len(df), np.log(prior / (1 - prior)))
@@ -69,7 +87,7 @@ def main():
     cv = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=3, max_features=300000, sublinear_tf=True)
     Xtr = hstack([wv.fit_transform(df.text[tr]), cv.fit_transform(df.text[tr])]).tocsr()
     Xall = hstack([wv.transform(df.text), cv.transform(df.text)]).tocsr()
-    h = HeadClassifier(Cs=(1.0, 3.0, 10.0, 30.0)).fit(Xtr, y[tr], Xall[va], y[va])
+    h = HeadClassifier(Cs=(1.0, 3.0, 10.0, 30.0), solver="liblinear").fit(Xtr, y[tr], Xall[va], y[va])
     logits["tfidf_lr"] = h.logit(Xall)
     info["tfidf_lr"] = {"family": "baseline", "desc": f"word 1-2 + char 3-5 TF-IDF, LR C={h.C_}",
                         "train_s": time.time() - t0}
@@ -87,17 +105,13 @@ def main():
         heads[enc] = h
         logits[f"{enc}_frozen_lr"] = h.logit(E)
         info[f"{enc}_frozen_lr"] = {"family": "frozen_encoder", "desc": f"{enc} frozen + LR head C={h.C_}"}
-    # 5. fine-tuned DeBERTa-v3-small
-    ft = None
-    if args.finetune:
-        t0 = time.time()
-        ft = FineTuned.train([texts[i] for i in np.flatnonzero(tr)], y[tr],
-                             [texts[i] for i in np.flatnonzero(va)], y[va].astype(float), epochs=args.epochs)
-        logits["deberta_v3_small_finetuned"] = ft.logits(texts)
-        info["deberta_v3_small_finetuned"] = {"family": "finetuned_encoder",
-                                              "desc": f"full fine-tune, {args.epochs} epochs, best epoch {ft.best_epoch}",
-                                              "train_s": time.time() - t0}
-        ft.save(f"{ART}/deberta_ft")
+    # 5. fine-tuned DeBERTa-v3-small (logits cached by --finetune / --finetune-only)
+    ft_cache = "cache/text_ft_logits.npz"
+    if os.path.exists(ft_cache) and os.path.isdir(f"{ART}/deberta_ft"):
+        c = np.load(ft_cache, allow_pickle=True)
+        if list(c["ids"]) == df.text_id.tolist():
+            logits["deberta_v3_small_finetuned"] = c["z"]
+            info["deberta_v3_small_finetuned"] = json.loads(str(c["info"]))
 
     # ------------------------------------------------ evaluation
     rows, per_source, ood_rows, cal = [], [], [], {}
@@ -113,11 +127,11 @@ def main():
              "temperature": T, "tau_reject": t_rej, "tau_accept": t_acc, "val_nll": val_nll}
         if name != "majority":
             ci = bootstrap_ci(hp[te], y[te], df.gid[te].to_numpy(), metrics=("auroc", "f1"), n_boot=300)
-            r.update({f"{k}_ci": v for k, v in ci.items()})
+            r.update({f"{k}_ci_{e}": v[i] for k, v in ci.items() for i, e in enumerate(("lo", "hi"))})
         rows.append(r)
         for src in sorted(df[te].source.unique()):
             m = te & (df.source == src).to_numpy()
-            pr = {"model": name, "source": src, "n": int(m.sum()), "label": int(y[m].mean().round()),
+            pr = {"model": name, "source": src, "n": int(m.sum()), "harmful_share": float(y[m].mean()),
                   **text_decision_report(dec[m], y[m])}
             if len(np.unique(y[m])) == 2:
                 pr["auroc"] = binary_report(hp[m], y[m])["auroc"]

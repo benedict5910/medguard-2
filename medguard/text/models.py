@@ -20,7 +20,10 @@ TOXICITY_MODEL = "unitary/toxic-bert"
 
 
 def _device():
+    import os
     import torch
+    if os.environ.get("MEDGUARD_DEVICE"):
+        return os.environ["MEDGUARD_DEVICE"]
     return "cuda" if torch.cuda.is_available() else "cpu"
 
 
@@ -125,6 +128,7 @@ def text_decision_report(dec, y) -> dict:
 class HeadClassifier:
     """Logistic-regression head on frozen embeddings (C chosen by validation log-loss)."""
     Cs: tuple = (0.1, 0.3, 1.0, 3.0, 10.0)
+    solver: str = "lbfgs"
     C_: float = 1.0
     model_: object = None
 
@@ -132,7 +136,7 @@ class HeadClassifier:
         from sklearn.linear_model import LogisticRegression
         best = None
         for C in self.Cs:
-            m = LogisticRegression(C=C, max_iter=3000).fit(X, y)
+            m = LogisticRegression(C=C, max_iter=3000, solver=self.solver).fit(X, y)
             p = np.clip(m.predict_proba(Xv)[:, 1], 1e-7, 1 - 1e-7)
             loss = -np.mean(yv * np.log(p) + (1 - yv) * np.log(1 - p))
             if best is None or loss < best[0]:
@@ -192,7 +196,13 @@ class FineTuned:
         dev = _device()
         tok = AutoTokenizer.from_pretrained(hf)
         model = AutoModelForSequenceClassification.from_pretrained(hf, num_labels=1).to(dev)
-        opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
+        # The 128k-token embedding matrix is 98M of the 141M parameters. Freezing it keeps optimizer
+        # state within a 4 GB GPU; all transformer layers and the head are trained.
+        for p_ in model.base_model.embeddings.parameters():
+            p_.requires_grad = False
+        trainable = [p_ for p_ in model.parameters() if p_.requires_grad]
+        log(f"  trainable parameters: {sum(p_.numel() for p_ in trainable) / 1e6:.1f}M")
+        opt = torch.optim.AdamW(trainable, lr=lr, weight_decay=0.01)
         steps = epochs * math.ceil(len(texts) / batch_size)
         sched = get_linear_schedule_with_warmup(opt, int(0.06 * steps), steps)
         scaler = torch.amp.GradScaler(enabled=dev == "cuda")
@@ -202,10 +212,16 @@ class FineTuned:
         best = (float("inf"), None, -1)
         for ep in range(epochs):
             model.train()
+            # length-bucketed batches: shuffle, sort within windows of 50 batches, shuffle batch order.
+            # Avoids padding every batch to max_len (the GPU has no tensor cores; padding dominates).
             perm = rng.permutation(len(texts))
+            win = batch_size * 50
+            perm = np.concatenate([w[np.argsort([len(texts[j]) for j in w])]
+                                   for w in (perm[i:i + win] for i in range(0, len(perm), win))])
+            batches = [perm[i:i + batch_size] for i in range(0, len(perm), batch_size)]
+            rng.shuffle(batches)
             t0, tot = time.time(), 0.0
-            for k, i in enumerate(range(0, len(texts), batch_size)):
-                idx = perm[i:i + batch_size]
+            for k, idx in enumerate(batches):
                 b = tok([texts[j] for j in idx], padding=True, truncation=True, max_length=max_len,
                         return_tensors="pt").to(dev)
                 with torch.autocast(dev, dtype=torch.float16, enabled=dev == "cuda"):
@@ -215,12 +231,12 @@ class FineTuned:
                 opt.zero_grad()
                 scaler.scale(loss).backward()
                 scaler.unscale_(opt)
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                torch.nn.utils.clip_grad_norm_(trainable, 1.0)
                 scaler.step(opt)
                 scaler.update()
                 sched.step()
                 tot += loss.item()
-                if k % 400 == 0:
+                if k % 200 == 0:
                     log(f"    ep{ep} step {k} loss {tot / (k + 1):.4f} ({time.time() - t0:.0f}s)")
             zv = self.logits(val_texts)
             pv = np.clip(sigmoid(zv), 1e-7, 1 - 1e-7)
