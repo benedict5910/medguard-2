@@ -102,7 +102,10 @@ class GeminiProvider(LLMProvider):
             if code in (401, 403):
                 raise ProviderError("auth_error", "The API key was rejected by the provider.", code)
             if code == 429:
-                raise ProviderError("rate_limited", "Provider rate limit or quota reached; try again later.", code)
+                daily = "per day" in msg.lower() or "perday" in msg.lower()
+                raise ProviderError("rate_limited", "Provider quota reached: " + (
+                    "the free-tier daily request limit is used up (resets at midnight Pacific time)." if daily
+                    else "too many requests per minute; wait a moment and retry."), code)
             if code == 404:
                 raise ProviderError("bad_request", f"Model {self.model!r} not found. Set MEDGUARD_LLM_MODEL.", code)
             if code == 400 and any(s in msg.lower() for s in ("safety", "prohibited", "blocklist", "jailbreak")):

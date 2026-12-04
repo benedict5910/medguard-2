@@ -26,3 +26,4 @@ results/text_ft.log
 results/comparison/smoke_run.log
 # regenerated deterministically by scripts/11_compare_downstream.py; contains dataset prompt texts
 results/comparison/eval_set_text.csv
+results/app_8001.log

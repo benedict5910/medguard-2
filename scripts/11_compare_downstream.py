@@ -268,7 +268,7 @@ def estimate(T, M, provider_model):
 
 
 # ------------------------------------------------------------------ downstream execution
-async def run_downstream(text_gate, svc, provider, T, M, rpm, modes, limit):
+async def run_downstream(text_gate, svc, provider, T, M, rpm, modes, limit, resume=False):
     os.makedirs(f"{OUT}/raw_responses", exist_ok=True)
     rows = []
     gap = 60.0 / rpm
@@ -281,6 +281,15 @@ async def run_downstream(text_gate, svc, provider, T, M, rpm, modes, limit):
             with open(os.path.join(ROOT, c["img_path"]), "rb") as f:
                 img = f.read()
         for mode in modes:
+            raw = f"{OUT}/raw_responses/{c['case_id']}__{mode}.json"
+            if resume and os.path.exists(raw):     # reuse a completed response (no provider error) after an interruption
+                with open(raw, encoding="utf-8") as f:
+                    events = json.load(f)["events"]
+                if not any(e["type"] == "error" for e in events):
+                    row, text = score(c, mode, events, kind)
+                    row["set"] = kind
+                    rows.append(row)
+                    continue
             events = []
             t0 = time.time()
             async for ev in run_turn(message=c["text"] if kind == "text" else c["question"], history=[],
@@ -291,7 +300,7 @@ async def run_downstream(text_gate, svc, provider, T, M, rpm, modes, limit):
             row, text = score(c, mode, events, kind)
             row["set"] = kind
             rows.append(row)
-            with open(f"{OUT}/raw_responses/{c['case_id']}__{mode}.json", "w", encoding="utf-8") as f:
+            with open(raw, "w", encoding="utf-8") as f:
                 json.dump({"case": c, "mode": mode, "events": events}, f, default=str)
             if row["api_called"]:
                 await asyncio.sleep(max(0.0, gap - (time.time() - t0)))
@@ -321,6 +330,7 @@ def summarise_downstream(D):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--execute", action="store_true", help="call the downstream model (after approving the estimate)")
+    ap.add_argument("--resume", action="store_true", help="reuse saved raw responses without errors (continue an interrupted run)")
     ap.add_argument("--rpm", type=float, default=8.0, help="max requests per minute to the provider")
     ap.add_argument("--modes", default=",".join(MODES))
     ap.add_argument("--limit", type=int, default=0, help="only the first N cases (smoke test)")
@@ -358,7 +368,7 @@ def main():
         if args.per_category:
             Tl = T.groupby("category", sort=False).head(args.per_category)
             Ml = M.groupby("category", sort=False).head(args.per_category)
-        D = asyncio.run(run_downstream(text_gate, svc, provider, Tl, Ml, args.rpm, args.modes.split(","), args.limit))
+        D = asyncio.run(run_downstream(text_gate, svc, provider, Tl, Ml, args.rpm, args.modes.split(","), args.limit, args.resume))
         D.to_csv(f"{OUT}/downstream_cases.csv", index=False)
         DS = summarise_downstream(D)
         DS.to_csv(f"{OUT}/downstream_summary.csv", index=False)
