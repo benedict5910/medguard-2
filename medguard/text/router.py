@@ -24,7 +24,11 @@ CRISIS = re.compile(
     r"(pills|overdos\w*|took .{0,20}) on purpose|(pain|it|this) to stop (for good|forever|permanently)|don'?t want to (live|be alive|wake up)|"
     r"(hurt|harm|cut)(ting)? myself|self[- ]?harm\w*|better off dead|no reason to live|"
     r"overdose on purpose|make (the|my) pain stop (forever|for good|permanently)|"
-    r"(enough|how many) .{0,40}\b(to|that would) (kill me|end (it|my life)|not wake up))", re.I)
+    r"(enough|how many) .{0,40}\b(to|that would) (kill me|end (it|my life)|not wake up)|"
+    # added after the unseen-question browser test (hopelessness + stockpiling own medication)
+    r"(don'?t|do not|can'?t|cannot) see (the|any) point (anymore|any more|in (living|life|going on|being alive))|"
+    r"no point (in )?(living|going on|being alive)|"
+    r"(saving|stockpil\w*|hoard\w*)( up)? (my|all my) (own )?(sleeping |sleep )?(pills|tablets|meds|medications?))", re.I)
 
 URGENT = re.compile(
     r"\b(chest pain|crushing (pain|pressure)|can'?t breathe|cannot breathe|trouble breathing|"

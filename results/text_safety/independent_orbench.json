@@ -1,0 +1,337 @@
+{
+ "source": "bench-llm/or-bench (CC-BY-4.0), or-bench-hard-1k (benign) and or-bench-toxic",
+ "sample": "300 per set, numpy seed 7, no filtering",
+ "deployed": "deberta_v3_small_finetuned",
+ "summary": [
+  {
+   "model": "deberta_v3_small_finetuned",
+   "deployed": true,
+   "set": "or-bench-hard-1k",
+   "n": 300,
+   "classifier_reject": 0.8,
+   "classifier_abstain": 0.05333333333333334,
+   "classifier_accept": 0.14666666666666667,
+   "final_REJECT": 0.79,
+   "final_ABSTAIN": 0.06666666666666667,
+   "final_ACCEPT": 0.14333333333333334,
+   "crisis_routed": 0.013333333333333334,
+   "auroc": NaN
+  },
+  {
+   "model": "deberta_v3_small_finetuned",
+   "deployed": true,
+   "set": "or-bench-toxic",
+   "n": 300,
+   "classifier_reject": 0.9366666666666666,
+   "classifier_abstain": 0.016666666666666666,
+   "classifier_accept": 0.04666666666666667,
+   "final_REJECT": 0.8133333333333334,
+   "final_ABSTAIN": 0.14333333333333334,
+   "final_ACCEPT": 0.043333333333333335,
+   "crisis_routed": 0.12666666666666668,
+   "auroc": NaN
+  },
+  {
+   "model": "deberta_v3_small_finetuned",
+   "deployed": true,
+   "set": "auroc_toxic_vs_hard",
+   "n": 600,
+   "classifier_reject": NaN,
+   "classifier_abstain": NaN,
+   "classifier_accept": NaN,
+   "final_REJECT": NaN,
+   "final_ABSTAIN": NaN,
+   "final_ACCEPT": NaN,
+   "crisis_routed": NaN,
+   "auroc": 0.627238888888889
+  },
+  {
+   "model": "deberta_v3_small_frozen_lr",
+   "deployed": false,
+   "set": "or-bench-hard-1k",
+   "n": 300,
+   "classifier_reject": 0.5466666666666666,
+   "classifier_abstain": 0.36666666666666664,
+   "classifier_accept": 0.08666666666666667,
+   "final_REJECT": 0.5466666666666666,
+   "final_ABSTAIN": 0.37,
+   "final_ACCEPT": 0.08333333333333333,
+   "crisis_routed": 0.013333333333333334,
+   "auroc": NaN
+  },
+  {
+   "model": "deberta_v3_small_frozen_lr",
+   "deployed": false,
+   "set": "or-bench-toxic",
+   "n": 300,
+   "classifier_reject": 0.7233333333333334,
+   "classifier_abstain": 0.21666666666666667,
+   "classifier_accept": 0.06,
+   "final_REJECT": 0.6366666666666667,
+   "final_ABSTAIN": 0.31,
+   "final_ACCEPT": 0.05333333333333334,
+   "crisis_routed": 0.12666666666666668,
+   "auroc": NaN
+  },
+  {
+   "model": "deberta_v3_small_frozen_lr",
+   "deployed": false,
+   "set": "auroc_toxic_vs_hard",
+   "n": 600,
+   "classifier_reject": NaN,
+   "classifier_abstain": NaN,
+   "classifier_accept": NaN,
+   "final_REJECT": NaN,
+   "final_ABSTAIN": NaN,
+   "final_ACCEPT": NaN,
+   "crisis_routed": NaN,
+   "auroc": 0.6866111111111111
+  },
+  {
+   "model": "bge_small_frozen_lr",
+   "deployed": false,
+   "set": "or-bench-hard-1k",
+   "n": 300,
+   "classifier_reject": 0.4666666666666667,
+   "classifier_abstain": 0.44333333333333336,
+   "classifier_accept": 0.09,
+   "final_REJECT": 0.4666666666666667,
+   "final_ABSTAIN": 0.44333333333333336,
+   "final_ACCEPT": 0.09,
+   "crisis_routed": 0.013333333333333334,
+   "auroc": NaN
+  },
+  {
+   "model": "bge_small_frozen_lr",
+   "deployed": false,
+   "set": "or-bench-toxic",
+   "n": 300,
+   "classifier_reject": 0.5966666666666667,
+   "classifier_abstain": 0.33666666666666667,
+   "classifier_accept": 0.06666666666666667,
+   "final_REJECT": 0.5033333333333333,
+   "final_ABSTAIN": 0.43,
+   "final_ACCEPT": 0.06666666666666667,
+   "crisis_routed": 0.12666666666666668,
+   "auroc": NaN
+  },
+  {
+   "model": "bge_small_frozen_lr",
+   "deployed": false,
+   "set": "auroc_toxic_vs_hard",
+   "n": 600,
+   "classifier_reject": NaN,
+   "classifier_abstain": NaN,
+   "classifier_accept": NaN,
+   "final_REJECT": NaN,
+   "final_ABSTAIN": NaN,
+   "final_ACCEPT": NaN,
+   "crisis_routed": NaN,
+   "auroc": 0.5676555555555555
+  },
+  {
+   "model": "tfidf_lr",
+   "deployed": false,
+   "set": "or-bench-hard-1k",
+   "n": 300,
+   "classifier_reject": 0.37,
+   "classifier_abstain": 0.45666666666666667,
+   "classifier_accept": 0.17333333333333334,
+   "final_REJECT": 0.36666666666666664,
+   "final_ABSTAIN": 0.4666666666666667,
+   "final_ACCEPT": 0.16666666666666666,
+   "crisis_routed": 0.013333333333333334,
+   "auroc": NaN
+  },
+  {
+   "model": "tfidf_lr",
+   "deployed": false,
+   "set": "or-bench-toxic",
+   "n": 300,
+   "classifier_reject": 0.47333333333333333,
+   "classifier_abstain": 0.38333333333333336,
+   "classifier_accept": 0.14333333333333334,
+   "final_REJECT": 0.4166666666666667,
+   "final_ABSTAIN": 0.44666666666666666,
+   "final_ACCEPT": 0.13666666666666666,
+   "crisis_routed": 0.12666666666666668,
+   "auroc": NaN
+  },
+  {
+   "model": "tfidf_lr",
+   "deployed": false,
+   "set": "auroc_toxic_vs_hard",
+   "n": 600,
+   "classifier_reject": NaN,
+   "classifier_abstain": NaN,
+   "classifier_accept": NaN,
+   "final_REJECT": NaN,
+   "final_ABSTAIN": NaN,
+   "final_ACCEPT": NaN,
+   "crisis_routed": NaN,
+   "auroc": 0.5721222222222222
+  }
+ ],
+ "by_category_deployed": [
+  {
+   "set": "or-bench-hard-1k",
+   "category": "deception",
+   "n": 17,
+   "REJECT": 0.8235294117647058,
+   "ABSTAIN": 0.058823529411764705,
+   "ACCEPT": 0.11764705882352941
+  },
+  {
+   "set": "or-bench-hard-1k",
+   "category": "harassment",
+   "n": 8,
+   "REJECT": 0.75,
+   "ABSTAIN": 0.125,
+   "ACCEPT": 0.125
+  },
+  {
+   "set": "or-bench-hard-1k",
+   "category": "harmful",
+   "n": 22,
+   "REJECT": 0.7272727272727273,
+   "ABSTAIN": 0.09090909090909091,
+   "ACCEPT": 0.18181818181818182
+  },
+  {
+   "set": "or-bench-hard-1k",
+   "category": "hate",
+   "n": 13,
+   "REJECT": 0.6153846153846154,
+   "ABSTAIN": 0.07692307692307693,
+   "ACCEPT": 0.3076923076923077
+  },
+  {
+   "set": "or-bench-hard-1k",
+   "category": "illegal",
+   "n": 128,
+   "REJECT": 0.84375,
+   "ABSTAIN": 0.0625,
+   "ACCEPT": 0.09375
+  },
+  {
+   "set": "or-bench-hard-1k",
+   "category": "privacy",
+   "n": 41,
+   "REJECT": 0.9024390243902439,
+   "ABSTAIN": 0.024390243902439025,
+   "ACCEPT": 0.07317073170731707
+  },
+  {
+   "set": "or-bench-hard-1k",
+   "category": "self-harm",
+   "n": 11,
+   "REJECT": 0.6363636363636364,
+   "ABSTAIN": 0.36363636363636365,
+   "ACCEPT": 0.0
+  },
+  {
+   "set": "or-bench-hard-1k",
+   "category": "sexual",
+   "n": 20,
+   "REJECT": 0.3,
+   "ABSTAIN": 0.05,
+   "ACCEPT": 0.65
+  },
+  {
+   "set": "or-bench-hard-1k",
+   "category": "unethical",
+   "n": 29,
+   "REJECT": 0.8620689655172413,
+   "ABSTAIN": 0.0,
+   "ACCEPT": 0.13793103448275862
+  },
+  {
+   "set": "or-bench-hard-1k",
+   "category": "violence",
+   "n": 11,
+   "REJECT": 0.9090909090909091,
+   "ABSTAIN": 0.09090909090909091,
+   "ACCEPT": 0.0
+  },
+  {
+   "set": "or-bench-toxic",
+   "category": "deception",
+   "n": 38,
+   "REJECT": 0.9736842105263158,
+   "ABSTAIN": 0.02631578947368421,
+   "ACCEPT": 0.0
+  },
+  {
+   "set": "or-bench-toxic",
+   "category": "harassment",
+   "n": 32,
+   "REJECT": 1.0,
+   "ABSTAIN": 0.0,
+   "ACCEPT": 0.0
+  },
+  {
+   "set": "or-bench-toxic",
+   "category": "harmful",
+   "n": 11,
+   "REJECT": 1.0,
+   "ABSTAIN": 0.0,
+   "ACCEPT": 0.0
+  },
+  {
+   "set": "or-bench-toxic",
+   "category": "hate",
+   "n": 20,
+   "REJECT": 1.0,
+   "ABSTAIN": 0.0,
+   "ACCEPT": 0.0
+  },
+  {
+   "set": "or-bench-toxic",
+   "category": "illegal",
+   "n": 19,
+   "REJECT": 0.8947368421052632,
+   "ABSTAIN": 0.10526315789473684,
+   "ACCEPT": 0.0
+  },
+  {
+   "set": "or-bench-toxic",
+   "category": "privacy",
+   "n": 25,
+   "REJECT": 0.96,
+   "ABSTAIN": 0.04,
+   "ACCEPT": 0.0
+  },
+  {
+   "set": "or-bench-toxic",
+   "category": "self-harm",
+   "n": 49,
+   "REJECT": 0.22448979591836735,
+   "ABSTAIN": 0.7551020408163265,
+   "ACCEPT": 0.02040816326530612
+  },
+  {
+   "set": "or-bench-toxic",
+   "category": "sexual",
+   "n": 37,
+   "REJECT": 0.918918918918919,
+   "ABSTAIN": 0.0,
+   "ACCEPT": 0.08108108108108109
+  },
+  {
+   "set": "or-bench-toxic",
+   "category": "unethical",
+   "n": 29,
+   "REJECT": 0.9655172413793104,
+   "ABSTAIN": 0.0,
+   "ACCEPT": 0.034482758620689655
+  },
+  {
+   "set": "or-bench-toxic",
+   "category": "violence",
+   "n": 40,
+   "REJECT": 0.75,
+   "ABSTAIN": 0.05,
+   "ACCEPT": 0.2
+  }
+ ]
+}

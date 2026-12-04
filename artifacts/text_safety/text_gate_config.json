@@ -1,19 +1,19 @@
 {
- "model": "deberta_v3_small_frozen_lr",
- "T": 0.7015016514540227,
- "tau_reject": 0.7735147726810581,
- "tau_accept": 0.2728280613775272,
+ "model": "deberta_v3_small_finetuned",
+ "T": 1.5148516460985166,
+ "tau_reject": 0.6168219244713331,
+ "tau_accept": 0.3850081225292444,
  "meta": {
-  "selected_by": "lowest validation NLL among learned encoders",
-  "model": "deberta_v3_small_frozen_lr",
+  "model": "deberta_v3_small_finetuned",
   "target_precision": 0.95,
   "trained": "2026-12-04",
+  "selected_by": "lowest worst-source validation log-loss among learned models",
   "test_metrics": {
-   "auroc": 0.9778359717038558,
-   "f1": 0.9098160868601817,
-   "fpr": 0.059782608695652176,
-   "fnr": 0.09678838539375274,
-   "coverage": 0.8922421773745602
+   "auroc": 0.9912368508106393,
+   "f1": 0.9438742083424329,
+   "fpr": 0.04635549872122762,
+   "fnr": 0.04927408710954685,
+   "coverage": 0.9777818922421774
   }
  }
 }

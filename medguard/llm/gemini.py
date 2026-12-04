@@ -109,7 +109,8 @@ class GeminiProvider(LLMProvider):
                 yield StreamEvent("blocked", info={"reason": msg[:200], "stage": "prompt"})
                 return
             if code is not None and code >= 500:
-                raise ProviderError("provider_unavailable", "The provider returned a server error.", code)
+                raise ProviderError("provider_unavailable",
+                                    f"The provider returned a server error ({code}): {msg[:200]}", code)
             raise ProviderError("bad_request", msg[:300], code)
         except ProviderError:
             raise

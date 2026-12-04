@@ -231,6 +231,7 @@ def text_results():
         "report": j("report.json"), "data": j("data_report.json"),
         "models": _csv("text_safety/models.csv"), "per_source": _csv("text_safety/per_source.csv"),
         "ood": _csv("text_safety/ood.csv"), "routing": j("routing_eval.json"),
+        "selection": _csv("text_safety/selection.csv"), "independent": j("independent_orbench.json"),
         "comparison": j("../comparison/summary.json")}))
 
 

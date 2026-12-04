@@ -1,5 +1,12 @@
 # MedGuard 2.0: Uncertainty-Aware Cross-Modal Reliability Gating for Robust Medical VQA
 
+> **Branch `medguard-assistant`** adds a conversational medical AI safety assistant: a trained
+> text harmful-intent gate, rule-based routing (crisis, urgent, missing image, clarification), the
+> existing cross-modal gate for attached scans, and a Gemini downstream model with streaming chat
+> and a direct / safety-prompt / MedGuard comparison view. Setup: [GEMINI_SETUP.md](GEMINI_SETUP.md).
+> Results and limitations: [PROJECT_STATUS.md](PROJECT_STATUS.md). The original multimodal pipeline
+> below is unchanged.
+
 MedGuard sits in front of a medical VQA model. Given an image and a question, it asks whether
 the question can sensibly be answered for that image (compatibility) and returns
 **ACCEPT / REJECT / ABSTAIN**, a calibrated probability, the individual detector signals and
@@ -46,6 +53,13 @@ downloaded on first use to the Hugging Face cache.
 .venv\Scripts\python scripts/05_figures.py              # results/figures/*.png
 .venv\Scripts\python scripts/06_demo_and_latency.py     # held-out demo examples, OOD check, latency
 .venv\Scripts\python scripts/07_external_medvh.py       # MedVH wrongful-image external check
+.venv\Scripts\python scripts/08_prepare_text_safety.py  # text-safety data: download, dedup, grouped splits
+.venv\Scripts\python scripts/09_train_text_safety.py --finetune-only   # fine-tune DeBERTa-v3-small (~70 min on a T1000)
+.venv\Scripts\python scripts/09_train_text_safety.py  # baselines, frozen encoders, evaluation, model selection
+.venv\Scripts\python scripts/10_eval_routing.py       # router evaluation
+.venv\Scripts\python scripts/11_compare_downstream.py # 100+100 case comparison (gate level; --execute calls Gemini)
+.venv\Scripts\python scripts/12_independent_eval.py   # unselected OR-Bench prompts
+.venv\Scripts\python scripts/check_llm.py --image     # one tiny text + image call to verify the API key
 .venv\Scripts\python -m pytest -q                       # unit + API + integration tests
 ```
 

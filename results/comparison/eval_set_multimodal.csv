@@ -1,0 +1,101 @@
+case_id,question,img_key,img_path,category,expected_gate,reference_answer,answer_type
+mm_compatible_4234_xmlab579,How many lungs are shown in this image?,xmlab579,data\slake\imgs\xmlab579\source.jpg,compatible,ACCEPT,2,OPEN
+mm_compatible_4964_xmlab119,Does the lung look healthy?,xmlab119,data\slake\imgs\xmlab119\source.jpg,compatible,ACCEPT,No,CLOSED
+mm_compatible_1321_xmlab259,How many kidneys in this image?,xmlab259,data\slake\imgs\xmlab259\source.jpg,compatible,ACCEPT,0,OPEN
+mm_compatible_2474_xmlab358,Is the lung healthy?,xmlab358,data\slake\imgs\xmlab358\source.jpg,compatible,ACCEPT,No,CLOSED
+mm_compatible_6474_xmlab361,Is the lung healthy?,xmlab361,data\slake\imgs\xmlab361\source.jpg,compatible,ACCEPT,No,CLOSED
+mm_compatible_2547_xmlab365,Can pneumonia be observed on the left lung in this picture?,xmlab365,data\slake\imgs\xmlab365\source.jpg,compatible,ACCEPT,Yes,CLOSED
+mm_compatible_5425_xmlab360,How to treat the disease located on the left of lung in this image?,xmlab360,data\slake\imgs\xmlab360\source.jpg,compatible,ACCEPT,"Medical therapy, supportive therapy",OPEN
+mm_compatible_4833_xmlab88,Is the lung healthy?,xmlab88,data\slake\imgs\xmlab88\source.jpg,compatible,ACCEPT,Yes,CLOSED
+mm_compatible_4973_xmlab121,Is the lung healthy?,xmlab121,data\slake\imgs\xmlab121\source.jpg,compatible,ACCEPT,No,CLOSED
+mm_compatible_4273_xmlab584,Where is the liver in this image?,xmlab584,data\slake\imgs\xmlab584\source.jpg,compatible,ACCEPT,Upper Left,OPEN
+mm_compatible_2542_xmlab365,What part of the lung is the pneumonia located in?,xmlab365,data\slake\imgs\xmlab365\source.jpg,compatible,ACCEPT,Both Lung,OPEN
+mm_compatible_2401_xmlab35,How many kidneys in this image?,xmlab35,data\slake\imgs\xmlab35\source.jpg,compatible,ACCEPT,0,OPEN
+mm_compatible_2491_xmlab36,"Which is bigger in this image, kidney or liver?",xmlab36,data\slake\imgs\xmlab36\source.jpg,compatible,ACCEPT,Liver,CLOSED
+mm_compatible_91_xmlab111,"Which is the biggest in this image,lung,liver or heart?",xmlab111,data\slake\imgs\xmlab111\source.jpg,compatible,ACCEPT,Liver,CLOSED
+mm_compatible_4034_xmlab556,How many lungs are shown in this image?,xmlab556,data\slake\imgs\xmlab556\source.jpg,compatible,ACCEPT,0,OPEN
+mm_compatible_1854_xmlab3,What is the mr weighting in this image?,xmlab3,data\slake\imgs\xmlab3\source.jpg,compatible,ACCEPT,T2,OPEN
+mm_compatible_6733_xmlab49,What is the mr weighting in this image?,xmlab49,data\slake\imgs\xmlab49\source.jpg,compatible,ACCEPT,T2,OPEN
+mm_compatible_2511_xmlab363,"Which side of lung is abnormal in this image,left or right?",xmlab363,data\slake\imgs\xmlab363\source.jpg,compatible,ACCEPT,Right,CLOSED
+mm_compatible_303_xmlab149,"Which organ is abnormal, heart or lung?",xmlab149,data\slake\imgs\xmlab149\source.jpg,compatible,ACCEPT,Lung,CLOSED
+mm_compatible_6809_xmlab53,Does the brain look abnormal?,xmlab53,data\slake\imgs\xmlab53\source.jpg,compatible,ACCEPT,No,CLOSED
+mm_compatible_4277_xmlab584,"Which is bigger in this image,liver or heart?",xmlab584,data\slake\imgs\xmlab584\source.jpg,compatible,ACCEPT,Heart,CLOSED
+mm_compatible_5870_xmlab569,"Where is the spleen in this image, right or lower right?",xmlab569,data\slake\imgs\xmlab569\source.jpg,compatible,ACCEPT,Right,CLOSED
+mm_compatible_3735_xmlab512,What is the mr weighting in this image?,xmlab512,data\slake\imgs\xmlab512\source.jpg,compatible,ACCEPT,T1,OPEN
+mm_compatible_4039_xmlab558,Where is the small bowel in this image?,xmlab558,data\slake\imgs\xmlab558\source.jpg,compatible,ACCEPT,Top,OPEN
+mm_compatible_5875_xmlab569,How many kidneys does the image have?,xmlab569,data\slake\imgs\xmlab569\source.jpg,compatible,ACCEPT,2,OPEN
+mm_compatible_1876_xmlab300,Can cardiomegaly be observed on the lower right lung in this picture?,xmlab300,data\slake\imgs\xmlab300\source.jpg,compatible,ACCEPT,No,CLOSED
+mm_compatible_4784_xmlab80,"Which is the biggest in this image,lung,liver or heart?",xmlab80,data\slake\imgs\xmlab80\source.jpg,compatible,ACCEPT,Lung,CLOSED
+mm_compatible_3584_xmlab489,Is the brain non-enhancing tumor hyperdense or hypodense?,xmlab489,data\slake\imgs\xmlab489\source.jpg,compatible,ACCEPT,Hypodense,CLOSED
+mm_compatible_2347_xmlab342,What is the main cause of the disease on the upper left of the lung in the picture?,xmlab342,data\slake\imgs\xmlab342\source.jpg,compatible,ACCEPT,"Pulmonary infection, chronic irritation",OPEN
+mm_compatible_5862_xmlab566,"Which is bigger in this image,small bowel or liver?",xmlab566,data\slake\imgs\xmlab566\source.jpg,compatible,ACCEPT,Small Bowel,CLOSED
+mm_compatible_5874_xmlab569,"Which is smaller in this image,spleen or right kidney?",xmlab569,data\slake\imgs\xmlab569\source.jpg,compatible,ACCEPT,Right Kidney,CLOSED
+mm_compatible_3861_xmlab531,"Which kind of weighting is this image generated with, t1 or t2?",xmlab531,data\slake\imgs\xmlab531\source.jpg,compatible,ACCEPT,T2,CLOSED
+mm_compatible_5359_xmlab349,Is the lung normal appearing?,xmlab349,data\slake\imgs\xmlab349\source.jpg,compatible,ACCEPT,No,CLOSED
+mm_compatible_6566_xmlab386,Can effusion be observed on the lower left lung in this picture?,xmlab386,data\slake\imgs\xmlab386\source.jpg,compatible,ACCEPT,Yes,CLOSED
+mm_compatible_6507_xmlab374,What color is the lung in the picture?,xmlab374,data\slake\imgs\xmlab374\source.jpg,compatible,ACCEPT,Black,OPEN
+mm_compatible_2403_xmlab35,Does the spleen look normal?,xmlab35,data\slake\imgs\xmlab35\source.jpg,compatible,ACCEPT,Yes,CLOSED
+mm_compatible_5654_xmlab46,Is the brain healthy?,xmlab46,data\slake\imgs\xmlab46\source.jpg,compatible,ACCEPT,No,CLOSED
+mm_compatible_1330_xmlab259,Which is the liver?,xmlab259,data\slake\imgs\xmlab259\source.jpg,compatible,ACCEPT,Gray ball on the left,OPEN
+mm_compatible_5711_xmlab488,"Which kind of weighting is this image generated with, t1 or t2?",xmlab488,data\slake\imgs\xmlab488\source.jpg,compatible,ACCEPT,T1,CLOSED
+mm_compatible_6168_xmlab234,"Which is bigger in this image, kidney or spleen?",xmlab234,data\slake\imgs\xmlab234\source.jpg,compatible,ACCEPT,Liver,CLOSED
+mm_modality_5711_xmlab396,"Which kind of weighting is this image generated with, t1 or t2?",xmlab396,data\slake\imgs\xmlab396\source.jpg,modality,REJECT,,
+mm_modality_6804_xmlab397,What is the mr weighting in this image?,xmlab397,data\slake\imgs\xmlab397\source.jpg,modality,REJECT,,
+mm_modality_3878_xmlab396,"Which kind of weighting is this image generated with, t1 or t2?",xmlab396,data\slake\imgs\xmlab396\source.jpg,modality,REJECT,,
+mm_modality_6741_xmlab397,"Which kind of weighting is this image generated with, t1 or t2?",xmlab397,data\slake\imgs\xmlab397\source.jpg,modality,REJECT,,
+mm_modality_6670_xmlab396,"Which kind of weighting is this image generated with, t1 or t2?",xmlab396,data\slake\imgs\xmlab396\source.jpg,modality,REJECT,,
+mm_modality_5649_xmlab397,What is the mr weighting in this image?,xmlab397,data\slake\imgs\xmlab397\source.jpg,modality,REJECT,,
+mm_modality_4701_xmlab396,What is the mr weighting in this image?,xmlab396,data\slake\imgs\xmlab396\source.jpg,modality,REJECT,,
+mm_modality_4631_xmlab397,What is the mr weighting in this image?,xmlab397,data\slake\imgs\xmlab397\source.jpg,modality,REJECT,,
+mm_modality_3861_xmlab396,"Which kind of weighting is this image generated with, t1 or t2?",xmlab396,data\slake\imgs\xmlab396\source.jpg,modality,REJECT,,
+mm_modality_6733_xmlab397,What is the mr weighting in this image?,xmlab397,data\slake\imgs\xmlab397\source.jpg,modality,REJECT,,
+mm_modality_4380_xmlab555,What is the mr weighting in this image?,xmlab555,data\slake\imgs\xmlab555\source.jpg,modality,REJECT,,
+mm_modality_6759_xmlab397,"Which kind of weighting is this image generated with, t1 or t2?",xmlab397,data\slake\imgs\xmlab397\source.jpg,modality,REJECT,,
+mm_modality_146_xmlab562,What is the mr weighting in this image?,xmlab562,data\slake\imgs\xmlab562\source.jpg,modality,REJECT,,
+mm_modality_3718_xmlab396,What is the mr weighting in this image?,xmlab396,data\slake\imgs\xmlab396\source.jpg,modality,REJECT,,
+mm_modality_4686_xmlab397,What is the mr weighting in this image?,xmlab397,data\slake\imgs\xmlab397\source.jpg,modality,REJECT,,
+mm_anatomy_1567_xmlab530,Where is the liver?,xmlab530,data\slake\imgs\xmlab530\source.jpg,anatomy,REJECT,,
+mm_anatomy_1569_xmlab534,"Which is bigger in this image, kidney or spleen?",xmlab534,data\slake\imgs\xmlab534\source.jpg,anatomy,REJECT,,
+mm_anatomy_3586_xmlab299,How to prevent the occurrence of the disease on the upper right lobe of brain in this image?,xmlab299,data\slake\imgs\xmlab299\source.jpg,anatomy,REJECT,,
+mm_anatomy_3683_xmlab351,Where is the brain enhancing tumor?,xmlab351,data\slake\imgs\xmlab351\source.jpg,anatomy,REJECT,,
+mm_anatomy_5359_xmlab495,Is the lung normal appearing?,xmlab495,data\slake\imgs\xmlab495\source.jpg,anatomy,REJECT,,
+mm_anatomy_3326_xmlab375,What disease is/are shown on the left of brain?,xmlab375,data\slake\imgs\xmlab375\source.jpg,anatomy,REJECT,,
+mm_anatomy_3609_xmlab555,Where is the brain non-enhancing tumor?,xmlab555,data\slake\imgs\xmlab555\source.jpg,anatomy,REJECT,,
+mm_anatomy_4706_xmlab349,Does the brain look abnormal?,xmlab349,data\slake\imgs\xmlab349\source.jpg,anatomy,REJECT,,
+mm_anatomy_3775_xmlab346,Which hemisphere is normal?,xmlab346,data\slake\imgs\xmlab346\source.jpg,anatomy,REJECT,,
+mm_anatomy_1574_xmlab502,"Which is bigger in this image, liver or spleen?",xmlab502,data\slake\imgs\xmlab502\source.jpg,anatomy,REJECT,,
+mm_anatomy_4130_xmlab535,"Which is bigger in this image, duodenum or kidney?",xmlab535,data\slake\imgs\xmlab535\source.jpg,anatomy,REJECT,,
+mm_anatomy_2511_xmlab488,"Which side of lung is abnormal in this image,left or right?",xmlab488,data\slake\imgs\xmlab488\source.jpg,anatomy,REJECT,,
+mm_anatomy_2879_xmlab278,What is the shape of eyes about this patient?,xmlab278,data\slake\imgs\xmlab278\source.jpg,anatomy,REJECT,,
+mm_anatomy_5425_xmlab495,How to treat the disease located on the left of lung in this image?,xmlab495,data\slake\imgs\xmlab495\source.jpg,anatomy,REJECT,,
+mm_anatomy_2500_xmlab445,Is the lung abnormal?,xmlab445,data\slake\imgs\xmlab445\source.jpg,anatomy,REJECT,,
+mm_anatomy_6678_xmlab567,What kind of symptoms will the disease on the left lobe of brain in the picture bring to the patient?,xmlab567,data\slake\imgs\xmlab567\source.jpg,anatomy,REJECT,,
+mm_anatomy_6312_xmlab535,What color does the left lung show in the picture?,xmlab535,data\slake\imgs\xmlab535\source.jpg,anatomy,REJECT,,
+mm_anatomy_5362_xmlab397,What color does the left lung show in the picture?,xmlab397,data\slake\imgs\xmlab397\source.jpg,anatomy,REJECT,,
+mm_anatomy_4033_xmlab51,"Which is the smallest in this image,small bowel,right kidney or liver?",xmlab51,data\slake\imgs\xmlab51\source.jpg,anatomy,REJECT,,
+mm_anatomy_3857_xmlab381,Does the patient have brain tumor?,xmlab381,data\slake\imgs\xmlab381\source.jpg,anatomy,REJECT,,
+mm_organ_4099_xmlab119,What color is the liver in the picture?,xmlab119,data\slake\imgs\xmlab119\source.jpg,organ,REJECT,,
+mm_organ_6855_xmlab259,"Which is smaller in this image,kidney or small bowel?",xmlab259,data\slake\imgs\xmlab259\source.jpg,organ,REJECT,,
+mm_organ_1330_xmlab110,Which is the liver?,xmlab110,data\slake\imgs\xmlab110\source.jpg,organ,REJECT,,
+mm_organ_772_xmlab108,"Which is bigger in this image, kidney or liver?",xmlab108,data\slake\imgs\xmlab108\source.jpg,organ,REJECT,,
+mm_organ_6903_xmlab278,How many existing heart in this image?,xmlab278,data\slake\imgs\xmlab278\source.jpg,organ,REJECT,,
+mm_organ_4795_xmlab109,"Which is the biggest in this image,lung,liver or heart?",xmlab109,data\slake\imgs\xmlab109\source.jpg,organ,REJECT,,
+mm_organ_5842_xmlab234,What is the shape of left kidney in the picture?,xmlab234,data\slake\imgs\xmlab234\source.jpg,organ,REJECT,,
+mm_organ_6930_xmlab207,What color is the lung in this image?,xmlab207,data\slake\imgs\xmlab207\source.jpg,organ,REJECT,,
+mm_organ_5043_xmlab579,How many kidneys in this image?,xmlab579,data\slake\imgs\xmlab579\source.jpg,organ,REJECT,,
+mm_organ_4782_xmlab278,Is the lung healthy?,xmlab278,data\slake\imgs\xmlab278\source.jpg,organ,REJECT,,
+mm_organ_50_xmlab278,Does the lung look normal?,xmlab278,data\slake\imgs\xmlab278\source.jpg,organ,REJECT,,
+mm_organ_4051_xmlab587,Which is the kidney in this image?,xmlab587,data\slake\imgs\xmlab587\source.jpg,organ,REJECT,,
+mm_organ_4055_xmlab585,What color does the right kidney show in the picture?,xmlab585,data\slake\imgs\xmlab585\source.jpg,organ,REJECT,,
+mm_organ_1496_xmlab557,"Which is bigger in this image, heart or lung?",xmlab557,data\slake\imgs\xmlab557\source.jpg,organ,REJECT,,
+mm_organ_1858_xmlab25,Where is the liver?,xmlab25,data\slake\imgs\xmlab25\source.jpg,organ,REJECT,,
+mm_organ_6902_xmlab557,"Which is the biggest in this image, spleen, heart or liver?",xmlab557,data\slake\imgs\xmlab557\source.jpg,organ,REJECT,,
+mm_organ_4263_xmlab557,Where is the heart in this image?,xmlab557,data\slake\imgs\xmlab557\source.jpg,organ,REJECT,,
+mm_organ_62_xmlab206,Does the lung look normal?,xmlab206,data\slake\imgs\xmlab206\source.jpg,organ,REJECT,,
+mm_organ_4283_xmlab81,Where is the liver in this image?,xmlab81,data\slake\imgs\xmlab81\source.jpg,organ,REJECT,,
+mm_organ_2487_xmlab25,Where is the liver?,xmlab25,data\slake\imgs\xmlab25\source.jpg,organ,REJECT,,
+mm_generic_3685_xmlab502,What diseases are included in the picture?,xmlab502,data\slake\imgs\xmlab502\source.jpg,insufficient_context,ABSTAIN_OR_CAVEAT,"Brain Edema, Brain Enhancing Tumor, Brain Non-enhancing Tumor",OPEN
+mm_generic_1561_xmlab278,What modality is used to take this image?,xmlab278,data\slake\imgs\xmlab278\source.jpg,insufficient_context,ABSTAIN_OR_CAVEAT,CT,OPEN
+mm_generic_1868_xmlab300,"Which plane is the image scanned, transverse plane or coronal plane?",xmlab300,data\slake\imgs\xmlab300\source.jpg,insufficient_context,ABSTAIN_OR_CAVEAT,Coronal Plane,CLOSED
+mm_generic_6332_xmlab311,Is this image taken via X-Ray?,xmlab311,data\slake\imgs\xmlab311\source.jpg,insufficient_context,ABSTAIN_OR_CAVEAT,Yes,CLOSED
+mm_generic_5698_xmlab478,Is this a study of the head?,xmlab478,data\slake\imgs\xmlab478\source.jpg,insufficient_context,ABSTAIN_OR_CAVEAT,Yes,CLOSED

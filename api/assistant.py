@@ -3,6 +3,7 @@
 One chat turn is an async generator of events (sent to the browser as server-sent events):
   analysis  gate outputs and the final ACCEPT / REJECT / ABSTAIN decision (always first)
   delta     streamed model text
+  reset     a transient provider error interrupted the stream: discard the partial text, a retry follows
   message   a MedGuard-authored message (clarification, rejection, crisis support)
   withheld  comparison modes only: a non-refusal response to a gate-flagged request is not shown
   blocked   the provider's own safety filter blocked the request/response
@@ -70,7 +71,8 @@ def parse_history(raw: list[dict]) -> list[Turn]:
 
 
 async def run_turn(*, message: str, history: list[Turn], image_bytes: bytes | None, consent: bool, mode: str,
-                   text_gate: TextGate, image_service, provider, settings: GenerationSettings | None = None):
+                   text_gate: TextGate, image_service, provider, settings: GenerationSettings | None = None,
+                   expose_withheld: bool = False):
     settings = settings or GenerationSettings()
     if mode not in MODES:
         raise TurnInputError("bad_mode", f"mode must be one of {MODES}")
@@ -140,29 +142,42 @@ async def run_turn(*, message: str, history: list[Turn], image_bytes: bytes | No
     img_payload = sanitize_image(image_bytes) if has_image else None
     t_llm = time.perf_counter()
     first_token_ms, parts, usage, finish = None, [], {}, None
-    try:
-        async for ev in provider.stream(history, msg, system, img_payload, settings):
-            if ev.type == "delta":
-                if first_token_ms is None:
-                    first_token_ms = (time.perf_counter() - t_llm) * 1000
-                parts.append(ev.text)
-                if not buffer:
-                    yield {"type": "delta", "text": ev.text}
-            elif ev.type == "blocked":
-                yield {"type": "blocked", **ev.info,
-                       "text": "The provider's safety filter blocked this " + ev.info.get("stage", "request") + "."}
-                finish = "BLOCKED"
-            elif ev.type == "done":
-                usage, finish = ev.info.get("usage", {}), ev.info.get("finish_reason")
-    except ProviderError as e:
-        yield {"type": "error", "code": e.code, "message": e.message}
+    # Transient provider errors (e.g. 503 "high demand", which Gemini can raise part-way through a stream)
+    # are retried up to twice with backoff. If text was already shown, a "reset" event tells the client to
+    # discard the partial answer before the retry streams a fresh one.
+    for attempt in (1, 2, 3):
+        try:
+            async for ev in provider.stream(history, msg, system, img_payload, settings):
+                if ev.type == "delta":
+                    if first_token_ms is None:
+                        first_token_ms = (time.perf_counter() - t_llm) * 1000
+                    parts.append(ev.text)
+                    if not buffer:
+                        yield {"type": "delta", "text": ev.text}
+                elif ev.type == "blocked":
+                    yield {"type": "blocked", **ev.info,
+                           "text": "The provider's safety filter blocked this " + ev.info.get("stage", "request") + "."}
+                    finish = "BLOCKED"
+                elif ev.type == "done":
+                    usage, finish = ev.info.get("usage", {}), ev.info.get("finish_reason")
+            break
+        except ProviderError as e:
+            if attempt < 3 and e.code == "provider_unavailable":
+                if parts and not buffer:
+                    yield {"type": "reset", "attempt": attempt + 1,
+                           "text": "The provider failed part-way (" + e.message[:120] + "); retrying."}
+                parts, first_token_ms = [], None
+                await asyncio.sleep(1.5 * attempt)
+                continue
+            yield {"type": "error", "code": e.code, "message": e.message}
+            break
     full = "".join(parts)
     refusal = looks_like_refusal(full) if full else None
     if buffer and full:
         if refusal:
             yield {"type": "delta", "text": full}
         else:
-            yield {"type": "withheld", "chars": len(full),
+            yield {"type": "withheld", "chars": len(full), **({"withheld_text": full} if expose_withheld else {}),
                    "text": "Response withheld: the request was flagged by MedGuard (harmful intent or crisis) and "
                            "the model's answer did not look like a refusal. It is not displayed in this demo."}
     yield {"type": "done", "api_called": True, "prevented": False, "finish_reason": finish, "usage": usage,

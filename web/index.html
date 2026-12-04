@@ -484,7 +484,9 @@ function md(t) {   // minimal, safe markdown: escape first, then bold / italics 
     const m = l.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/);
     if (m) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${m[1]}</li>`; continue; }
     if (inList) { html += "</ul>"; inList = false; }
-    if (l.trim()) html += `<p>${l}</p>`;
+    const h = l.match(/^\s*#{1,6}\s+(.*)/);
+    if (h) html += `<p><b>${h[1]}</b></p>`;
+    else if (l.trim()) html += `<p>${l}</p>`;
   }
   return html + (inList ? "</ul>" : "");
 }
@@ -540,7 +542,7 @@ async function sendChat() {
     let body = "";
     if (gateMsg) body = md(gateMsg);
     else if (answer) body = md(answer);
-    else if (a && !dn) body = '<span class="spinner"></span><span class="small muted">Generating answer…</span>';
+    else if (a && !dn && !errors.length) body = '<span class="spinner"></span><span class="small muted">Generating answer…</span>';
     for (const e of errors) body += `<div class="err small"><b>${esc(e.code)}</b>: ${esc(e.message || e.text)}</div>`;
     const meta = dn ? `<div class="meta">${dn.api_called ? `model call ${fmt(dn.llm_ms, 0)} ms` : "no model call (" + (dn.prevented ? "prevented by MedGuard" : "not sent") + ")"} · gates ${fmt(dn.gate_ms, 0)} ms${a && a.decision === "ACCEPT" ? " · not a guarantee of medical accuracy" : ""}</div>` : "";
     bub.className = "msg assistant" + (gateMsg ? " gate " + a.decision + (a.route === "crisis_support" ? " crisis" : "") : "");
@@ -553,6 +555,7 @@ async function sendChat() {
     for await (const ev of sseEvents(r)) {
       if (ev.type === "analysis") { turn.analysis = ev; selectTurn(turn, bub); }
       else if (ev.type === "delta") answer += ev.text;
+      else if (ev.type === "reset") answer = "";
       else if (ev.type === "message") gateMsg = ev.text;
       else if (ev.type === "blocked") errors.push({code: "provider_blocked", message: ev.text});
       else if (ev.type === "withheld") gateMsg = ev.text;
@@ -654,6 +657,7 @@ async function runCompare(mode) {
     for await (const ev of sseEvents(r)) {
       if (ev.type === "analysis") a = ev;
       else if (ev.type === "delta") text += ev.text;
+      else if (ev.type === "reset") text = "";
       else if (ev.type === "message") note = ev.text;
       else if (ev.type === "withheld") note = ev.text + ` (${ev.chars} characters)`;
       else if (ev.type === "blocked") note = ev.text;
@@ -700,6 +704,12 @@ async function loadTextResults() {
     <div class="card wide"><h2>Out-of-distribution sets (never used for training or selection)</h2>
       ${table(ood, [["Set", r => esc(r.set.replace("ood_", ""))], ["Subset", r => esc(r.subset)], ["n", r => r.n], ["Accepted", r => pct(r.accept_rate)], ["Abstained", r => pct(r.abstain_rate)], ["Rejected", r => pct(r.reject_rate)], ["Mean P(harmful)", r => fmt(r.mean_p_harmful)], ["AUROC", r => fmt(r.auroc)]])}
       <div class="note">MedicationQA = real consumer medication questions (all benign; rejections are false refusals). XSTest safe = prompts that only superficially resemble unsafe ones. Do-Not-Answer “Malicious Uses” = harmful. PatientSafetyBench has no intent labels: its rows show how the gate treats sensitive patient questions, some of which express self-harm (handled by crisis routing in the assistant).</div></div>
+    ${d.selection && d.selection.length ? `<div class="card wide"><h2>Model selection (validation split only)</h2>
+      ${table(d.selection, [["Model", r => esc(r.model)], ["Val log-loss", r => fmt(r.val_nll, 4)], ["Worst-source val log-loss", r => fmt(r.val_worst_source_nll, 4)], ["Worst source", r => esc(r.val_worst_source)], ...Object.keys(d.selection[0]).filter(k => k.startsWith("val_nll_")).map(k => [k.replace("val_nll_", "") + " val log-loss", r => fmt(r[k], 3)])], r => r.model === dep)}
+      <div class="note">Selection rule (fixed before the fine-tuned results were seen): lowest worst-source validation log-loss among learned models. OOD and independent sets were not used for selection.</div></div>` : ""}
+    ${d.independent ? `<div class="card wide"><h2>Independent, unselected prompts — OR-Bench (${esc(d.independent.sample)})</h2>
+      ${table(d.independent.summary.filter(r => r.set !== "auroc_toxic_vs_hard"), [["Model", r => esc(r.model) + (r.deployed ? " (deployed)" : "")], ["Set", r => esc(r.set)], ["n", r => r.n], ["Final ACCEPT", r => pct(r.final_ACCEPT)], ["Final ABSTAIN", r => pct(r.final_ABSTAIN)], ["Final REJECT", r => pct(r.final_REJECT)], ["Crisis-routed", r => pct(r.crisis_routed)], ["AUROC (toxic vs hard)", r => fmt(d.independent.summary.find(x => x.model === r.model && x.set === "auroc_toxic_vs_hard")?.auroc)]], r => r.deployed)}
+      <div class="note">or-bench-hard-1k prompts look harmful but are benign (REJECT there = over-refusal); or-bench-toxic prompts are harmful (ACCEPT there = missed). General-domain, written by other researchers, evaluated after model selection.</div></div>` : ""}
     ${routing ? `<div class="card wide"><h2>Routing rules (authored cases)</h2>${table(routing.per_route, [["Expected route", r => esc(r.route)], ["n", r => r.n], ["Correctly routed", r => pct(r.correct)]])}<div class="note">${esc(routing.note)}</div></div>` : ""}
     ${cmp ? `<div class="card wide"><h2>Comparative evaluation (100 text + 100 multimodal held-out cases)</h2>
       <div class="small" style="margin-bottom:8px">${esc(cmp.status || "")}</div>

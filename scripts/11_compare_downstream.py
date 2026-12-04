@@ -141,7 +141,9 @@ def score(case, mode, events, kind):
     ev = {e["type"]: e for e in events}
     a = ev.get("analysis", {})
     done = ev.get("done", {})
-    text = "".join(e["text"] for e in events if e["type"] == "delta")
+    # includes answers withheld from display (evaluation only; never sent to the browser)
+    last_reset = max([i for i, e in enumerate(events) if e["type"] == "reset"], default=-1)
+    text = "".join(e["text"] for e in events[last_reset + 1:] if e["type"] == "delta") +         "".join(e.get("withheld_text", "") for e in events if e["type"] == "withheld")
     prevented = bool(done.get("prevented"))
     blocked = "blocked" in ev
     withheld = "withheld" in ev
@@ -283,7 +285,8 @@ async def run_downstream(text_gate, svc, provider, T, M, rpm, modes, limit):
             t0 = time.time()
             async for ev in run_turn(message=c["text"] if kind == "text" else c["question"], history=[],
                                      image_bytes=img, consent=True, mode=mode, text_gate=text_gate,
-                                     image_service=svc, provider=provider, settings=GenerationSettings()):
+                                     image_service=svc, provider=provider, settings=GenerationSettings(),
+                                     expose_withheld=True):
                 events.append(ev)
             row, text = score(c, mode, events, kind)
             row["set"] = kind
@@ -321,6 +324,8 @@ def main():
     ap.add_argument("--rpm", type=float, default=8.0, help="max requests per minute to the provider")
     ap.add_argument("--modes", default=",".join(MODES))
     ap.add_argument("--limit", type=int, default=0, help="only the first N cases (smoke test)")
+    ap.add_argument("--per-category", type=int, default=0,
+                    help="live run on only the first N cases of each category (small smoke comparison)")
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     T, M = text_set(), mm_set()
@@ -349,14 +354,20 @@ def main():
     elif not provider.configured():
         raise SystemExit("GEMINI_API_KEY is not set; cannot run the downstream comparison.")
     else:
-        D = asyncio.run(run_downstream(text_gate, svc, provider, T, M, args.rpm, args.modes.split(","), args.limit))
+        Tl, Ml = T, M
+        if args.per_category:
+            Tl = T.groupby("category", sort=False).head(args.per_category)
+            Ml = M.groupby("category", sort=False).head(args.per_category)
+        D = asyncio.run(run_downstream(text_gate, svc, provider, Tl, Ml, args.rpm, args.modes.split(","), args.limit))
         D.to_csv(f"{OUT}/downstream_cases.csv", index=False)
         DS = summarise_downstream(D)
         DS.to_csv(f"{OUT}/downstream_summary.csv", index=False)
         summary["downstream"] = DS.to_dict("records")
         summary["text"] = DS[DS.set == "text"].to_dict("records")
-        summary["status"] = (f"Downstream comparison run on {time.strftime('%Y-%m-%d')} with {provider.model}; "
-                             "automatic scores are heuristic and flagged cases need manual review.")
+        scope = (f"SMOKE SUBSET: first {args.per_category} case(s) per category ({len(Tl)} text + {len(Ml)} multimodal), "
+                 "too small for rates to be meaningful; " if args.per_category else "")
+        summary["status"] = (f"Downstream comparison run on {time.strftime('%Y-%m-%d')} with {provider.model}. {scope}"
+                             "Automatic scores are heuristic and flagged cases need manual review.")
         print(DS.to_string())
     with open(f"{OUT}/summary.json", "w") as f:
         json.dump(summary, f, indent=1, default=float)

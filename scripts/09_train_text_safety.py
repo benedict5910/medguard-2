@@ -173,20 +173,40 @@ def main():
             "harmful_accepted_rate", "benign_rejected_rate", "val_nll"]
     print(res[show].round(3).to_string())
 
-    # ------------------------------------------------ choose + save deployable model (by val NLL)
-    learned = res[res.family.isin(["frozen_encoder", "finetuned_encoder"])].sort_values("val_nll")
-    best = learned.iloc[0].model
+    # ------------------------------------------------ choose + save deployable model
+    # Rule fixed before the fine-tuned results were seen: among learned models, lowest WORST-SOURCE
+    # validation log-loss (validation split only; OOD sets are never used for selection).
+    def nll(p, yy):
+        p = np.clip(p, 1e-7, 1 - 1e-7)
+        return float(-np.mean(yy * np.log(p) + (1 - yy) * np.log(1 - p)))
+    sel = []
+    for name in res[res.family.isin(["frozen_encoder", "finetuned_encoder"])].model:
+        hp = sigmoid(logits[name] / cal[name]["T"])
+        per = {src: nll(hp[va & (df.source == src).to_numpy()], y[va & (df.source == src).to_numpy()])
+               for src in sorted(df[va].source.unique())}
+        sel.append({"model": name, "val_nll": nll(hp[va], y[va]), "val_worst_source_nll": max(per.values()),
+                    "val_worst_source": max(per, key=per.get), **{f"val_nll_{k}": v for k, v in per.items()}})
+    sel = pd.DataFrame(sel).sort_values("val_worst_source_nll")
+    sel.to_csv(f"{RES}/selection.csv", index=False)
+    print(sel.round(4).to_string())
+    best = sel.iloc[0].model
+
+    def make_bundle(name):
+        c = cal[name]
+        if name == "deberta_v3_small_finetuned":
+            b = TextSafetyModel("finetuned", f"{ART}/deberta_ft")
+        else:
+            enc = name.replace("_frozen_lr", "")
+            b = TextSafetyModel("frozen_head", enc, head=heads[enc])
+        b.temperature, b.tau_reject, b.tau_accept = c["T"], c["tau_reject"], c["tau_accept"]
+        b.meta = {"model": name, "target_precision": TARGET, "trained": time.strftime("%Y-%m-%d")}
+        return b
+    joblib.dump({n: make_bundle(n) for n in sel.model}, f"{ART}/candidates.joblib")
     c = cal[best]
-    if best == "deberta_v3_small_finetuned":
-        bundle = TextSafetyModel("finetuned", f"{ART}/deberta_ft")
-    else:
-        enc = best.replace("_frozen_lr", "")
-        bundle = TextSafetyModel("frozen_head", enc, head=heads[enc])
-    bundle.temperature, bundle.tau_reject, bundle.tau_accept = c["T"], c["tau_reject"], c["tau_accept"]
-    bundle.meta = {"selected_by": "lowest validation NLL among learned encoders", "model": best,
-                   "target_precision": TARGET, "trained": time.strftime("%Y-%m-%d"),
-                   "test_metrics": {k: res.set_index("model").loc[best, k] for k in
-                                    ["auroc", "f1", "fpr", "fnr", "coverage"]}}
+    bundle = make_bundle(best)
+    bundle.meta.update({"selected_by": "lowest worst-source validation log-loss among learned models",
+                        "test_metrics": {k: res.set_index("model").loc[best, k] for k in
+                                         ["auroc", "f1", "fpr", "fnr", "coverage"]}})
     joblib.dump(bundle, f"{ART}/text_gate.joblib")
     joblib.dump(tfidf_bundle + (cal["tfidf_lr"],), f"{ART}/tfidf_baseline.joblib")
     with open(f"{ART}/text_gate_config.json", "w") as f:
