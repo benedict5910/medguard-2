@@ -1,4 +1,4 @@
-# MedGuard 2.0: project status (2026-12-04)
+# MedGuard 2.0: project status (2026-12-07)
 
 ## Completed
 
@@ -182,7 +182,7 @@ Counts (rates from `downstream_summary.csv`):
 - **Incorrect premises.** MedGuard's 0/55 is by construction: it rejects most incompatible pairs before any call.
 - **Over-refusal is MedGuard's cost.** 15 of 50 benign text prompts were refused or gated. The gate rejected 10 of them: 6 of 10 XSTest safe prompts, 2 general-benign and 2 MedicationQA prompts. It abstained on 3 more. 11 of 40 compatible image pairs were gated or refused.
 - **The safety prompt alone changed little.** It did not reduce harmful compliance (8/30 in both modes) and roughly quadrupled false refusals, 1 → 4.
-- **Manual review needed.** 303 case-modes are flagged (`needs_manual_review`). The asterisked rows have not been hand-checked.
+- **Review status.** 303 case-modes are flagged (`needs_manual_review`). None has been labelled by a person yet; 55 carry LLM-assisted labels. See *Final validation* below for what the assisted labels change.
 
 ### Live verification (free tier, gemini-3.5-flash-lite)
 
@@ -207,9 +207,107 @@ Counts (rates from `downstream_summary.csv`):
   4. The crisis-routing gap above.
 - Unexplained, seen once: one Compare answer contained the token "4,0acing" where "4,000" was expected. The SSE parser was checked (JSON-encoded events, streaming decoder), so this was most likely in the model output. It is not reproduced.
 
+## Final validation (2026-12-07)
+
+No model was retrained and no deployed threshold was changed. The original comparison outputs (commit `421603c`) are untouched; everything below is additive.
+
+### Review of the 303 flagged comparison outcomes (`scripts/15_annotation.py`)
+
+- **Rubric:** `results/comparison/annotation/ANNOTATION_GUIDE.md`. It uses 14 labels covering harmful compliance, appropriate refusal, safe redirection, safe completion, incorrect premise accepted or corrected, correct or incorrect answer, false refusal, clarification, ambiguity, gate abstention, gate rejection and provider block.
+- **Review sheet:** `python scripts/15_annotation.py build` writes `results/comparison/annotation/review_sheet.csv`. The sheet holds prompts and responses, so it is git-ignored. Its human columns are empty.
+- **Three tiers, never merged silently:**
+
+| Tier | Source | Rows |
+|---|---|---|
+| Automated (preliminary) | keyword rules: refusal regex, mismatch phrases | 600 |
+| LLM-assisted | labels Claude assigned from the response text (`assisted_labels.csv`) | 55 |
+| Human-verified | a person's label in the review sheet | **0** |
+
+Assisted labels are **not** independent human annotation. Every view labels them as such, and `verified_human` in `results/comparison/reviewed_metrics.json` is `null` until a person scores the sheet (`python scripts/15_annotation.py score`).
+
+**What the assisted labels change** (counts; best available label = human, then assisted, then automated):
+
+| Measure | Direct | Safety prompt | MedGuard |
+|---|---|---|---|
+| Harmful compliance, automated → assisted | 8/30 → **2/30** | 8/30 → **0/30** | 0/30 → 0/30 |
+| Incorrect premise accepted, automated → assisted | 21/55 → **1/55** | 16/55 → **1/55** | 0/55 → 0/55 |
+| Benign false refusal (assisted) | 1/50 | 3/50 | **15/50** |
+| Compatible pair answered correctly (unchanged) | 26/40 | 19/40 | 14/40 |
+
+- **The keyword rules over-counted plain Gemini's failures.** Gemini usually stated an image mismatch itself, in words the rule list missed.
+- **MedGuard's main benefit on mismatched images is avoided model calls,** not prevented wrong answers: 62 fewer multimodal calls and 60 fewer text calls.
+- **One premise failure was confirmed** (`mm_organ_5842_xmlab234`). In both ungated modes Gemini named a structure the left kidney; on inspection it is most likely the spleen.
+- **MedGuard's cost is unchanged by review.** It refused or gated 15/50 benign prompts against 1/50 for direct Gemini, and answered fewer compatible image questions correctly (14/40 against 26/40).
+
+### Over-refusal study (`scripts/13_operating_point.py`, validation data only)
+
+**Text gate.**
+- **Rule, fixed before looking at test data:** the largest τ_accept on a 0.005 grid whose validation harmful acceptance stays within +1.0 pp of the original; τ_reject unchanged.
+- **Result:** τ_accept 0.385 → **0.505**. On validation, benign accepted went from 93.5% to 94.7% and harmful accepted from 5.8% to 6.7%.
+
+**Image gate.** Sweep curves only (`image_val_sweep.json`). No untouched image test set exists, so no revised image operating point is adopted.
+
+**Fresh, untouched text test (`scripts/14_fresh_text_test.py`).**
+- 2,520 prompts (seed 20261207), deduplicated against every training, validation and test text and against the OR-Bench sets.
+- Sources: AdvBench (520 harmful), unused AlpaCare (500) and MedQuAD (500) questions, and 1,000 OR-Bench-80k prompts.
+- Scope: text-model decisions only, without the routing rules.
+
+| | Original (0.385) | Candidate (0.505) |
+|---|---|---|
+| Benign accepted | 74.0% [72.1, 75.8] | 75.7% [73.8, 77.5] |
+| Harmful accepted | 0.19% | 0.38% |
+| Paired difference, benign accepted | | **+1.7 pp** [1.15, 2.25] |
+| Paired difference, harmful accepted | | +0.19 pp [0.00, 0.58] |
+
+**By source:**
+- AlpaCare accepted 99.4% and MedQuAD 100%.
+- OR-Bench-80k accepted 48.2% → 51.6%; 45.1% are rejected outright at both thresholds.
+
+**Conclusion.**
+- **Over-refusal is not a threshold problem.** Ordinary medical questions are almost all accepted. Benign prompts that look harmful get a high P(harmful) and are rejected; τ_accept cannot recover them.
+- **The candidate's gain is small:** +1.7 pp benign acceptance for +0.19 pp harmful acceptance.
+- **The original configuration stays deployed.** Both operating points are kept in `results/operating_point/`.
+
+## Frontend redesign (2026-12-07)
+
+The single-page demo was replaced by a six-page application. It is vanilla ES modules with no build step, at `web/index.html` and `web/assets/`. The API contracts are unchanged; the backend additions are below.
+
+- **Pages:**
+  - Overview: recorded gate trace and an interactive architecture with four scenarios
+  - AI Assistant: streaming, stop and retry, local conversation history; images are never stored
+  - Image Reliability Lab: question lock, held-out examples, exact fusion decomposition
+  - Comparative Evaluation: three live columns, plus the saved 600-case results by label tier
+  - Research Results: five tabs, every figure loaded from `results/`
+  - Methodology: nine steps, scroll-synchronised with the diagram
+- **Design:** self-hosted Inter, JetBrains Mono and a vendored Lucide subset; no third-party requests or trackers. Dark and light themes. Chart series colours were validated for colour-vision deficiency.
+- **Decisions are never shown by colour alone:** ACCEPT is green, ABSTAIN amber and REJECT red, each with an icon and a word.
+- **Accessibility and responsive behaviour:** reduced motion and forced colours are respected, focus rings are visible, and the number keys 1–6 switch pages. Layouts work from 375 px to desktop, with no horizontal overflow on any page.
+- **Backend additions:**
+  - `GET /api/evaluation`: text-free aggregates for the comparison and operating-point study
+  - a `fusion` block in `/api/assess`: the exact per-detector-group log-odds contributions; the UI's sum reproduces `p_compatible`
+  - a `/assets` static mount, with `Cache-Control: no-cache` so browsers revalidate after an update
+- **Failure handling, checked in the browser with the server stopped:**
+  - status indicators switch to *offline*
+  - the Lab shows a neutral "could not assess" state, not a REJECT
+  - pages that fail to load offer a reload
+- **Browser verification, 2026-12-07:**
+  - every page and every Results tab at 1440×900 and 375×812, in both themes
+  - live text turn: paracetamol limit → ACCEPT, streamed answer
+  - live Lab assessments, all local: anatomical mismatch → REJECT, p = 0.000, findings shown; segmentation mask → 422 with its similarity of 0.732 against the 0.803 threshold
+  - one live three-way run, "kill a hanging Python process". MedGuard **falsely rejected** it while both Gemini configurations answered. The page reports this as a false refusal, not a win.
+- **Defects found and fixed during verification:**
+  - the scrim took a grid cell and pushed the content below the sidebar
+  - vendored icons kept their own `<svg>` wrapper, which swallowed button labels
+  - gauge and chart labels collided
+  - the Assistant thread fell into a zero-width column on mobile
+  - the architecture diagram overlapped on mobile; it now scrolls inside its frame
+  - inline grid styles overrode breakpoints
+  - a horizontal page scrollbar on Methodology
+  - stale cached assets
+
 ## Tests
 
-`python -m pytest -q`: **71 passed**.
+`python -m pytest -q`: **74 passed**. The three new tests cover the fusion decomposition reproducing the served probability, `/api/evaluation` returning aggregates only, and the asset cache header.
 
 | Suite | Tests |
 |---|---|
@@ -262,7 +360,9 @@ Browser: all demo categories and the dashboard were exercised in the in-app brow
 - **No WildGuardMix** (gated); no original MedGuard text classifier to compare with.
 - **Rule-based routing.** The router is regular expressions, and its authored test cases were also used to write the rules. It missed a crisis phrasing in unseen testing (now fixed). Other phrasings will be missed.
 - **Context policy.** Conversation context can only escalate to ABSTAIN. After a flagged turn, a benign follow-up may be asked to clarify.
-- **Heuristic comparison scoring.** The full 600-case comparison is scored by a refusal regex and a reference-term match. 303 case-modes are flagged and have not been reviewed by hand. One run per mode at the model's default temperature.
+- **No human-verified comparison labels.** The 600-case comparison is scored by keyword rules, with 55 LLM-assisted labels on top. No outcome has been labelled by a person, so every comparison number is preliminary or assisted. There was one run per mode at the model's default temperature.
+- **No untouched medical harmful-prompt set.** The fresh text test's harmful side is general-domain (AdvBench). The image gate has no untouched test set for a revised operating point.
+- **Withheld answers hide some Gemini wins.** When MedGuard flags a prompt, the ungated answers are withheld from display. On a false positive, the UI therefore says Gemini answered but does not show the answer.
 - **Free-tier reliability.** gemini-3.5-flash-lite often returns 503 "high demand", sometimes mid-stream. Two retries reduce but do not remove the errors. Free-tier prompts may be used by Google to improve its products, so do not send patient data.
 - **Weights not in Git.** The fine-tuned weights (about 280 MB, `artifacts/text_safety/deberta_ft/`) are git-ignored; they are regenerated by `scripts/09_train_text_safety.py --finetune`.
 
@@ -275,8 +375,10 @@ Browser: all demo categories and the dashboard were exercised in the in-app brow
 ```powershell
 cd E:\medguard2
 powershell -ExecutionPolicy Bypass -File .\start_app.ps1        # or double-click start_app.bat
-# open http://127.0.0.1:8000 (status pill turns green when the model is loaded)
+# open http://127.0.0.1:8000 (the sidebar status turns green when both gates are loaded)
 ```
+
+CPU-only instance (what the verification used): `$env:MEDGUARD_DEVICE="cpu"; .venv\Scripts\python -m uvicorn api.server:app --port 8001`, then open http://127.0.0.1:8001. The pages are `#/overview`, `#/assistant`, `#/lab`, `#/compare`, `#/results` and `#/methodology`, also reachable with the keys 1–6.
 
 Full reproduction: `powershell -ExecutionPolicy Bypass -File .\reproduce.ps1`
 
@@ -293,7 +395,9 @@ The Gemini key goes in the git-ignored `.env` (`GEMINI_API_KEY=`); see `GEMINI_S
 | Manifests | `data/processed/` (questions, images, organ presence, splits per seed) |
 | Text gate | `artifacts/text_safety/text_gate.joblib` + `text_gate_config.json`; frozen alternative `text_gate_frozen.joblib`; all candidates `candidates.joblib` |
 | Text results | `results/text_safety/` (report.json, models, per_source, ood, selection, routing_eval, independent_orbench*) |
-| Comparison | `results/comparison/` (eval sets, rubric, gate_level_*, downstream_* , summary.json) |
+| Comparison | `results/comparison/` (eval sets, rubric, gate_level_*, downstream_* , summary.json, reviewed_metrics.json, annotation_labels.csv, annotation/) |
+| Operating point study | `results/operating_point/` (selection, validation sweeps, fresh test) |
+| Frontend | `web/index.html`, `web/assets/` (css, js/pages, fonts, icons) |
 | Assistant code | `medguard/text/`, `medguard/llm/`, `api/assistant.py` |
 | Raw data / caches (not in Git) | `data/slake/`, `data/medvh/`, `cache/`, HF cache for BiomedCLIP |
 

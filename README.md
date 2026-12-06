@@ -6,6 +6,11 @@
 > and a direct / safety-prompt / MedGuard comparison view. Setup: [GEMINI_SETUP.md](GEMINI_SETUP.md).
 > Results and limitations: [PROJECT_STATUS.md](PROJECT_STATUS.md). The original multimodal pipeline
 > below is unchanged.
+>
+> The web app has six pages: Overview, AI Assistant, Image Reliability Lab, Comparative
+> Evaluation, Research Results and Methodology. Every number on them is loaded from `results/`.
+> Comparison outcomes are labelled *automated*, *LLM-assisted* or *human-verified*, and none is
+> human-verified yet.
 
 MedGuard sits in front of a medical VQA model. Given an image and a question, it asks whether
 the question can sensibly be answered for that image (compatibility) and returns
@@ -59,6 +64,9 @@ downloaded on first use to the Hugging Face cache.
 .venv\Scripts\python scripts/10_eval_routing.py       # router evaluation
 .venv\Scripts\python scripts/11_compare_downstream.py # 100+100 case comparison (gate level; --execute calls Gemini)
 .venv\Scripts\python scripts/12_independent_eval.py   # unselected OR-Bench prompts
+.venv\Scripts\python scripts/13_operating_point.py    # validation-only threshold sweeps and candidate selection
+.venv\Scripts\python scripts/14_fresh_text_test.py     # untouched text test of original vs candidate thresholds
+.venv\Scripts\python scripts/15_annotation.py build    # review sheet for flagged comparison outcomes (then: score)
 .venv\Scripts\python scripts/check_llm.py --image     # one tiny text + image call to verify the API key
 .venv\Scripts\python -m pytest -q                       # unit + API + integration tests
 ```
@@ -73,7 +81,7 @@ medguard/data/pairs.py           compatible / incompatible pair construction wit
 medguard/gate.py                 detectors A-C, OOF stacking, fusion, calibration, thresholds, OOD
 medguard/experiments.py          baselines, ablations, per-category metrics (one protocol)
 api/                             FastAPI service (real inference, readiness, error handling)
-web/index.html                   demo UI + results dashboard (reads saved results only)
+web/index.html, web/assets/      six-page app (vanilla ES modules, no build step, no third-party requests)
 ```
 
 Architecture notes: [ARCHITECTURE.md](ARCHITECTURE.md). Data: SLAKE (CC-BY-4.0); MedVH wrongful-image mirror (CC-BY-4.0).
