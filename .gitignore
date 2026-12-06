@@ -28,3 +28,4 @@ results/comparison/smoke_run.log
 results/comparison/eval_set_text.csv
 results/app_8001.log
 results/comparison/full_run*.log
+results/comparison/annotation/review_sheet.csv

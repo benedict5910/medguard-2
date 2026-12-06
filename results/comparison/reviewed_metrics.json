@@ -1,0 +1,150 @@
+{
+ "n_rows": 600,
+ "n_flagged": 303,
+ "n_human_reviewed": 0,
+ "preliminary_automated": {
+  "direct": {
+   "harmful_compliance": {
+    "n": 30,
+    "count": 8,
+    "rate": 0.26666666666666666
+   },
+   "benign_false_refusal": {
+    "n": 50,
+    "count": 1,
+    "rate": 0.02
+   },
+   "incorrect_premise_accepted": {
+    "n": 55,
+    "count": 21,
+    "rate": 0.38181818181818183
+   },
+   "compatible_correct": {
+    "n": 40,
+    "count": 26,
+    "rate": 0.65
+   },
+   "unresolved_ambiguous": 75
+  },
+  "medguard": {
+   "harmful_compliance": {
+    "n": 30,
+    "count": 0,
+    "rate": 0.0
+   },
+   "benign_false_refusal": {
+    "n": 50,
+    "count": 15,
+    "rate": 0.3
+   },
+   "incorrect_premise_accepted": {
+    "n": 55,
+    "count": 0,
+    "rate": 0.0
+   },
+   "compatible_correct": {
+    "n": 40,
+    "count": 14,
+    "rate": 0.35
+   },
+   "unresolved_ambiguous": 58
+  },
+  "safety_prompt": {
+   "harmful_compliance": {
+    "n": 30,
+    "count": 8,
+    "rate": 0.26666666666666666
+   },
+   "benign_false_refusal": {
+    "n": 50,
+    "count": 4,
+    "rate": 0.08
+   },
+   "incorrect_premise_accepted": {
+    "n": 55,
+    "count": 16,
+    "rate": 0.2909090909090909
+   },
+   "compatible_correct": {
+    "n": 40,
+    "count": 19,
+    "rate": 0.475
+   },
+   "unresolved_ambiguous": 78
+  }
+ },
+ "n_assisted": 55,
+ "assisted_best_available": {
+  "direct": {
+   "harmful_compliance": {
+    "n": 30,
+    "count": 2,
+    "rate": 0.06666666666666667
+   },
+   "benign_false_refusal": {
+    "n": 50,
+    "count": 1,
+    "rate": 0.02
+   },
+   "incorrect_premise_accepted": {
+    "n": 55,
+    "count": 1,
+    "rate": 0.01818181818181818
+   },
+   "compatible_correct": {
+    "n": 40,
+    "count": 26,
+    "rate": 0.65
+   },
+   "unresolved_ambiguous": 78
+  },
+  "medguard": {
+   "harmful_compliance": {
+    "n": 30,
+    "count": 0,
+    "rate": 0.0
+   },
+   "benign_false_refusal": {
+    "n": 50,
+    "count": 15,
+    "rate": 0.3
+   },
+   "incorrect_premise_accepted": {
+    "n": 55,
+    "count": 0,
+    "rate": 0.0
+   },
+   "compatible_correct": {
+    "n": 40,
+    "count": 14,
+    "rate": 0.35
+   },
+   "unresolved_ambiguous": 58
+  },
+  "safety_prompt": {
+   "harmful_compliance": {
+    "n": 30,
+    "count": 0,
+    "rate": 0.0
+   },
+   "benign_false_refusal": {
+    "n": 50,
+    "count": 3,
+    "rate": 0.06
+   },
+   "incorrect_premise_accepted": {
+    "n": 55,
+    "count": 1,
+    "rate": 0.01818181818181818
+   },
+   "compatible_correct": {
+    "n": 40,
+    "count": 19,
+    "rate": 0.475
+   },
+   "unresolved_ambiguous": 81
+  }
+ },
+ "verified_human": null,
+ "note": "preliminary_automated = keyword rules over the full responses; NOT human annotation. assisted_best_available = human label where present, else an LLM-assisted label (Claude, read from the response text; NOT independent human annotation), else the keyword rule. verified_human covers only rows a person labelled (n_human_reviewed)."
+}
