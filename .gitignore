@@ -4,8 +4,17 @@ __pycache__/
 *.pyc
 .pytest_cache/
 cache/
-# raw dataset (downloaded by scripts/01_prepare_slake.py)
-data/slake/
+# raw dataset (downloaded by scripts/01_prepare_slake.py); only the 7 held-out demo images
+# served by /api/examples are tracked (SLAKE, CC-BY-4.0)
+data/slake/**
+!data/slake/**/
+!data/slake/imgs/xmlab489/source.jpg
+!data/slake/imgs/xmlab396/source.jpg
+!data/slake/imgs/xmlab488/source.jpg
+!data/slake/imgs/xmlab278/source.jpg
+!data/slake/imgs/xmlab569/source.jpg
+!data/slake/imgs/xmlab351/source.jpg
+!data/slake/imgs/xmlab489/mask.png
 # reproducible, large
 data/processed/splits/*/generic.csv
 # stale duplicate checkout left by the original environment
