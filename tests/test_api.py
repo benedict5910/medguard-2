@@ -103,3 +103,37 @@ def test_nonfinite_output_is_an_error_not_a_success(client):
     client.encoder.i = np.full(512, np.nan, np.float32)
     r = client.post("/api/assess", files={"image": ("a.png", png())}, data={"question": "Where is the liver?"})
     assert r.status_code == 500 and r.json()["detail"]["code"] == "inference_failed"
+
+
+def test_fusion_decomposition_is_exact(client):
+    """The Lab's per-detector explanation must reproduce the served probability exactly."""
+    server.load_service(encoder=client.encoder)
+    j = client.post("/api/assess", files={"image": ("a.png", png())}, data={"question": client.row.question}).json()
+    f = j.get("fusion")
+    if server.STATE.service.gate.fusion != "lr":
+        assert f is None
+        return
+    assert f is not None
+    assert abs(f["intercept"] + sum(f["features"].values()) - f["raw_logit"]) < 1e-2
+    # The UI sums group totals, so every feature must belong to exactly one group.
+    assert abs(sum(f["groups"].values()) - sum(f["features"].values())) < 1e-2
+    p = 1 / (1 + np.exp(-f["calibrated_logit"]))
+    assert abs(p - j["p_compatible"]) < 1e-3
+
+
+def test_evaluation_endpoint_is_text_free(client):
+    r = client.get("/api/evaluation")
+    assert r.status_code == 200
+    j = r.json()
+    assert set(j) >= {"comparison", "operating_point"}
+    blob = r.text.lower()
+    # Aggregates only: prompts and model responses must never be served by this endpoint.
+    for k in ('"prompt"', '"response"', '"answer_text"'):
+        assert k not in blob
+
+
+def test_frontend_assets_revalidate(client):
+    for path in ("/", "/assets/css/app.css", "/assets/js/app.js"):
+        r = client.get(path)
+        assert r.status_code == 200, path
+        assert r.headers.get("cache-control") == "no-cache", path

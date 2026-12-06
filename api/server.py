@@ -292,6 +292,38 @@ def results():
     }))
 
 
+@app.get("/api/evaluation")
+def evaluation():
+    """Aggregate, text-free evaluation artefacts: three-way comparison, review status, operating point.
+    Never returns prompts or model responses (the review sheet with responses is not served)."""
+    def j(rel):
+        p = RESULTS / rel
+        return json.loads(p.read_text()) if p.exists() else None
+    return JSONResponse(_clean({
+        "comparison": {"summary": j("comparison/summary.json"), "downstream": _csv("comparison/downstream_summary.csv"),
+                       "gate_level": _csv("comparison/gate_level_summary.csv"),
+                       "reviewed": j("comparison/reviewed_metrics.json")},
+        "operating_point": {"selection": j("operating_point/selection.json"),
+                            "text_val": j("operating_point/text_val_sweep.json"),
+                            "image_val": j("operating_point/image_val_sweep.json"),
+                            "fresh_text": j("operating_point/fresh_text_test.json"),
+                            "fresh_text_by_source": _csv("operating_point/fresh_text_test_by_source.csv")},
+    }))
+
+
+@app.middleware("http")
+async def _revalidate_frontend(request, call_next):
+    # The frontend has no build step or hashed filenames, so ask browsers to
+    # revalidate (ETag) instead of serving a stale cached copy after an update.
+    response = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/assets/"):
+        response.headers.setdefault("Cache-Control", "no-cache")
+    return response
+
+
+if (ROOT / "web" / "assets").exists():
+    app.mount("/assets", StaticFiles(directory=ROOT / "web" / "assets"), name="assets")
+
 if (RESULTS / "figures").exists():
     app.mount("/figures", StaticFiles(directory=RESULTS / "figures"), name="figures")
 

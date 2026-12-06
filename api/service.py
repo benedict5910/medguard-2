@@ -95,6 +95,28 @@ class GateService:
         return image.convert("RGB")
 
     # ------------------------------------------------------------------ inference
+    def _fusion_contributions(self, F) -> dict | None:
+        """Exact additive decomposition of the fusion logit for the deployed logistic-regression fusion:
+        raw_logit = intercept + sum_i coef_i * (x_i - mean_i) / scale_i; calibrated logit = raw_logit / T.
+        Returns None for a non-linear fusion (no exact decomposition)."""
+        g = self.gate
+        if getattr(g, "fusion", None) != "lr":
+            return None
+        try:
+            from medguard.gate import FEATURE_GROUPS
+            scaler, lr = g.fusion_model_[0], g.fusion_model_[-1]
+            x = F[g.features].to_numpy()[0]
+            terms = (x - scaler.mean_) / scaler.scale_ * lr.coef_[0]
+            feats = {n: round(float(v), 4) for n, v in zip(g.features, terms)}
+            groups = {k: round(float(sum(feats.get(n, 0.0) for n in v)), 4) for k, v in FEATURE_GROUPS.items()}
+            raw = float(lr.intercept_[0] + terms.sum())
+            return {"intercept": round(float(lr.intercept_[0]), 4), "groups": groups, "features": feats,
+                    "raw_logit": round(raw, 4), "temperature": round(float(g.temperature_), 4),
+                    "calibrated_logit": round(raw / float(g.temperature_), 4),
+                    "note": "Contribution = coefficient x standardised feature value (log-odds of compatibility)."}
+        except Exception:     # never break an assessment because of the explanation
+            return None
+
     def assess(self, image, question: str) -> dict:
         t0 = time.perf_counter()
         q = self.validate_question(question)
@@ -179,6 +201,7 @@ class GateService:
                             "question_region_entropy": round(f["H_q_reg"], 4),
                             "semantic_ensemble_std": round(f["sem_std"], 4)},
             "findings": findings,
+            "fusion": self._fusion_contributions(F),
             "latency_ms": {"encode": round(t_enc * 1000, 1), "total": round((time.perf_counter() - t0) * 1000, 1)},
             "disclaimer": "Research prototype: compatibility assessment only, not a diagnosis; not clinically validated.",
         }
