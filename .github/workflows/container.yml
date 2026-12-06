@@ -1,0 +1,36 @@
+# Build the deployment image on Linux and smoke-test real inference (no Gemini calls, no secrets beyond
+# the built-in GITHUB_TOKEN, which only reads this repository's model release). Nothing is pushed anywhere.
+name: container
+on:
+  workflow_dispatch:
+  push:
+    branches: [medguard-assistant]
+    paths: [Dockerfile, .dockerignore, requirements-deploy.txt, "api/**", "medguard/**", "web/**", "scripts/fetch_models.py", "scripts/container_smoke.py"]
+permissions:
+  contents: read
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          push: false
+          tags: medguard:ci
+          secrets: GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }}
+      - name: Image size
+        run: docker image ls medguard:ci
+      - name: Run (2 CPUs, 4 GB, like a small host)
+        run: docker run -d --name mg --cpus 2 --memory 4g -p 7860:7860 medguard:ci
+      - name: Smoke test
+        run: python3 scripts/container_smoke.py http://127.0.0.1:7860
+      - name: Peak memory and logs
+        if: always()
+        run: |
+          docker stats --no-stream mg || true
+          docker logs mg 2>&1 | tail -60

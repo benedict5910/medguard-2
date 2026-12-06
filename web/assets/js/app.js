@@ -89,6 +89,32 @@ document.addEventListener("keydown", e => {
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
   if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && /^[1-6]$/.test(e.key)) navigate(ORDER[+e.key - 1]);
 });
-window.addEventListener("hashchange", route);
+// A hosted deployment may require a shared demo access code (api/deploy_guard.py). Locally it does not.
+let gated = false;
+async function accessGate() {
+  let st;
+  try { st = await (await fetch("/api/auth/status", { cache: "no-store" })).json(); } catch { return true; }
+  if (!st.required || st.ok) return true;
+  gated = true;
+  $("#view").innerHTML = `<div class="page"><div class="panel pad stack" style="max-width:440px;margin:12vh auto 0">
+    <div class="row">${icon("lock")}<h2 style="font-size:var(--fs-20)">Demo access</h2></div>
+    <p class="muted small">This hosted MedGuard research prototype is limited to invited reviewers. Enter the access code you were given.</p>
+    <form id="gate" class="stack"><label class="label" for="code">Access code</label>
+      <input class="input" id="code" type="password" autocomplete="current-password" required>
+      <div id="gate-err" class="small" role="alert" style="color:var(--bad)"></div>
+      <button class="btn primary" type="submit">Continue</button></form>
+    <p class="xs faint">Research prototype. Not a diagnostic tool and not clinically validated.</p></div></div>`;
+  $("#code").focus();
+  $("#gate").onsubmit = async ev => {
+    ev.preventDefault();
+    const r = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json", "X-MedGuard": "1" },
+      body: JSON.stringify({ code: $("#code").value }) }).catch(() => null);
+    if (r?.ok) { location.reload(); return; }
+    const j = r ? await r.json().catch(() => ({})) : {};
+    $("#gate-err").textContent = j.detail?.message || "The server could not be reached.";
+  };
+  return false;
+}
+window.addEventListener("hashchange", () => { if (!gated) route(); });
 poll();
-route();
+accessGate().then(ok => { if (ok) route(); });

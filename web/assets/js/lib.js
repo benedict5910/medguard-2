@@ -39,14 +39,19 @@ export async function apiError(r) {
   const message = d.message || FRIENDLY[d.code] || d.error || "Request failed";
   return new ApiError(d.code || "http_" + r.status, FRIENDLY[d.code] && !d.message ? FRIENDLY[d.code] : message, r.status, d);
 }
+// POSTs carry a header other sites cannot set without CORS, so a hosted demo's session cookie
+// cannot be used by a cross-site form (see api/deploy_guard.py).
+const withOrigin = (opts = {}) => (opts.method || "GET").toUpperCase() === "POST"
+  ? { ...opts, headers: { ...(opts.headers || {}), "X-MedGuard": "1" } } : opts;
+function authExpired(e) { if (e?.code === "auth_required") location.reload(); return e; }
 export async function api(path, opts = {}) {
   let r;
-  try { r = await fetch(path, opts); }
+  try { r = await fetch(path, withOrigin(opts)); }
   catch (e) {
     if (e.name === "AbortError") throw e;
     throw new ApiError("network_error", "The MedGuard server is unreachable. Is it still running?", 0);
   }
-  if (!r.ok) throw await apiError(r);
+  if (!r.ok) throw authExpired(await apiError(r));
   return r.json();
 }
 const cache = new Map();
@@ -77,12 +82,12 @@ export async function streamTurn({ message, history = [], mode = "medguard", con
   fd.append("consent", consent ? "true" : "false"); if (image) fd.append("image", image);
   const st = { analysis: null, answer: "", gateMsg: null, withheld: null, blocked: null, errors: [], done: null, resets: 0 };
   let r;
-  try { r = await fetch("/api/chat", { method: "POST", body: fd, signal }); }
+  try { r = await fetch("/api/chat", withOrigin({ method: "POST", body: fd, signal })); }
   catch (e) {
     if (e.name === "AbortError") { st.errors.push({ code: "cancelled", message: "Stopped." }); onEvent?.({ type: "cancelled" }, st); return st; }
     st.errors.push({ code: "network_error", message: "The MedGuard server is unreachable." }); onEvent?.({ type: "error" }, st); return st;
   }
-  if (!r.ok) { const e = await apiError(r); st.errors.push({ code: e.code, message: e.message }); onEvent?.({ type: "error" }, st); return st; }
+  if (!r.ok) { const e = authExpired(await apiError(r)); st.errors.push({ code: e.code, message: e.message }); onEvent?.({ type: "error" }, st); return st; }
   try {
     for await (const ev of sse(r)) {
       if (ev.type === "analysis") st.analysis = ev;

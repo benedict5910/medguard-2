@@ -16,6 +16,7 @@ Endpoints
 """
 from __future__ import annotations
 
+import hmac
 import io
 import json
 import math
@@ -40,6 +41,7 @@ from api.service import GateService, InferenceError, InputError  # noqa: E402
 from medguard.llm.base import GenerationSettings  # noqa: E402
 from medguard.llm.config import provider_from_env  # noqa: E402
 from medguard.text.router import route_flags  # noqa: E402
+from api import deploy_guard  # noqa: E402
 
 GATE_PATH = Path(os.environ.get("MEDGUARD_GATE", ROOT / "artifacts" / "gate.joblib"))
 TEXT_GATE_PATH = Path(os.environ.get("MEDGUARD_TEXT_GATE", ROOT / "artifacts" / "text_safety" / "text_gate.joblib"))
@@ -105,6 +107,30 @@ async def lifespan(app):
 
 
 app = FastAPI(title="MedGuard 2.0", version="2.0", lifespan=lifespan)
+app.middleware("http")(deploy_guard.guard)
+
+
+@app.get("/api/auth/status")
+def auth_status(request: Request):
+    required = deploy_guard.access_code() is not None
+    return {"required": required,
+            "ok": (not required) or deploy_guard.valid_token(request.cookies.get(deploy_guard.COOKIE)),
+            "rate_limited": deploy_guard.rate_limits_on()}
+
+
+@app.post("/api/auth/login")
+async def auth_login(request: Request, payload: dict):
+    code = deploy_guard.access_code()
+    if code is None:
+        return {"ok": True}
+    given = str(payload.get("code", ""))
+    if not hmac.compare_digest(given.encode(), code.encode()):
+        raise HTTPException(401, {"code": "bad_access_code", "message": "That access code is not valid."})
+    r = JSONResponse({"ok": True})
+    secure = deploy_guard.secure_cookie(request)
+    r.set_cookie(deploy_guard.COOKIE, deploy_guard.issue_token(), max_age=deploy_guard.SESSION_DAYS * 86400,
+                 httponly=True, secure=secure, samesite="none" if secure else "lax", path="/")
+    return r
 
 
 def require_service() -> GateService:
@@ -139,6 +165,7 @@ async def assess(image: UploadFile = File(...), question: str = Form(...)):
         raise HTTPException(400, {"code": "empty_image", "message": "The uploaded image is empty."})
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, {"code": "image_too_large", "message": "Image larger than 15 MB."})
+    deploy_guard.check_image_format(data)
     try:
         img = Image.open(io.BytesIO(data))
         img.load()
@@ -196,6 +223,8 @@ async def chat(request: Request, message: str = Form(...), history: str = Form("
             raise HTTPException(413, {"code": "image_too_large", "message": "Image larger than 15 MB."})
         if not data:
             data = None
+    if data is not None:
+        deploy_guard.check_image_format(data)
     if data is not None and STATE.service is None:
         raise HTTPException(503, {"code": "model_not_ready", "status": STATE.status, "error": STATE.error})
     gen = run_turn(message=message, history=hist, image_bytes=data, consent=consent.lower() == "true", mode=mode,
