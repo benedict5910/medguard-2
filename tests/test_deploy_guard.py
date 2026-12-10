@@ -88,3 +88,11 @@ def test_only_png_and_jpeg_uploads(monkeypatch):
     with pytest.raises(Exception) as e:
         deploy_guard.check_image_format(b"not an image")
     assert e.value.status_code == 400
+
+
+def test_login_limit_ignores_forged_forwarded_for(monkeypatch, fresh_limiter):
+    monkeypatch.setenv("MEDGUARD_ACCESS_CODE", "demo-code-123")
+    c = TestClient(server.app)
+    codes = [c.post("/api/auth/login", json={"code": "wrong"}, headers={
+        "X-MedGuard": "1", "X-Forwarded-For": f"10.0.0.{i}, 203.0.113.9"}).status_code for i in range(11)]
+    assert codes[-1] == 429 and 429 not in codes[:10]

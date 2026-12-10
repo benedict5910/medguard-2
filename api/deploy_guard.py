@@ -75,8 +75,10 @@ def client_id(request: Request) -> str:
     tok = request.cookies.get(COOKIE)
     if tok and valid_token(tok):
         return "s:" + tok.rsplit(".", 1)[0]
+    # One trusted proxy sits in front (the host's ingress) and appends the real peer last;
+    # earlier entries are whatever the caller sent, so they must not pick the rate-limit bucket.
     fwd = request.headers.get("x-forwarded-for", "")
-    return "ip:" + (fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else "?"))
+    return "ip:" + (fwd.split(",")[-1].strip() if fwd else (request.client.host if request.client else "?"))
 
 
 class Limiter:
