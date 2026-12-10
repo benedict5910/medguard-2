@@ -24,6 +24,20 @@ function setRow(k, cls, label, title) {
   row.querySelector("b").textContent = label;
   row.title = title || "";
 }
+// The hosted demo stops its server when no requests arrive, so a forgotten tab must go quiet:
+// polling pauses when the tab is hidden or nobody has touched the page for 3 minutes.
+const IDLE_MS = 180000;
+let lastUse = Date.now(), paused = false;
+function seen() {
+  if (document.hidden) return;
+  lastUse = Date.now();
+  if (paused) { paused = false; poll(); }
+}
+for (const e of ["pointerdown", "pointermove", "keydown", "wheel", "focus"]) addEventListener(e, seen, { passive: true, capture: true });
+document.addEventListener("visibilitychange", seen);
+function nextPoll(ms) {
+  setTimeout(() => { if (document.hidden || Date.now() - lastUse > IDLE_MS) paused = true; else poll(); }, ms);
+}
 async function poll() {
   let h = null;
   try { h = await (await fetch("/api/health", { cache: "no-store" })).json(); } catch { h = null; }
@@ -40,7 +54,7 @@ async function poll() {
   $("#topdots").innerHTML = $$("#status .dot").map(d => d.outerHTML).join("");
   status.listeners.forEach(fn => fn(status));
   const settled = h && h.model_status !== "loading" && h.model_status !== "not_started" && h.text_model_status !== "loading" && h.text_model_status !== "not_started";
-  setTimeout(poll, settled ? 15000 : 1500);
+  nextPoll(settled ? 15000 : 1500);
 }
 
 // ------------------------------------------------------------------ router
