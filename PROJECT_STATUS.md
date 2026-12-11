@@ -312,7 +312,7 @@ The complete app runs on Azure Container Apps, independent of any PC. Operation,
 - **Address:** <https://medguard.icypebble-815af206.uaenorth.azurecontainerapps.io> (access code required)
 - **Configuration:** UAE North, 2 vCPU, 4 GiB, 0 to 1 replicas, image built and smoke-tested by `.github/workflows/azure-image.yml`
 - **Estimated credit use:** about $6 a month at one hour of use a day. About $5 of that is the image registry.
-- **Spending controls:** subscription spending limit on; $10 monthly budget with email alerts
+- **Spending controls:** subscription spending limit on; ₹900 (about $9.70) monthly budget with email alerts
 
 | Check on the hosted app | Result |
 |---|---|

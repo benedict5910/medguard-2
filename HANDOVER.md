@@ -29,7 +29,7 @@ The app runs entirely in Azure. No PC has to be on.
 | Container registry | `medguard2acr5910` (Basic) | Stores the images; no admin password |
 | Managed identity | `medguard-pull` | Lets the app fetch its image |
 | Managed identity | `medguard-ci` | Lets this repository's GitHub workflow push images, and nothing else |
-| Budget | `medguard-monthly` | $10 a month, with email alerts |
+| Budget | `medguard-monthly` | ₹900 (about $9.70) a month, with email alerts |
 
 **Secrets** are stored as Container App secrets (`gemini-api-key`, `access-code`). They are not in the image, the repository or the browser.
 
@@ -65,7 +65,7 @@ These are estimates from Azure's public prices (December 2026), not a bill. Chec
 
 **Spending controls.**
 - The subscription's spending limit is **on**. When the credit runs out, Azure disables the app; it cannot charge anyone. Do not remove the limit or upgrade the subscription.
-- The budget emails the subscription owner at 50%, 80% and 100% of $10, and when $10 is forecast. It only sends alerts; it does not stop the app.
+- The budget emails the subscription owner at 50%, 80% and 100% of ₹900 (about $9.70), and when that total is forecast. Azure bills this account in rupees, so budget amounts are in rupees. It only sends alerts; it does not stop the app.
 - The page stops contacting the server when its tab is hidden or untouched for 3 minutes, so a forgotten tab does not keep the app running. Do not point an uptime monitor at the site: it would keep the app awake and use about $5 of credit a day.
 
 ## 3. Operating the app

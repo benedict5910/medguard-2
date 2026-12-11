@@ -10,7 +10,7 @@ set -euo pipefail
 export MSYS_NO_PATHCONV=1
 RG=${RG:-medguard-rg}; LOC=${LOC:-uaenorth}; ACR=${ACR:-medguard2acr5910}; ENVN=${ENVN:-medguard-env}; APP=${APP:-medguard}
 # GitHub's OIDC subject carries permanent ids:  gh api repos/OWNER/NAME --jq '"\(.owner.login)@\(.owner.id)/\(.name)@\(.id)"'
-REPO=${REPO:-benedict5910@251849661/medguard-2@1486294662}; BRANCH=${BRANCH:-medguard-assistant}; BUDGET=${BUDGET:-10}
+REPO=${REPO:-benedict5910@251849661/medguard-2@1486294662}; BRANCH=${BRANCH:-medguard-assistant}; BUDGET=${BUDGET:-900}   # budget is in the billing currency (here INR)
 SUB=$(az account show --query id -o tsv | tr -d '\r')
 
 if [ "${1:-infra}" = app ]; then
