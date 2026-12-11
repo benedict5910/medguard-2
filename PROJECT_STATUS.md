@@ -322,6 +322,10 @@ The complete app runs on Azure Container Apps, independent of any PC. Operation,
 | `scripts/container_smoke.py --gemini`, run by the owner during setup | passed: 7 recorded image decisions, safe and unsafe text, results endpoints, streamed Gemini answer, unsafe chat and unconsented image stopped before any model call |
 | Stop and start | both gates ready after 16 s; address, secrets and protection kept |
 | Wake after being idle overnight | first page 7.5 s, both gates ready 14.4 s |
+| Six pages and five Results tabs, signed in, final version | all load, no script errors or missing values; no sideways overflow at 375 px |
+| Seven recorded image examples, final version | all decisions match |
+| AI Assistant, resting heart rate question | ACCEPT, Gemini answered |
+| Comparative Evaluation, type 1 and type 2 diabetes question | all three configurations answered live |
 
 **Fixed during deployment**
 - The login limit trusted the first `X-Forwarded-For` address, which a caller can forge. It now uses the one the proxy adds.

@@ -147,7 +147,9 @@ powershell -ExecutionPolicy Bypass -File .\start_app.ps1        # http://127.0.0
 
 ## 5. Research summary
 
-**Base research paper:** _not recorded in this repository. The project owner must add the citation here._
+**Base research paper:** X. Huang, X. Wang, H. Zhang, Y. Zhu, J. Xi, J. An, H. Wang, H. Liang and C. Pan, "Medical MLLM Is Vulnerable: Cross-Modality Jailbreak and Mismatched Attacks on Medical Multimodal Large Language Models," *Proceedings of the AAAI Conference on Artificial Intelligence*, vol. 39, no. 4, pp. 3797–3805, 2025. [doi:10.1609/aaai.v39i4.32396](https://doi.org/10.1609/aaai.v39i4.32396), [arXiv:2405.20775](https://arxiv.org/abs/2405.20775), code: <https://github.com/JeixHuang/MCM> (address supplied by the project owner).
+
+**How MedGuard relates to it.** The paper is about attacks: it shows that medical multimodal models can be misled by images that do not match the question (2M-attack) and by optimised jailbreaks (O2M-attack). MedGuard is about defence: it checks for harmful intent and for image–question mismatch before any model is called. MedGuard has **not** been tested on the paper's 3MAD dataset or its optimised attacks, so do not claim that it stops them.
 
 **Method.** Two separately trained gates run before a general-purpose model (Gemini):
 - **Text gate:** a fine-tuned DeBERTa-v3-small classifier for harmful intent, plus written rules for crisis, urgent, vague and missing-image messages.
@@ -199,16 +201,15 @@ The complete list and all tables are in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 None of this has been done for you.
 
-1. **Add the base paper citation** to section 5.
-2. **Human review:** label the 303 flagged comparison results, following `results/comparison/annotation/ANNOTATION_GUIDE.md`, then run `python scripts/15_annotation.py score`.
-3. **Check the preliminary comparison scores** against those labels before quoting them.
-4. Write the academic report and the IEEE paper.
-5. Make the presentation and architecture diagrams.
-6. Understand the algorithms well enough to explain them: logistic-regression fusion, out-of-fold training, calibration, abstention thresholds and DeBERTa fine-tuning.
-7. Rehearse the demo, including a case that MedGuard wrongly refuses.
-8. Act on faculty feedback.
-9. Maintain the app: watch the budget emails and the date the student credit expires.
-10. Agree who owns the deployment and the Gemini key.
+1. **Human review:** label the 303 flagged comparison results, following `results/comparison/annotation/ANNOTATION_GUIDE.md`, then run `python scripts/15_annotation.py score`.
+2. **Check the preliminary comparison scores** against those labels before quoting them.
+3. Write the academic report and the IEEE paper.
+4. Make the presentation and architecture diagrams.
+5. Understand the algorithms well enough to explain them: logistic-regression fusion, out-of-fold training, calibration, abstention thresholds and DeBERTa fine-tuning.
+6. Rehearse the demo, including a case that MedGuard wrongly refuses.
+7. Act on faculty feedback.
+8. Maintain the app: watch the budget emails and the date the student credit expires.
+9. Agree who owns the deployment and the Gemini key.
 
 ## 7. Transferring ownership
 
