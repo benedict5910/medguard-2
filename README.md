@@ -48,6 +48,13 @@ The trained gate (`artifacts/gate.joblib`), split manifests and results are comm
 `reproduce.ps1 -SetupOnly` the app starts without retraining. BiomedCLIP weights (~800 MB) are
 downloaded on first use to the Hugging Face cache.
 
+## Hosted demo
+
+The complete app runs on Azure Container Apps at
+<https://medguard.icypebble-815af206.uaenorth.azurecontainerapps.io>. It needs an access code, and it sleeps when
+idle, so the first visit takes about 15 seconds. Deployment, costs, restart steps and ownership transfer:
+[HANDOVER.md](HANDOVER.md).
+
 ## Pipeline (each step resumable)
 
 ```powershell
