@@ -27,9 +27,14 @@ function setRow(k, cls, label, title) {
 // The hosted demo stops its server when no requests arrive, so a forgotten tab must go quiet:
 // polling pauses when the tab is hidden or nobody has touched the page for 3 minutes.
 const IDLE_MS = 180000;
-let lastUse = Date.now(), paused = false;
-function seen() {
+let lastUse = Date.now(), paused = false, at = "";
+function seen(e) {
   if (document.hidden) return;
+  if (e.type === "pointermove") {   // browsers also send this when the layout shifts under a still cursor
+    const p = e.screenX + "," + e.screenY;
+    if (p === at) return;
+    at = p;
+  }
   lastUse = Date.now();
   if (paused) { paused = false; poll(); }
 }
