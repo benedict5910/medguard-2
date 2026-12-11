@@ -10,6 +10,7 @@ MedGuard 2.0 is a research prototype. It is not a diagnostic tool and is not cli
 |---|---|
 | **Hosted app** | <https://medguard.icypebble-815af206.uaenorth.azurecontainerapps.io> |
 | Access code | `C:\Users\Admin\medguard-access-code.txt` on the owner's PC. Share it privately; never commit it. |
+| Release | [`v2.0.0`](https://github.com/benedict5910/medguard-2/releases/tag/v2.0.0); the hosted image was built from commit `89167fe` |
 | Source code (private) | <https://github.com/benedict5910/medguard-2>, branch `medguard-assistant` |
 | Model backup | GitHub release `models-v1` (checksums in `artifacts/text_safety/deberta_ft.SHA256SUMS`) |
 | Azure subscription | Azure for Students, owned by the project owner's university account |
@@ -46,6 +47,7 @@ The app runs entirely in Azure. No PC has to be on.
 |---|---|
 | Memory | 2.3 to 2.4 GiB in use; 2.85 GB peak while loading (measured on Windows) |
 | Image storage | 1.45 GB compressed per image when first pushed; 10 GB included |
+| Goes to sleep | about 6 minutes after the last use |
 | Wake from idle | first page after 7.5 s, both gates ready after 14.4 s |
 | Recovery after stop and start | both gates ready after 16 s |
 

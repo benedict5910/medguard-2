@@ -321,6 +321,7 @@ The complete app runs on Azure Container Apps, independent of any PC. Operation,
 | Repeated wrong codes with forged client addresses | blocked (429) |
 | `scripts/container_smoke.py --gemini`, run by the owner during setup | passed: 7 recorded image decisions, safe and unsafe text, results endpoints, streamed Gemini answer, unsafe chat and unconsented image stopped before any model call |
 | Stop and start | both gates ready after 16 s; address, secrets and protection kept |
+| Sleep when idle, with a signed-in tab left open | 0 replicas after about 6 minutes |
 | Wake after being idle overnight | first page 7.5 s, both gates ready 14.4 s |
 | Six pages and five Results tabs, signed in, final version | all load, no script errors or missing values; no sideways overflow at 375 px |
 | Seven recorded image examples, final version | all decisions match |
